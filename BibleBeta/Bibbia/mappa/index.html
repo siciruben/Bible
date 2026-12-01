@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mappa biblica</title>
+<meta name="theme-color" id="tc" content="#1f1e1d">
+<script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
+if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mappa biblica">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="globo-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="globo-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+/* temi dell'app + tavolozza cartografica (--m-*) */
+:root,:root[data-theme="light"]{
+  --bg:#faf9f5; --bg2:#f1efe8; --card:#ffffff; --ink:#1f1e1d; --ink2:#6a675f; --ink3:#9d998f;
+  --line:rgba(31,30,29,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
+  --glass:rgba(250,249,245,.72); --panel:rgba(250,249,245,.9); --shadow:0 14px 44px rgba(31,30,29,.18); color-scheme:light;
+  --m-sea:#c9dbe3; --m-sea2:#b4cdd9; --m-land:#f5f0e1; --m-coast:#7897a5; --m-lake:#bcd5df; --m-river:#7ea7ba;
+  --m-border:#b5a688; --m-ink:#3a3023; --m-ink2:#76694f; --m-water:#4b7c92; --m-halo:#f5f0e1; --m-mount:#8a5a3a;
+}
+:root[data-theme="dark"]{
+  --bg:#1f1e1d; --bg2:#262624; --card:#2d2c2a; --ink:#f3f0e8; --ink2:#aaa69c; --ink3:#77736b;
+  --line:rgba(243,240,232,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15);
+  --glass:rgba(31,30,29,.66); --panel:rgba(33,32,30,.9); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
+  --m-sea:#141f27; --m-sea2:#1c2c38; --m-land:#2a2925; --m-coast:#4b6676; --m-lake:#1b2e3b; --m-river:#3f6b84;
+  --m-border:#5b5546; --m-ink:#ece6d4; --m-ink2:#a9a290; --m-water:#7fb0c8; --m-halo:#2a2925; --m-mount:#c99a74;
+}
+:root[data-theme="pergamena"]{
+  --bg:#f2e8d2; --bg2:#e9dcc0; --card:#f8f0dc; --ink:#3b2e1d; --ink2:#7b684a; --ink3:#a8956f;
+  --line:rgba(90,64,28,.17); --accent:#a24d29; --accent-ink:#fcf4e2; --accent-soft:rgba(162,77,41,.11);
+  --glass:rgba(242,232,210,.72); --panel:rgba(242,232,210,.92); --shadow:0 14px 44px rgba(90,64,28,.24); color-scheme:light;
+  --m-sea:#bccbc6; --m-sea2:#a7bbb6; --m-land:#f1e5c9; --m-coast:#8a7b58; --m-lake:#aec4c2; --m-river:#6f9aa2;
+  --m-border:#a8946b; --m-ink:#3b2e1d; --m-ink2:#7b684a; --m-water:#46717c; --m-halo:#f1e5c9; --m-mount:#80512f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bar:calc(58px + max(env(safe-area-inset-bottom) - 12px,0px))}
+/* iPhone, app salvata sulla Home: il viewport puo' risultare piu' corto dello schermo (rettangolo vuoto in basso).
+   Stesso rimedio usato nella pagina principale. */
+html{background:var(--bg)}
+html.ios-sa,html.ios-sa body{min-height:var(--full)}
+html,body{height:100%;margin:0}
+body{background:var(--m-sea);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#app{position:fixed;inset:0}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+#map.hit{cursor:pointer}
+
+/* ---- pannello (laterale su desktop, sheet su telefono) ---- */
+#panel{position:absolute;z-index:5;display:flex;flex-direction:column;min-height:0;background:var(--panel);
+  -webkit-backdrop-filter:saturate(170%) blur(22px);backdrop-filter:saturate(170%) blur(22px);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.phead{display:flex;align-items:center;gap:6px;padding:12px 12px 4px 10px}
+.pback{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 6px;border-radius:10px;color:var(--ink2);font-size:13px;font-weight:600;text-decoration:none}
+.pback:hover{background:var(--accent-soft);color:var(--accent)}
+.ptitle{font-family:var(--ui);font-weight:650;font-size:19px;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptitle b{color:var(--accent);font-weight:650}
+.grab{display:none;height:26px;align-items:center;justify-content:center;cursor:grab;touch-action:none;flex:none}
+.grab i{width:38px;height:4.5px;border-radius:9px;background:var(--ink3);opacity:.55}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:6px 12px 8px;padding:2px;background:rgba(120,120,128,.16);border-radius:10px}
+.tabs button{padding:7px 8px;border-radius:8px;font-size:13px;font-weight:550;color:var(--ink);display:flex;gap:6px;align-items:center;justify-content:center}
+.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:650}
+.tabs button .n{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.pbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 18px;scrollbar-width:thin}
+.pbody[hidden]{display:none}
+
+@media(min-width:820px){
+  #panel{left:12px;top:12px;bottom:12px;width:396px;border-radius:20px}
+  #fback{display:none}
+}
+#mbar{display:none}
+@media(max-width:819.98px){
+  body{background:var(--bg)}
+  /* tendina: altezza fissa, si muove solo con transform (scorre fluida) */
+  #panel{left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);bottom:var(--bar);border-radius:22px 22px 0 0;border-bottom:0;
+    background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+    transform:translate3d(0,110%,0);transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s;will-change:transform}
+  body[data-sheet="hidden"] #panel{visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s .38s}
+  #panel.dragging{transition:none!important}
+  #panel .phead,#panel .tabs{display:none}
+  #panel .grab,#panel .pbody{touch-action:none}
+  body[data-sheet="full"] #panel .pbody{touch-action:pan-y}
+  .pbody{padding-top:2px}
+  /* barra in basso */
+  #mbar{position:absolute;z-index:8;left:0;right:0;bottom:0;height:var(--bar);display:grid;grid-template-columns:1fr 1fr;align-content:start;
+    padding:6px 0 0;background:var(--card);border-top:1px solid var(--line)}
+  #mbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--ink2);touch-action:manipulation}
+  #mbar button span{display:grid;place-items:center;width:60px;height:30px;border-radius:99px;transition:background .2s,color .2s}
+  #mbar button[aria-pressed="true"]{color:var(--ink)}
+  #mbar button[aria-pressed="true"] span{background:var(--accent-soft);color:var(--accent)}
+  .grab{display:flex}
+  #fback{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 12px);width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  #attr,#scale{display:none!important}
+  body[data-sheet="full"] #ctl{display:none}
+}
+
+/* PC (mouse): la sfocatura sopra la mappa in movimento costa molto, si usa uno sfondo pieno */
+@media (hover:hover) and (pointer:fine){
+  #panel,#fback,.cb,.cg,#layers{-webkit-backdrop-filter:none;backdrop-filter:none}
+  #panel,#fback,.cg,#ctl>.cb:not([aria-pressed="true"]),#layers{background:var(--bg)}
+}
+
+/* ricerca e filtri */
+.sbox{position:relative;margin:2px 0 8px}
+.sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink3);pointer-events:none}
+.sbox input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 38px 0 36px;font-size:15px;outline:none}
+.sbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}
+.sbox .x:hover{background:var(--accent-soft);color:var(--accent)}
+.sbox .x[hidden]{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:550;border:1px solid var(--line);background:var(--card);color:var(--ink2)}
+.chip svg{width:12px;height:12px;stroke:none;fill:currentColor}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.banner{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:13.5px}
+.banner b{color:var(--accent)}
+.banner button{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--accent);padding:4px 8px;border-radius:8px}
+.banner button:hover{background:var(--card)}
+/* epoche */
+.era{margin:0 0 12px;padding:10px 12px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.era .eh{display:flex;align-items:center;justify-content:space-between;min-height:22px}
+.era .el{font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.era .ex{font-size:12.5px;font-weight:600;color:var(--accent);padding:2px 8px;border-radius:8px}
+.era .ex:hover{background:var(--accent-soft)}
+.era .ex[hidden]{display:none}
+.era .en{font-size:16px;font-weight:650;color:var(--ink);margin-top:1px}
+.era .ed{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.era input{display:block;width:100%;margin:9px 0 3px;accent-color:var(--accent);height:24px}
+.era .es{font-size:13px;color:var(--ink2);line-height:1.5;margin:5px 0 0}
+.era .es[hidden]{display:none}
+.era .ec{font-size:12px;color:var(--ink3);margin-top:6px}
+#eraflag{position:absolute;z-index:4;left:62px;top:calc(env(safe-area-inset-top) + 15px);max-width:calc(100% - 140px);display:flex;align-items:center;gap:4px;
+  padding:5px;border-radius:99px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink)}
+#eraflag[hidden]{display:none}
+#eraflag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+#eraflag button{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}
+#eraflag button:hover{background:var(--accent-soft);color:var(--accent)}
+#eraflag button:disabled{opacity:.3;pointer-events:none}
+#eraflag button[hidden]{display:none}
+@media(min-width:820px){#eraflag{left:424px;top:22px;max-width:calc(100% - 424px - 80px)}}
+.era .eb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.era .eb[hidden]{display:none}
+.era .chip{padding:4px 10px;font-size:12px}
+.era .ef{font-size:12px;color:var(--ink3);line-height:1.45;margin-top:8px}
+.era .ef[hidden]{display:none}
+/* nascondere il pannello (solo PC) */
+.phide{display:none;margin-left:auto;width:32px;height:32px;border-radius:10px;place-items:center;color:var(--ink3)}
+.phide:hover{background:var(--card);color:var(--ink)}
+#pshow{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 12px);display:none}
+@media(min-width:820px){
+  .phide{display:grid}
+  #panel{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s}
+  body.phidden #panel{transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s .32s}
+  body.phidden #pshow{display:grid}
+  body.phidden #eraflag{left:66px;top:18px}
+}
+.glabel{font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:14px 2px 6px}
+
+/* elenco luoghi */
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pi{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:8px 9px;border-radius:12px;content-visibility:auto;contain-intrinsic-size:auto 52px}
+.pi:hover,.pi:focus-visible{background:var(--accent-soft)}
+.pi .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg2);flex:none}
+.pi .ico svg{width:17px;height:17px}
+.pi .tx{flex:1;min-width:0}
+.pi .nm{font-family:var(--ui);font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .sb{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .ct{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;flex:none;text-align:right}
+.more{display:block;margin:8px auto 0;padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--accent)}
+.empty{padding:26px 14px;text-align:center;color:var(--ink2);font-size:14px}
+
+/* scheda del luogo */
+.back{display:inline-flex;align-items:center;gap:4px;margin:2px 0 6px -4px;padding:5px 10px 5px 4px;border-radius:10px;color:var(--accent);font-size:13px;font-weight:650}
+.back:hover{background:var(--accent-soft)}
+.pname{font-family:var(--ui);font-size:29px;line-height:1.1;font-weight:650;letter-spacing:-.015em;margin:2px 0 2px;text-wrap:balance}
+.psub{color:var(--ink2);font-size:14px;margin-bottom:10px}
+.psub i{font-family:var(--ui)}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:99px;background:var(--bg2);font-size:12.5px;font-weight:650}
+.badge .d{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.badge.k3 .d{background:var(--ink)}
+.badge.k2 .d{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.badge.k1 .d{border-style:dashed}
+.badge.k0 .d{border-color:var(--ink3);border-style:dotted}
+.note{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0 0;font-size:13.5px}
+.facts dt{color:var(--ink3)}
+.facts dd{margin:0;color:var(--ink)}
+.alts{display:flex;flex-direction:column;gap:6px;margin:0}
+.alt{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:12px;border:1px dashed var(--line);width:100%;text-align:left;font-size:14px}
+.alt:hover{background:var(--accent-soft);border-color:transparent}
+.alt small{margin-left:auto;color:var(--ink3);font-size:12px}
+.bk{border-top:1px solid var(--line)}
+.bk:last-child{border-bottom:1px solid var(--line)}
+.bk>button{display:flex;width:100%;align-items:center;gap:8px;padding:11px 2px;font-weight:600;font-size:14.5px;text-align:left}
+.bk>button .c{margin-left:auto;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:500}
+.bk>button svg{width:14px;height:14px;transition:transform .2s;color:var(--ink3)}
+.bk.open>button svg{transform:rotate(90deg)}
+.bk .vs{display:none;flex-wrap:wrap;gap:5px;padding:0 0 10px}
+.bk.open .vs{display:flex}
+.vchip{padding:3px 9px;border-radius:99px;background:var(--bg2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.vchip:hover,.vchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.vq{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-family:var(--ui);font-size:15.5px;line-height:1.55}
+.vq .r{display:flex;gap:8px;align-items:center;font-family:var(--ui);font-size:12.5px;font-weight:650;color:var(--accent);margin-bottom:5px}
+.vq .r a{margin-left:auto;text-decoration:none;font-weight:600}
+.vq mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px}
+.foot{margin-top:18px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.foot a{color:inherit}
+
+/* itinerari */
+.jcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:14px;margin:0 0 6px;border:1px solid var(--line);background:var(--card)}
+.jcard:hover{border-color:var(--accent)}
+.jcard .sw{width:5px;align-self:stretch;border-radius:4px;flex:none}
+.jcard .t{font-family:var(--ui);font-weight:650;font-size:16px}
+.jcard .s{font-size:12.5px;color:var(--ink2)}
+.jcard .r{margin-left:auto;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.jhead{display:flex;gap:10px;align-items:center;margin:0 0 4px}
+.jhead .sw{width:6px;height:36px;border-radius:4px}
+.jplay{display:flex;gap:6px;align-items:center;margin:12px 0 8px}
+.jplay .pbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:13.5px}
+.jplay .sq{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card)}
+.jplay .sq:disabled{opacity:.4}
+.jplay .cnt{margin-left:auto;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stop{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:8px 6px;border-radius:12px;position:relative}
+.stop:hover,.stop.on{background:var(--accent-soft)}
+.stop .num{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;z-index:1}
+.stop .nm{font-family:var(--ui);font-weight:600;font-size:15.5px;line-height:1.25}
+.stop .rf{font-size:12px;color:var(--accent);font-weight:600}
+.stop .nt{font-size:13px;color:var(--ink2)}
+.stops::before{content:"";position:absolute;left:18px;top:14px;bottom:14px;width:2px;background:var(--line)}
+
+/* controlli sulla mappa */
+#ctl{position:absolute;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;flex-direction:column;gap:8px}
+.cb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.cb:hover{color:var(--accent)}
+.cb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.cg{display:flex;flex-direction:column;border-radius:21px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.cg .cb{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:40px}
+.cg .cb+.cb{border-top:1px solid var(--line)}
+#layers{position:absolute;z-index:7;right:62px;top:calc(env(safe-area-inset-top) + 12px);width:min(300px,calc(100vw - 80px));max-height:calc(100% - 24px);overflow:auto;
+  padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+#layers[hidden]{display:none}
+#layers h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.sw-row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;width:100%;text-align:left}
+.sw-row .tg{margin-left:auto;width:38px;height:22px;border-radius:99px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;flex:none}
+.sw-row .tg::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw-row[aria-checked="true"] .tg{background:var(--accent)}
+.sw-row[aria-checked="true"] .tg::after{transform:translateX(16px)}
+.sw-row small{display:block;color:var(--ink3);font-size:11.5px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px;color:var(--ink2);margin:6px 0 4px}
+.legend div{display:flex;align-items:center;gap:7px}
+.legend svg{width:18px;height:18px;flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:11px;background:rgba(120,120,128,.18);margin:4px 0 6px}
+.seg button{padding:7px 6px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2);text-align:center}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.rng{display:block;margin:6px 0 2px;font-size:13px}
+.rng span{display:flex;justify-content:space-between;color:var(--ink2);font-size:12px;margin-bottom:2px}
+.rng input{width:100%;margin:0;accent-color:var(--accent);height:22px}
+.rng.off{opacity:.4;pointer-events:none}
+#layers hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+#layers .cr{font-size:11.5px;color:var(--ink3);line-height:1.5}
+#attr{position:absolute;z-index:3;right:12px;bottom:6px;font-size:10.5px;color:var(--m-ink2);opacity:.85;text-shadow:0 0 3px var(--m-halo),0 0 3px var(--m-halo)}
+#attr a{color:inherit}
+#scale{position:absolute;z-index:3;right:12px;bottom:26px;font-size:10.5px;color:var(--m-ink);display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-shadow:0 0 3px var(--m-halo),0 0 3px var(--m-halo)}
+#scale i{display:block;height:6px;border:1.5px solid var(--m-ink);border-top:0;opacity:.85}
+#toast{position:absolute;z-index:9;left:50%;bottom:calc(var(--toast-b,24px));transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:550;transition:.25s;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#boot{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--m-sea);transition:opacity .45s}
+#boot.off{opacity:0;pointer-events:none}
+#boot div{text-align:center;color:var(--m-ink2);font-family:var(--ui);font-size:15px}
+#boot .sp{width:26px;height:26px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#panel,#toast{transition:none}.sp{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="map" tabindex="0" role="application" aria-label="Mappa biblica interattiva. Trascina per spostarti, usa i pulsanti + e − o la rotella per ingrandire."></canvas>
+
+  <a id="fback" href="../index.html" aria-label="Torna alla Bibbia"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+
+  <div id="eraflag" hidden role="status"></div>
+  <button id="pshow" class="cb" aria-label="Mostra il pannello" title="Mostra il pannello (P)"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button>
+
+  <div id="ctl">
+    <div class="cg">
+      <button class="cb" id="zin" aria-label="Ingrandisci"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="cb" id="zout" aria-label="Riduci"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <button class="cb" id="home" aria-label="Terra d'Israele"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg></button>
+    <button class="cb" id="lbtn" aria-label="Livelli e legenda" aria-expanded="false" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  </div>
+
+  <div id="layers" hidden role="dialog" aria-label="Livelli e legenda">
+    <h4>Livelli</h4>
+    <button class="sw-row" role="switch" id="o-relief" aria-checked="true"><span>Rilievo del terreno<small>Richiede connessione</small></span><span class="tg"></span></button>
+    <div class="seg" id="o-style" role="group" aria-label="Stile del rilievo"><button data-v="shade" aria-pressed="true">Ombreggiato</button><button data-v="atlas" aria-pressed="false">Atlante colorato</button></div>
+    <label class="rng" id="r-int"><span>Intensità del rilievo<b id="v-int"></b></span><input type="range" id="o-int" min="0" max="100" step="5"></label>
+    <label class="rng" id="r-tint"><span>Colori per altitudine<b id="v-tint"></b></span><input type="range" id="o-tint" min="0" max="100" step="5"></label>
+    <button class="sw-row" role="switch" id="o-depth" aria-checked="true"><span>Profondità del mare<small>Dal chiaro della costa al blu del largo</small></span><span class="tg"></span></button>
+    <button class="sw-row" role="switch" id="o-borders" aria-checked="false"><span>Stati moderni<small>Confini e nomi di oggi</small></span><span class="tg"></span></button>
+    <button class="sw-row" role="switch" id="o-grid" aria-checked="true"><span>Reticolo geografico</span><span class="tg"></span></button>
+    <button class="sw-row" role="switch" id="o-sure" aria-checked="false"><span>Solo luoghi certi<small>Nasconde le ubicazioni ipotetiche</small></span><span class="tg"></span></button>
+    <hr>
+    <h4>Legenda</h4>
+    <div class="legend" id="legend"></div>
+    <hr>
+    <div class="cr">Luoghi e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0). Cartografia: Natural Earth. Rilievo: Esri. Quote e fondali: Terrain Tiles (Mapzen, AWS). Testo biblico: Riveduta 2020. Epoche e territori storici: classificazione e disegno schematici del progetto.</div>
+  </div>
+
+  <aside id="panel" aria-label="Luoghi e itinerari">
+    <div class="grab" id="grab" role="separator" aria-label="Trascina per ridimensionare"><i></i></div>
+    <div class="phead">
+      <a class="pback" href="../index.html" id="pback"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg>Bibbia</a>
+      <div class="ptitle">Mappa <b>biblica</b></div>
+      <button class="phide" id="phide" aria-label="Nascondi il pannello" title="Nascondi il pannello (P)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist">
+      <button role="tab" data-t="places" aria-selected="true">Luoghi</button>
+      <button role="tab" data-t="journeys" aria-selected="false">Itinerari</button>
+    </div>
+    <div class="pbody" id="b-places"></div>
+    <div class="pbody" id="b-journeys" hidden></div>
+  </aside>
+
+  <nav id="mbar" aria-label="Sezioni della mappa">
+    <button type="button" data-t="places" aria-pressed="false"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>Luoghi</button>
+    <button type="button" data-t="journeys" aria-pressed="false"><span><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500"/></svg></span>Itinerari</button>
+  </nav>
+
+  <div id="scale"><span id="scaletx"></span><i id="scalebar"></i></div>
+  <div id="attr">© <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> CC BY 4.0 · Natural Earth</div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="boot"><div><div class="sp"></div>Carico la mappa…</div></div>
+</div>
+
+<script>
+'use strict';
+(() => {
+/* =====================================================================
+   Utilità
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (tag, a, ...kids) => {
+  const e = tag === 'svg' ? document.createElementNS('http://www.w3.org/2000/svg', 'svg') : document.createElement(tag);
+  if (a) for (const k in a) {
+    const v = a[k];
+    if (k === 'class') e.setAttribute('class', v);
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/\s+/g, ' ').trim();
+const D2R = Math.PI / 180;
+const mu = lon => (lon + 180) / 360;
+const mv = lat => { const s = Math.sin(lat * D2R); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+const unlon = u => u * 360 - 180;
+const unlat = v => Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) / D2R;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- colori ---- */
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mixc = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
+const lumi = c => { const v = hx(c).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const colCache = new Map();
+function rgb(c) {
+  let r = colCache.get(c); if (r) return r;
+  let m;
+  if ((m = /^#([0-9a-f]{3})$/i.exec(c))) r = [...m[1]].map(x => parseInt(x + x, 16));
+  else if ((m = /^#([0-9a-f]{6})$/i.exec(c))) r = hx(c);
+  else if ((m = /rgba?\(([^)]+)\)/.exec(c))) r = m[1].split(',').slice(0, 3).map(Number);
+  else r = [128, 128, 128];
+  colCache.set(c, r); return r;
+}
+const alpha = (c, a) => { const v = rgb(c); return `rgba(${v[0]},${v[1]},${v[2]},${a})`; };
+
+/* =====================================================================
+   Tema (condiviso con l'app: localStorage "godeep:v1")
+   ===================================================================== */
+const LS = 'godeep:v1', MS = 'mappa:v1';
+const CU_DEF = { bg: '#faf9f5', bg2: '#f1efe8', card: '#ffffff', ink: '#1f1e1d', ink2: '#6a675f', accent: '#b8532f' };
+let pal = {};
+let customKeys = [];
+function applyTheme() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(LS) || '{}').set || {}; } catch (e) {}
+  let t = s.th;
+  if (!['light', 'dark', 'pergamena', 'custom'].includes(t)) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const r = document.documentElement;
+  customKeys.forEach(k => r.style.removeProperty(k)); customKeys = [];
+  r.setAttribute('data-theme', t);
+  if (t === 'custom' && s.cu && s.cu.bg) {
+    const c = { ...CU_DEF, ...s.cu }, dk = lumi(c.bg) < .4;
+    const sea = mixc(c.bg, dk ? '#0b1620' : '#5d8aa3', dk ? .5 : .3);
+    const v = {
+      '--bg': c.bg, '--bg2': c.bg2, '--card': c.card, '--ink': c.ink, '--ink2': c.ink2, '--ink3': mixc(c.ink2, c.bg, .45),
+      '--line': alpha(c.ink, .12), '--accent': c.accent, '--accent-ink': lumi(c.accent) > .45 ? '#1f1e1d' : '#ffffff',
+      '--accent-soft': alpha(c.accent, .13), '--glass': alpha(c.bg, .72), '--panel': alpha(c.bg, .9),
+      '--shadow': '0 14px 44px ' + (dk ? 'rgba(0,0,0,.55)' : alpha(c.ink, .16)), 'color-scheme': dk ? 'dark' : 'light',
+      '--m-sea': sea, '--m-sea2': mixc(sea, c.ink, .08), '--m-land': c.bg, '--m-coast': mixc(sea, c.ink, .35),
+      '--m-lake': mixc(sea, c.bg, .25), '--m-river': mixc('#5d8aa3', c.bg, dk ? .45 : .1), '--m-border': mixc(c.bg, c.ink, .3),
+      '--m-ink': c.ink, '--m-ink2': c.ink2, '--m-water': mixc('#4f7f94', c.bg, dk ? .2 : 0), '--m-halo': c.bg, '--m-mount': mixc('#8a5a3a', c.ink, dk ? .1 : 0),
+    };
+    for (const k in v) { r.style.setProperty(k, v[k]); customKeys.push(k); }
+  }
+  const g = n => getComputedStyle(r).getPropertyValue(n).trim();
+  pal = { sea: g('--m-sea'), sea2: g('--m-sea2'), land: g('--m-land'), coast: g('--m-coast'), lake: g('--m-lake'), river: g('--m-river'),
+          border: g('--m-border'), ink: g('--m-ink'), ink2: g('--m-ink2'), water: g('--m-water'), halo: g('--m-halo'), mount: g('--m-mount'),
+          accent: g('--accent'), accentInk: g('--accent-ink'), dark: lumi(rgb(g('--m-land')).length ? '#' + rgb(g('--m-land')).map(x => x.toString(16).padStart(2, '0')).join('') : '#ffffff') < .4 };
+  $('#tc').content = g('--bg');
+  S && (S.dirty = true);
+}
+
+/* =====================================================================
+   Stato
+   ===================================================================== */
+const prefs = Object.assign({ relief: true, rstyle: 'shade', rint: .6, rtint: .6, rdepth: true, borders: false, grid: true, sure: false, terr: true, phide: false, cats: { s: 1, r: 1, m: 1, w: 1, o: 1 } }, store.get(MS, {}));
+const S = {
+  W: 0, H: 0, dpr: 1,
+  u: mu(35.2), v: mv(32.0), z: 7.4, minZ: 3.6, maxZ: 16.5,
+  dirty: true, sel: null, hover: null, chapter: null, journey: null, jstop: -1, jplay: false, jprog: 0,
+  q: '', tab: 'places', anim: null, bloom: 0, era: 0, fi: 0,
+};
+let P = [], byId = new Map(), books = [], types = {}, GEO = {}, JR = [], BASE = null, NP = 0;
+let hits = [];
+let PER = null, TER = null, lastLand = null;      // epoche (data/periods.json): facoltativo, se manca il filtro non compare
+
+/* =====================================================================
+   Dati
+   ===================================================================== */
+async function loadAll() {
+  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+  const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [pl, geo, jr, base, per, ter] = await Promise.all([get('data/places.json'), get('data/geo.json'), get('data/journeys.json'), get('data/base.json'), opt('data/periods.json'), opt('data/territories.json')]);
+  books = pl.books; types = pl.types; P = pl.places; JR = jr; PER = per; TER = ter;
+  prepare(geo, base);
+}
+
+function unpack(arr, q) {
+  const n = arr.length / 2, out = new Float64Array(arr.length);
+  let x = 0, y = 0, bu0 = 9, bv0 = 9, bu1 = -9, bv1 = -9;
+  for (let i = 0; i < n; i++) {
+    if (i === 0) { x = arr[0]; y = arr[1]; } else { x += arr[2 * i]; y += arr[2 * i + 1]; }
+    const u = mu(x / q), v = mv(y / q);
+    out[2 * i] = u; out[2 * i + 1] = v;
+    if (u < bu0) bu0 = u; if (u > bu1) bu1 = u; if (v < bv0) bv0 = v; if (v > bv1) bv1 = v;
+  }
+  return { p: out, b: [bu0, bv0, bu1, bv1] };
+}
+function projLine(coords) {
+  const out = new Float64Array(coords.length * 2);
+  let bu0 = 9, bv0 = 9, bu1 = -9, bv1 = -9;
+  coords.forEach(([lo, la], i) => {
+    const u = mu(lo), v = mv(la); out[2 * i] = u; out[2 * i + 1] = v;
+    if (u < bu0) bu0 = u; if (u > bu1) bu1 = u; if (v < bv0) bv0 = v; if (v > bv1) bv1 = v;
+  });
+  return { p: out, b: [bu0, bv0, bu1, bv1] };
+}
+
+function prepare(geo, base) {
+  // base
+  const q = base.q;
+  BASE = {
+    bbox: base.bbox,
+    land: base.land.map(l => l.map(r => unpack(r, q))),
+    lakes: base.lakes.map(l => l.map(r => unpack(r, q))),
+    rivers: base.rivers.map(r => ({ s: r.s, n: r.n, ...unpack(r.p, q) })),
+    borders: base.borders.map(b => unpack(b, q)),
+    countries: base.countries.map(c => ({ n: c[0], u: mu(c[1]), v: mv(c[2]), r: c[3] })),
+    seas: base.seas.map(s => ({ n: s[0], u: mu(s[1]), v: mv(s[2]), a: s[3] * D2R, sz: s[4] })),
+  };
+  BASE.bb = { u0: mu(base.bbox[0]), u1: mu(base.bbox[2]), v0: mv(base.bbox[3]), v1: mv(base.bbox[1]) };
+
+  // luoghi
+  P.forEach((p, i) => {
+    p.i = i; p.vc = p.v.length;
+    if (p.ll) { p.x = mu(p.ll[0]); p.y = mv(p.ll[1]); }
+    p.key = norm([p.n, p.e, p.m, ...(p.al || []), ...(p.alt || []).map(a => a.m)].filter(Boolean).join(' '));
+    byId.set(p.id, p);
+  });
+  const ranked = P.filter(p => p.ll).sort((a, b) => score(b) - score(a));
+  NP = ranked.length;
+  ranked.forEach((p, i) => { p.rank = i; });
+  P.forEach(p => {
+    if (!p.ll) return;
+    let z = 4.3 + 7.4 * Math.pow(p.rank / NP, .68);
+    if (p.c === 'r') z -= 1.4; else if (p.c === 'm') z += .15; else if (p.c === 'w' && (p.t === 'river' || p.t === 'body of water')) z -= .5;
+    if (p.k === 1) z += .5;
+    p.z0 = z;
+    p.tier = p.rank < 40 ? 3 : p.rank < 200 ? 2 : 1;
+  });
+  P.forEach(p => { if (p.g && GEO) {} });
+  for (const id in geo) {
+    const g = geo[id], p = byId.get(id);
+    if (!p) continue;
+    const parts = g.c.map(projLine);
+    const b = parts.reduce((a, x) => [Math.min(a[0], x.b[0]), Math.min(a[1], x.b[1]), Math.max(a[2], x.b[2]), Math.max(a[3], x.b[3])], [9, 9, -9, -9]);
+    GEO[id] = { t: g.t, parts, b };
+  }
+  // itinerari: calcola i tratti
+  JR.forEach(buildJourney);
+  if (PER) { P.forEach(p => { p.pm = PER.places[p.id] || 0; }); JR.forEach(j => { j.pm = PER.journeys[j.id] || 0; }); }
+  if (TER) TER.frames.forEach(f => {
+    f.names = new Set(f.z.map(t => t.n));
+    f.z.forEach(t => {
+      const n = t.c.length; t.u = new Float64Array(n); t.v = new Float64Array(n);
+      let b = [9, 9, -9, -9];
+      t.c.forEach((q, i) => { t.u[i] = mu(q[0]); t.v[i] = mv(q[1]); b = [Math.min(b[0], t.u[i]), Math.min(b[1], t.v[i]), Math.max(b[2], t.u[i]), Math.max(b[3], t.v[i])]; });
+      t.b = b; t.lx = mu(t.l[0]); t.ly = mv(t.l[1]);
+    });
+  });
+}
+function score(p) { return p.vc * (p.k === 1 ? .7 : 1) * (p.c === 'r' ? 1.15 : 1) + (p.k === 3 ? 2 : 0); }
+
+/* =====================================================================
+   Itinerari: geometria dei tratti
+   ===================================================================== */
+function buildJourney(j) {
+  j.stops = j.stops.filter(s => byId.get(s.p) && byId.get(s.p).ll);
+  j.legs = [];
+  let total = 0;
+  for (let i = 1; i < j.stops.length; i++) {
+    const a = byId.get(j.stops[i - 1].p), b = byId.get(j.stops[i].p), st = j.stops[i];
+    const pts = [[a.x, a.y]];
+    if (st.via) st.via.forEach(([lo, la]) => pts.push([mu(lo), mv(la)]));
+    pts.push([b.x, b.y]);
+    let path;
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    if (dist < 1e-6) { j.legs.push({ path: [[a.x, a.y]], len: 0, sea: !!st.sea, loop: true }); continue; }
+    if (st.sea && pts.length === 2) {
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, nx = -(b.y - a.y), ny = (b.x - a.x);
+      const k = .16, cx = mx + nx * k, cy = my + ny * k;
+      path = [];
+      for (let t = 0; t <= 1.0001; t += 1 / 28) path.push([(1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x, (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y]);
+    } else if (st.sea) {
+      path = smooth(pts);
+    } else {
+      path = pts.length > 2 ? smooth(pts) : pts;
+    }
+    let len = 0;
+    for (let k = 1; k < path.length; k++) len += Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1]);
+    j.legs.push({ path, len, sea: !!st.sea, from: i - 1, to: i });
+    total += len;
+  }
+  j.total = total;
+  const xs = [], ys = [];
+  j.stops.forEach(s => { const p = byId.get(s.p); xs.push(p.x); ys.push(p.y); });
+  j.legs.forEach(l => l.path.forEach(p => { xs.push(p[0]); ys.push(p[1]); }));
+  j.b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+function smooth(pts) {            // Catmull-Rom
+  const out = [];
+  const P0 = [pts[0], ...pts, pts[pts.length - 1]];
+  for (let i = 1; i < P0.length - 2; i++) {
+    const p0 = P0[i - 1], p1 = P0[i], p2 = P0[i + 1], p3 = P0[i + 2];
+    for (let t = 0; t < 1; t += 1 / 14) {
+      const t2 = t * t, t3 = t2 * t;
+      out.push([.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                .5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/* =====================================================================
+   Canvas e vista
+   ===================================================================== */
+const cv = $('#map'); let ctx = cv.getContext('2d');
+const DESK = matchMedia('(hover:hover) and (pointer:fine)').matches;   // PC con mouse o trackpad
+const UIF = () => getComputedStyle(document.documentElement).getPropertyValue('--ui').trim() || 'system-ui, sans-serif';
+let UI_F = 'system-ui, sans-serif';
+const sz = () => 256 * Math.pow(2, S.z);
+const wide = () => innerWidth >= 820;
+
+function pad() {         // area coperta dal pannello
+  if (wide()) return { l: document.body.classList.contains('phidden') ? 76 : 396 + 24, r: 64, t: 12, b: 28 };
+  const bar = $('#mbar').offsetHeight, vis = sheetState === 'hidden' ? 0 : Math.min(sheetHeight(sheetState), sheetHeight('mid'));
+  return { l: 8, r: 58, t: 60, b: bar + vis + 8 };
+}
+function resize() {
+  const r = cv.getBoundingClientRect();
+  S.W = r.width; S.H = r.height; S.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = Math.round(S.W * S.dpr); cv.height = Math.round(S.H * S.dpr);
+  S.minZ = minZoom(); if (S.z < S.minZ) S.z = S.minZ;
+  clampView(); S.dirty = true; snap.ok = false;
+  if (PER) updateEraUI();
+}
+function minZoom() {
+  if (!BASE) return 3.5;
+  const du = BASE.bb.u1 - BASE.bb.u0, dv = BASE.bb.v1 - BASE.bb.v0;
+  return Math.max(3.2, Math.log2(Math.max(S.W / (256 * du), S.H / (256 * dv))) + .02);
+}
+function clampView() {
+  if (!BASE) return;
+  const s = sz(), hw = S.W / 2 / s, hh = S.H / 2 / s, b = BASE.bb;
+  S.u = b.u1 - b.u0 <= 2 * hw ? (b.u0 + b.u1) / 2 : clamp(S.u, b.u0 + hw, b.u1 - hw);
+  S.v = b.v1 - b.v0 <= 2 * hh ? (b.v0 + b.v1) / 2 : clamp(S.v, b.v0 + hh, b.v1 - hh);
+}
+const toX = u => (u - S.u) * sz() + S.W / 2;
+const toY = v => (v - S.v) * sz() + S.H / 2;
+function viewBounds(m = 0) {
+  const s = sz();
+  return [S.u - (S.W / 2 + m) / s, S.v - (S.H / 2 + m) / s, S.u + (S.W / 2 + m) / s, S.v + (S.H / 2 + m) / s];
+}
+const inter = (b, v) => !(b[2] < v[0] || b[0] > v[2] || b[3] < v[1] || b[1] > v[3]);
+
+/* spostamento animato della vista */
+function flyTo(u, v, z, ms = 900, usePad = true) {
+  cancelAnim();
+  const pd = usePad ? pad() : { l: 0, r: 0, t: 0, b: 0 };
+  z = clamp(z, S.minZ, S.maxZ);
+  const s1 = 256 * Math.pow(2, z);
+  const cx = (S.W + pd.l - pd.r) / 2, cy = (S.H + pd.t - pd.b) / 2;
+  let tu = u - (cx - S.W / 2) / s1, tv = v - (cy - S.H / 2) / s1;
+  const sv = { u: S.u, v: S.v, z: S.z };
+  if (reduceMotion) ms = 0;
+  if (ms <= 0) { S.u = tu; S.v = tv; S.z = z; clampView(); S.dirty = true; return; }
+  const t0 = performance.now();
+  // zoom "a volo d'uccello" se la distanza e' grande
+  const dist = Math.hypot((tu - sv.u) * sz(), (tv - sv.v) * sz());
+  S.anim = { t0, step(now) {
+    const t = clamp((now - t0) / ms, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const hop = dist > S.W * 1.2 ? Math.sin(Math.PI * e) * Math.min(1.6, Math.log2(dist / S.W + 1) * .9) : 0;
+    const zz = sv.z + (z - sv.z) * e - hop;
+    const k = (zz === sv.z && z === sv.z) ? e : e;
+    S.z = clamp(zz, S.minZ, S.maxZ);
+    // interpolo il centro in coordinate di mondo, correggendo con lo zoom corrente
+    S.u = sv.u + (tu - sv.u) * k; S.v = sv.v + (tv - sv.v) * k;
+    clampView(); S.dirty = true;
+    return t < 1;
+  } };
+  kick();
+}
+function fitBounds(b, ms = 900, extra = 0) {
+  const pd = pad(), aw = Math.max(80, S.W - pd.l - pd.r - extra * 2), ah = Math.max(80, S.H - pd.t - pd.b - extra * 2);
+  const du = Math.max(b[2] - b[0], 1e-5), dv = Math.max(b[3] - b[1], 1e-5);
+  const z = clamp(Math.log2(Math.min(aw / (256 * du), ah / (256 * dv))), S.minZ, 10.5);
+  flyTo((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, z, ms);
+}
+function cancelAnim() { S.anim = null; }
+let raf = 0;
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+function frame(now) {
+  raf = 0;
+  let more = false;
+  if (S.anim) { const an = S.anim; if (an.step(now)) more = true; else if (S.anim === an) S.anim = null; if (DESK) lastMove = now; }
+  if (S.inertia) { if (DESK) lastMove = now; more = inertiaStep(now) || more; }
+  if (S.jplay) { more = journeyStep(now) || more; }
+  if (DESK && drag && moved && S.dirty) lastMove = now;
+  const moving = DESK && !S.jplay && now - lastMove < SETTLE;
+  if (S.bloom > 0 && !moving) { S.bloom = Math.max(0, S.bloom - 1 / 38); S.dirty = true; more = true; }
+  if (S.dirty) {
+    S.dirty = false;
+    if (moving) drawMoving(); else { draw(); if (DESK && !S.jplay && !(S.bloom > 0)) planSnap(); }
+  }
+  if (moving) { clearTimeout(settleT); settleT = setTimeout(() => { S.dirty = true; kick(); }, SETTLE + 10); }
+  if (more || S.dirty) kick();
+}
+/* --- PC: durante spostamento e zoom si muove un'immagine gia' pronta (con un margine
+   attorno allo schermo); il disegno completo e nitido torna appena ci si ferma. --- */
+const SETTLE = 140;
+const snap = { c: null, g: null, ok: false, u: 0, v: 0, z: 0, W: 0, H: 0, sig: '', at: 0 };
+let lastMove = -1e9, settleT = 0, snapT = 0;
+const snapSig = () => [S.sel && S.sel.id, S.journey && S.journey.j.c, S.jstop, S.jprog, S.chapter && [...S.chapter.set].join(), pal.sea, pal.accent, JSON.stringify(prefs)].join('|');
+function renderSnap() {
+  if (!BASE || !S.W) return;
+  if (!snap.c) { snap.c = document.createElement('canvas'); snap.g = snap.c.getContext('2d', { alpha: false }); }
+  const W = S.W, H = S.H, dpr = S.dpr, main = ctx, keep = hits, bloom = S.bloom;
+  const sw = Math.round(W * 1.36), sh = Math.round(H * 1.36), d = Math.min(dpr, 1.25);
+  const cw = Math.round(sw * d), ch = Math.round(sh * d);
+  if (snap.c.width !== cw || snap.c.height !== ch) { snap.c.width = cw; snap.c.height = ch; }
+  try { ctx = snap.g; S.W = sw; S.H = sh; S.dpr = d; S.bloom = 0; draw(true); }
+  finally { ctx = main; S.W = W; S.H = H; S.dpr = dpr; S.bloom = bloom; hits = keep; }
+  Object.assign(snap, { ok: true, u: S.u, v: S.v, z: S.z, W: sw, H: sh, sig: snapSig(), at: performance.now() });
+}
+function planSnap() {      // prepara l'immagine a mappa ferma, cosi' il prossimo movimento parte subito
+  clearTimeout(snapT);
+  snapT = setTimeout(() => { if (performance.now() - lastMove >= SETTLE && !S.anim && !S.inertia && !drag && !S.jplay) renderSnap(); }, 220);
+}
+function snapPlace() {
+  const s = sz(), k = s / (256 * Math.pow(2, snap.z)), w = snap.W * k, h2 = snap.H * k;
+  const x = (snap.u - S.u) * s + S.W / 2 - w / 2, y = (snap.v - S.v) * s + S.H / 2 - h2 / 2;
+  return { k, x, y, w, h: h2, covers: x <= 0 && y <= 0 && x + w >= S.W && y + h2 >= S.H };
+}
+function drawMoving() {
+  let q = snap.ok ? snapPlace() : null;
+  if (!q || snap.sig !== snapSig() || ((!q.covers || q.k > 1.5 || q.k < .74) && performance.now() - snap.at > 180)) { renderSnap(); q = snapPlace(); }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  if (!q.covers) { ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, S.W, S.H); }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
+  ctx.drawImage(snap.c, q.x, q.y, q.w, q.h);
+  drawVignette();
+  updateScale();
+}
+const dirty = () => { S.dirty = true; kick(); };
+
+/* =====================================================================
+   Rilievo: ombreggiatura Esri (Hillshade o Shaded Relief) + colori per
+   altitudine e profondita' del mare da tessere altimetriche (Terrarium).
+   Tutto facoltativo: senza rete la mappa resta quella di base.
+   ===================================================================== */
+const RSRC = {
+  shade: 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',
+  atlas: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+};
+const tiles = new Map(); const failedBy = { shade: 0, atlas: 0 }; let atlasFail = false;
+function tile(src, z, x, y) {
+  const k = src + '/' + z + '/' + x + '/' + y; let t = tiles.get(k);
+  if (t) return t;
+  if (tiles.size > 400) { const first = tiles.keys().next().value; tiles.delete(first); }
+  const img = new Image(); t = { img, ok: false, err: false };
+  img.onload = () => { t.ok = true; dirty(); };
+  img.onerror = () => {
+    t.err = true;
+    if (++failedBy[src] > 12) { if (src === 'shade') prefs.relief_failed = true; else { atlasFail = true; dirty(); } }
+  };
+  img.decoding = 'async';
+  img.src = RSRC[src].replace('{z}', z).replace('{x}', x).replace('{y}', y);
+  tiles.set(k, t); return t;
+}
+/* rettangolo intero di una tessera: tessere adiacenti senza sovrapposizioni ne' spazi */
+function tileRect(x, y, n) {
+  const X0 = Math.floor(toX(x / n)), X1 = Math.floor(toX((x + 1) / n)), Y0 = Math.floor(toY(y / n)), Y1 = Math.floor(toY((y + 1) / n));
+  return [X0, Y0, Math.max(1, X1 - X0), Math.max(1, Y1 - Y0)];
+}
+function eachTile(vb, tzMin, tzMax, fn) {
+  const tz = clamp(Math.round(S.z + .2), tzMin, tzMax), n = Math.pow(2, tz);
+  const x0 = Math.floor(vb[0] * n), x1 = Math.floor(vb[2] * n), y0 = Math.floor(vb[1] * n), y1 = Math.floor(vb[3] * n);
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 90) return;
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+    if (y < 0 || y >= n) continue;
+    fn(tz, ((x % n) + n) % n, y, tileRect(x, y, n));
+  }
+}
+/* stile effettivo: se l'atlante non e' raggiungibile si ricade sull'ombreggiato */
+const reliefStyle = () => (prefs.rstyle === 'atlas' && !atlasFail) ? 'atlas' : 'shade';
+const online = () => navigator.onLine !== false;
+function drawRelief(vb, src) {
+  if (!prefs.relief || prefs.relief_failed || S.z < 4.2 || !online()) return;
+  eachTile(vb, 4, 11, (tz, x, y, r) => {
+    const t = tile(src, tz, x, y);
+    if (t.ok) ctx.drawImage(t.img, r[0], r[1], r[2], r[3]);
+  });
+}
+
+/* --- altimetria (Terrarium: quota = R*256 + G + B/256 - 32768, in metri) --- */
+const TERR_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const TN = 128;
+const terr = new Map(); let terrFail = 0, terrOff = false;
+function terrTile(z, x, y) {
+  const k = z + '/' + x + '/' + y; let t = terr.get(k);
+  if (t) return t;
+  if (terr.size > 160) { const first = terr.keys().next().value; terr.delete(first); }
+  t = { ok: false, el: null, key: '', land: null, sea: null }; terr.set(k, t);
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, 256, 256).data, el = new Float32Array(TN * TN);
+      for (let j = 0; j < TN; j++) for (let i = 0; i < TN; i++) {
+        const o = ((j * 2) * 256 + i * 2) * 4; el[j * TN + i] = d[o] * 256 + d[o + 1] + d[o + 2] / 256 - 32768;
+      }
+      t.el = el; t.ok = true; dirty();
+    } catch (e) { if (++terrFail > 3) terrOff = true; }
+  };
+  img.onerror = () => { if (++terrFail > 12) { terrOff = true; dirty(); } };
+  img.src = TERR_URL.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+  return t;
+}
+/* rampe di colore, tarate sul tema */
+const HYPS = [[0, '#a9c47f'], [150, '#c3d08c'], [400, '#e2dc9e'], [800, '#e6cd96'], [1300, '#d9b27f'], [2000, '#c49872'], [3000, '#a9795b'], [4000, '#cfc3b8'], [5000, '#f2efec']];
+let ramp = { key: '', land: null, shallow: null, deep: null };
+function buildRamp() {
+  const key = (pal.dark ? 'd' : 'l') + pal.sea;
+  if (ramp.key === key) return ramp;
+  const land = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const e = Math.pow(i / 255, 2) * 4500; let a = HYPS[0], b = HYPS[HYPS.length - 1];
+    for (let j = 0; j < HYPS.length - 1; j++) if (e >= HYPS[j][0] && e <= HYPS[j + 1][0]) { a = HYPS[j]; b = HYPS[j + 1]; break; }
+    const f = clamp((e - a[0]) / Math.max(1, b[0] - a[0]), 0, 1), A = rgb(a[1]), B = rgb(b[1]);
+    for (let c = 0; c < 3; c++) { const v = A[c] + (B[c] - A[c]) * f; land[i * 3 + c] = pal.dark ? v * .5 : v; }
+  }
+  ramp = {
+    key, land,
+    shallow: rgb(mixc(rgbHex(pal.sea), pal.dark ? '#6a97ab' : '#ffffff', .6)),
+    deep: rgb(mixc(rgbHex(pal.sea), pal.dark ? '#000000' : '#2f5f7d', .6)),
+  };
+  return ramp;
+}
+function terrCanvases(t) {
+  const R = buildRamp();
+  if (t.key === R.key && t.land) return t;
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = TN; return c; };
+  const cl = mk(), cs = mk(), gl = cl.getContext('2d'), gs = cs.getContext('2d');
+  const il = gl.createImageData(TN, TN), is = gs.createImageData(TN, TN), dl = il.data, ds = is.data, el = t.el;
+  for (let i = 0; i < el.length; i++) {
+    const e = el[i], o = i * 4;
+    // terra (la quota negativa, come il Mar Morto, viene trattata come 0)
+    const idx = Math.min(255, Math.round(Math.sqrt(Math.max(e, 0) / 4500) * 255));
+    dl[o] = R.land[idx * 3]; dl[o + 1] = R.land[idx * 3 + 1]; dl[o + 2] = R.land[idx * 3 + 2]; dl[o + 3] = 255;
+    // mare: chiaro vicino alla costa, scuro al largo
+    if (e < 0) {
+      const d = -e, as = Math.max(0, 1 - d / 400) * .6, ad = clamp((d - 300) / 2200, 0, 1) * .6;
+      const a = as + ad * (1 - as);
+      if (a > 0) for (let c = 0; c < 3; c++) ds[o + c] = (R.shallow[c] * as + R.deep[c] * ad * (1 - as)) / a;
+      ds[o + 3] = a * 255;
+    }
+  }
+  gl.putImageData(il, 0, 0); gs.putImageData(is, 0, 0);
+  t.land = cl; t.sea = cs; t.key = R.key; return t;
+}
+function drawTerr(vb, kind) {
+  if (terrOff || !online()) return;
+  eachTile(vb, 3, 11, (tz, x, y, r) => {
+    const t = terrTile(tz, x, y);
+    if (!t.ok) return;
+    ctx.drawImage(terrCanvases(t)[kind], r[0], r[1], r[2], r[3]);
+  });
+}
+
+/* =====================================================================
+   Disegno
+   ===================================================================== */
+const textW = new Map();
+function tw(font, text) {
+  const k = font + '|' + text; let w = textW.get(k);
+  if (w == null) { ctx.font = font; w = ctx.measureText(text).width; if (textW.size > 6000) textW.clear(); textW.set(k, w); }
+  return w;
+}
+function spaced(text, x, y, sp, align = 'center', stroke = null, fill = null) {
+  const chars = [...text]; ctx.textAlign = 'left';
+  const ws = chars.map(c => ctx.measureText(c).width);
+  const total = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+  let cx = align === 'center' ? x - total / 2 : x;
+  for (let i = 0; i < chars.length; i++) {
+    if (stroke) ctx.strokeText(chars[i], cx, y);
+    if (fill) ctx.fillText(chars[i], cx, y);
+    cx += ws[i] + sp;
+  }
+  return total;
+}
+function spacedWidth(font, text, sp) {
+  ctx.font = font; return [...text].reduce((a, c) => a + ctx.measureText(c).width, 0) + sp * (text.length - 1);
+}
+
+const CATS = { s: 'Città', r: 'Regioni', m: 'Monti', w: 'Acque', o: 'Altro' };
+const REGION_HUES = ['#b8532f', '#6b8f3a', '#2f6f8f', '#8a5aa8', '#c08a1c', '#a3374b', '#3f7f7a', '#7a6a50'];
+const hueOf = p => REGION_HUES[parseInt(p.id.slice(1, 4), 16) % REGION_HUES.length];
+
+function placeVisible(p) {
+  if (!p.ll) return false;
+  if (prefs.sure && p.k < 3) return false;
+  if (!prefs.cats[p.c]) return false;
+  if (S.era && !(p.pm & (1 << (S.era - 1)))) return false;
+  return true;
+}
+function forced(p) {
+  return S.sel === p || (S.journey && S.journey.set.has(p.id)) || (S.chapter && S.chapter.set.has(p.id));
+}
+
+function draw(offscreen) {
+  if (!BASE) return;
+  const W = S.W, H = S.H, s = sz(), vb = viewBounds(40);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, W, H);
+  hits = [];
+
+  const lod = S.z < 5.6 ? 0 : S.z < 7.8 ? 1 : 2;
+  // ---- terra
+  const landPath = new Path2D();
+  for (const r of BASE.land[lod]) {
+    if (!inter(r.b, vb)) continue;
+    const a = r.p; landPath.moveTo(toX(a[0]), toY(a[1]));
+    for (let i = 2; i < a.length; i += 2) landPath.lineTo(toX(a[i]), toY(a[i + 1]));
+    landPath.closePath();
+  }
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  // profondita' del mare (solo fuori dalla terra)
+  const seaTerr = prefs.rdepth && !terrOff && online();
+  if (seaTerr) {
+    ctx.save();
+    const outside = new Path2D(); outside.rect(-60, -60, W + 120, H + 120); outside.addPath(landPath); ctx.clip(outside, 'evenodd');
+    drawTerr(vb, 'sea');
+    ctx.restore();
+  } else if (prefs.rdepth) {
+    // senza rete: piattaforma costiera simulata con aloni sfumati
+    ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .3 : .28); ctx.lineWidth = 30; ctx.stroke(landPath);
+    ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .4 : .38); ctx.lineWidth = 20; ctx.stroke(landPath);
+  }
+  // alone costiero
+  ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .55 : .5); ctx.lineWidth = 14; ctx.stroke(landPath);
+  ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .7 : .6); ctx.lineWidth = 7; ctx.stroke(landPath);
+  ctx.fillStyle = pal.land; ctx.fill(landPath, 'evenodd');
+  const rs = reliefStyle(), rI = clamp(prefs.rint, 0, 1) / .5;
+  // colori per altitudine
+  if (prefs.rtint > 0 && rs === 'shade' && !terrOff && online()) {
+    ctx.save(); ctx.clip(landPath, 'evenodd');
+    ctx.globalCompositeOperation = pal.dark ? 'source-over' : 'multiply'; ctx.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .75 : .9);
+    drawTerr(vb, 'land');
+    ctx.restore();
+  }
+  // ombreggiatura: piu' morbida da lontano, piu' netta da vicino
+  if (prefs.relief && !prefs.relief_failed && S.z >= 4.2 && prefs.rint > 0) {
+    ctx.save(); ctx.clip(landPath, 'evenodd');
+    if (rs === 'atlas') {
+      ctx.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
+      ctx.globalAlpha = clamp(pal.dark ? .1 + prefs.rint * .3 : .3 + prefs.rint * .8, 0, .95);
+    } else {
+      ctx.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
+      ctx.globalAlpha = clamp((pal.dark ? clamp(.17 + (S.z - 5) * .04, .17, .34) : clamp(.34 + (S.z - 5) * .07, .34, .68)) * rI, 0, .95);
+    }
+    drawRelief(vb, rs);
+    ctx.restore();
+  }
+  ctx.strokeStyle = alpha(pal.coast, .95); ctx.lineWidth = .9; ctx.stroke(landPath);
+  lastLand = landPath; drawTerritories(landPath, vb);
+
+  // ---- laghi e fiumi
+  const lakePath = new Path2D();
+  for (const r of BASE.lakes[lod]) {
+    if (!inter(r.b, vb)) continue;
+    const a = r.p; lakePath.moveTo(toX(a[0]), toY(a[1]));
+    for (let i = 2; i < a.length; i += 2) lakePath.lineTo(toX(a[i]), toY(a[i + 1]));
+    lakePath.closePath();
+  }
+  ctx.fillStyle = pal.lake; ctx.fill(lakePath, 'evenodd');
+  ctx.strokeStyle = alpha(pal.coast, .8); ctx.lineWidth = .8; ctx.stroke(lakePath);
+
+  const zf = clamp(.7 + (S.z - 5) * .2, .7, 2.2);
+  const bibRivers = riverNames;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const r of BASE.rivers) {
+    if (r.s > 4 + (S.z - 5) * 1.4) continue;
+    if (!inter(r.b, vb)) continue;
+    if (r.n && bibRivers.has(norm(r.n))) continue;
+    ctx.strokeStyle = alpha(pal.river, .75); ctx.lineWidth = Math.max(.6, (1.1 + (9 - r.s) * .08) * zf * .6);
+    const a = r.p; ctx.beginPath(); ctx.moveTo(toX(a[0]), toY(a[1]));
+    for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1]));
+    ctx.stroke();
+  }
+
+  // ---- reticolo
+  if (prefs.grid) drawGrid(vb);
+
+  // ---- confini moderni
+  if (prefs.borders) {
+    ctx.strokeStyle = alpha(pal.border, .8); ctx.lineWidth = .9; ctx.setLineDash([5, 4]);
+    for (const b of BASE.borders) {
+      if (!inter(b.b, vb)) continue;
+      const a = b.p; ctx.beginPath(); ctx.moveTo(toX(a[0]), toY(a[1]));
+      for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1]));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // ---- regioni (aree) e fiumi biblici
+  drawGeometries(vb);
+
+  // ---- etichette: mari, stati, regioni
+  const grid = new Grid();
+  drawSeaLabels(grid);
+  if (prefs.borders) drawCountryLabels(grid);
+  drawTerrLabels(grid, 'big');
+
+  // ---- itinerario sotto ai simboli
+  if (S.journey) drawJourneyLines();
+
+  // ---- luoghi, poi i nomi delle regioni negli spazi liberi
+  drawPlaces(vb, grid);
+  drawRegionLabels(vb, grid);
+  drawTerrLabels(grid, 'small');
+
+  // ---- selezione
+  if (S.sel) drawSelection();
+  if (S.journey) drawJourneyStops(grid);
+
+  if (!offscreen) { drawVignette(); updateScale(); }
+}
+
+/* griglia di collisione per le etichette */
+class Grid {
+  constructor() { this.c = 80; this.m = new Map(); }
+  _k(x, y) { return x + ',' + y; }
+  hit(r, own) {
+    const c = this.c;
+    for (let gx = Math.floor(r[0] / c); gx <= Math.floor(r[2] / c); gx++) for (let gy = Math.floor(r[1] / c); gy <= Math.floor(r[3] / c); gy++) {
+      const l = this.m.get(this._k(gx, gy)); if (!l) continue;
+      for (const o of l) if (!(own !== undefined && o.own === own) && !(o[2] < r[0] || o[0] > r[2] || o[3] < r[1] || o[1] > r[3])) return true;
+    }
+    return false;
+  }
+  add(r) {
+    const c = this.c;
+    for (let gx = Math.floor(r[0] / c); gx <= Math.floor(r[2] / c); gx++) for (let gy = Math.floor(r[1] / c); gy <= Math.floor(r[3] / c); gy++) {
+      const k = this._k(gx, gy); let l = this.m.get(k); if (!l) this.m.set(k, l = []); l.push(r);
+    }
+  }
+}
+
+function drawGrid(vb) {
+  const z = S.z, step = z < 5 ? 10 : z < 6.4 ? 5 : z < 8 ? 2 : z < 9.4 ? 1 : .5;
+  const lo0 = unlon(vb[0]), lo1 = unlon(vb[2]), la1 = unlat(vb[1]), la0 = unlat(vb[3]);
+  ctx.save();
+  ctx.strokeStyle = alpha(pal.ink2, pal.dark ? .16 : .17); ctx.lineWidth = .7; ctx.setLineDash([1, 5]);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  const xs = [], ys = [];
+  for (let lo = Math.ceil(lo0 / step) * step; lo <= lo1; lo += step) { const x = toX(mu(lo)); xs.push([lo, x]); ctx.moveTo(x, 0); ctx.lineTo(x, S.H); }
+  for (let la = Math.ceil(la0 / step) * step; la <= la1; la += step) { const y = toY(mv(la)); ys.push([la, y]); ctx.moveTo(0, y); ctx.lineTo(S.W, y); }
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `600 10.5px ${UI_F}`; ctx.fillStyle = alpha(pal.ink2, .8); ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+  const pd = pad(), top = wide() ? 6 : 64;
+  for (const [lo, x] of xs) if (x > pd.l + 24 && x < S.W - pd.r) ctx.fillText(Math.abs(lo) + '°' + (lo < 0 ? 'O' : 'E'), x, top);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const rx = S.W - 8 - (wide() ? 0 : 0);
+  for (const [la, y] of ys) if (y > 28 && y < S.H - 40) ctx.fillText(Math.abs(la) + '°' + (la < 0 ? 'S' : 'N'), S.W - (wide() ? 70 : 62), y);
+  ctx.restore();
+}
+
+function drawGeometries(vb) {
+  const z = S.z, zf = clamp(.8 + (z - 5) * .22, .8, 2.6);
+  // aree
+  if (S.sel && GEO[S.sel.id] && GEO[S.sel.id].t === 'P') {
+    const list = [[S.sel, GEO[S.sel.id]]];
+    list.sort((a, b) => (b[1].b[2] - b[1].b[0]) * (b[1].b[3] - b[1].b[1]) - (a[1].b[2] - a[1].b[0]) * (a[1].b[3] - a[1].b[1]));
+    for (const [p, g] of list) {
+      const hue = hueOf(p), sel = true, n = g.parts.length;
+      const trace = part => { const a = part.p; ctx.moveTo(toX(a[0]), toY(a[1])); for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1])); ctx.closePath(); };
+      if (n > 1) {
+        // OpenBible "isobands": contorni annidati di confidenza. Il primo e' il piu' ampio e meno sicuro, l'ultimo
+        // il piu' stretto e sicuro. Vanno sovrapposti in trasparenza (piu' scuro = piu' probabile), non riempiti
+        // con la regola pari/dispari, che produrrebbe fasce alternate.
+        ctx.fillStyle = alpha(hue, 1 - Math.pow(1 - (pal.dark ? .5 : .46), 1 / n));
+        for (const part of g.parts) { ctx.beginPath(); trace(part); ctx.fill(); }
+        g.parts.forEach((part, k) => {
+          const outer = k === 0, inner = k === n - 1;
+          ctx.beginPath(); trace(part);
+          ctx.strokeStyle = alpha(hue, outer ? .8 : inner ? .7 : .22);
+          ctx.lineWidth = outer ? 1.8 : inner ? 1.4 : .7; ctx.setLineDash(outer ? [7, 5] : []); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      } else {
+        ctx.beginPath(); for (const part of g.parts) trace(part);
+        ctx.fillStyle = alpha(hue, sel ? .26 : pal.dark ? .13 : .105); ctx.fill('evenodd');
+        ctx.strokeStyle = alpha(hue, sel ? .95 : .55); ctx.lineWidth = sel ? 2.2 : 1.1; ctx.setLineDash(sel ? [] : [7, 5]); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+  }
+  // fiumi
+  for (const id in GEO) {
+    const g = GEO[id]; if (g.t !== 'L') continue;
+    const p = byId.get(id); if (!p || !placeVisible(p) || !inter(g.b, vb)) continue;
+    const imp = p.tier, sel = S.sel === p;
+    ctx.strokeStyle = sel ? pal.accent : alpha(pal.river, .95);
+    ctx.lineWidth = (sel ? 3.2 : imp === 3 ? 2.2 : 1.5) * zf * (sel ? .9 : .85);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const part of g.parts) {
+      const a = part.p; ctx.beginPath(); ctx.moveTo(toX(a[0]), toY(a[1]));
+      for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1]));
+      ctx.stroke();
+    }
+  }
+}
+// nomi dei fiumi biblici (per non duplicare quelli di Natural Earth)
+const riverNames = new Set();
+
+function labelText(ctx, text, x, y, font, fill, halo, hw = 3.2) {
+  ctx.font = font; ctx.lineWidth = hw; ctx.strokeStyle = halo; ctx.fillStyle = fill;
+  ctx.strokeText(text, x, y); ctx.fillText(text, x, y);
+}
+
+function drawSeaLabels(grid) {
+  const z = S.z; ctx.textBaseline = 'middle';
+  for (const sl of BASE.seas) {
+    const cut = sl.sz === 3 ? 7.4 : sl.sz === 2 ? 6.6 : 6;
+    if (z > cut || z < 3.7) continue;
+    const size = clamp((sl.sz === 3 ? 22 : sl.sz === 2 ? 15 : 12.5) * Math.pow(2, (z - 5) * .42), 11, sl.sz === 3 ? 46 : 28);
+    const x = toX(sl.u), y = toY(sl.v);
+    if (x < -200 || x > S.W + 200 || y < -80 || y > S.H + 80) continue;
+    const font = `italic 500 ${size}px ${UI_F}`; ctx.font = font;
+    const sp = size * .28, w = spacedWidth(font, sl.n.toUpperCase(), sp);
+    const r = [x - w / 2, y - size / 2, x + w / 2, y + size / 2];
+    if (grid.hit(r)) continue; grid.add(r);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(sl.a);
+    ctx.fillStyle = alpha(pal.water, pal.dark ? .8 : .72); ctx.font = font;
+    spaced(sl.n.toUpperCase(), 0, 0, sp, 'center', null, ctx.fillStyle);
+    ctx.restore();
+  }
+}
+function drawCountryLabels(grid) {
+  const z = S.z; if (z < 4.6 || z > 8.2) return;
+  ctx.textBaseline = 'middle';
+  for (const c of BASE.countries) {
+    if (c.r > (z < 5.4 ? 3 : z < 6.4 ? 5 : 9)) continue;
+    const x = toX(c.u), y = toY(c.v); if (x < 0 || x > S.W || y < 0 || y > S.H) continue;
+    const size = clamp(9.5 + (z - 5) * 1.5, 9.5, 14), font = `600 ${size}px ${UI_F}`; ctx.font = font;
+    const sp = size * .22, w = spacedWidth(font, c.n.toUpperCase(), sp);
+    const r = [x - w / 2, y - size / 2, x + w / 2, y + size / 2];
+    if (grid.hit(r)) continue; grid.add(r);
+    ctx.fillStyle = alpha(pal.ink2, .55); spaced(c.n.toUpperCase(), x, y, sp, 'center', null, ctx.fillStyle);
+  }
+}
+
+function drawRegionLabels(vb, grid) {
+  const z = S.z; ctx.textBaseline = 'middle';
+  const tf = curFrame(), tnames = tf ? tf.names : null;
+  for (const p of P) {
+    if (p.c !== 'r' || !placeVisible(p) || forced(p) && false) continue;
+    if (tnames && tnames.has(p.n)) continue;     // il nome e' gia' scritto dal territorio
+    if (!p.ll) continue;
+    const g = GEO[p.id];
+    let x = toX(p.x), y = toY(p.y);
+    if (x < -300 || x > S.W + 300 || y < (wide() ? 24 : 70) || y > S.H + 100) continue;
+    let maxW = 1e9;
+    if (g) { const w = (g.b[2] - g.b[0]) * sz(); if (w < 60) continue; maxW = w; if (z > 10.2) continue; }
+    else if (z < p.z0 || z > 9.2) continue;
+    if (g && z < p.z0 - 1.2) continue;
+    if (S.chapter && !S.chapter.set.has(p.id)) continue;
+    const size = clamp(10.2 + (z - 5) * 1.8 + p.tier, 10.5, 25);
+    const font = `${p.tier === 3 ? 600 : 500} ${size}px ${UI_F}`;
+    const text = p.n.toUpperCase(), sp = size * .2 + 1.5, w = spacedWidth(font, text, sp);
+    if (g && w > maxW * 1.05) continue;
+    const r = [x - w / 2 - 4, y - size / 2 - 2, x + w / 2 + 4, y + size / 2 + 2];
+    if (grid.hit(r)) continue; grid.add(r);
+    const hue = hueOf(p), sel = S.sel === p;
+    ctx.font = font; ctx.lineWidth = 3.5; ctx.strokeStyle = alpha(pal.halo, .85); ctx.lineJoin = 'round';
+    ctx.fillStyle = sel ? pal.accent : alpha(mixc(rgbHex(hue), rgbHex(pal.ink), .45), pal.dark ? .95 : .82);
+    spaced(text, x, y, sp, 'center', ctx.strokeStyle, ctx.fillStyle);
+    hits.push({ p, r, label: true });
+  }
+}
+const rgbHex = c => '#' + rgb(c).map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+
+/* simboli e nomi dei luoghi */
+function drawPlaces(vb, grid) {
+  const z = S.z, out = [];
+  const chap = S.chapter, jr = S.journey;
+  for (const p of P) {
+    if (!p.ll || p.c === 'r' && p.id in GEO) continue;
+    if (!placeVisible(p)) continue;
+    if (jr && jr.set.has(p.id)) continue;       // le tappe hanno simbolo e nome propri
+    const f = forced(p);
+    if (!f) {
+      if (chap) continue;
+      if (jr && z < p.z0 + 1.2) continue;
+      if (z < p.z0) continue;
+    }
+    const x = toX(p.x), y = toY(p.y);
+    if (x < -40 || x > S.W + 40 || y < -40 || y > S.H + 40) continue;
+    out.push([p, x, y, f]);
+  }
+  // ordine: forzati, poi per rango (P e' gia' ordinato per citazioni)
+  out.sort((a, b) => (b[3] ? 1 : 0) - (a[3] ? 1 : 0) || a[0].rank - b[0].rank);
+  ctx.lineJoin = 'round';
+  let labels = 0;
+  const isNameOnly = p => p.c === 'r' || (p.c === 'w' && (p.t === 'river' || p.t === 'body of water' || p.t === 'wadi'));
+  const sg = new Grid(), skip = new Set();
+  for (const [p, x, y, f] of out) {         // prima riservo lo spazio di tutti i simboli, scartando quelli sovrapposti
+    if (isNameOnly(p)) continue;
+    const r = symbolSize(p), tight = [x - r - 1.5, y - r - 1.5, x + r + 1.5, y + r + 1.5];
+    if (!f && sg.hit(tight)) { skip.add(p); continue; }
+    sg.add(tight);
+    const box = [x - r - 3, y - r - 3, x + r + 3, y + r + 3]; box.own = p; grid.add(box);
+  }
+  for (const [p, x, y, f] of out) {
+    if (skip.has(p)) continue;
+    const sel = S.sel === p, dim = chap && !chap.set.has(p.id);
+    const r = symbolSize(p);
+    const sy = p.c === 'r' || p.t === 'river' || p.t === 'body of water' || p.t === 'wadi' ? 0 : r;
+    if (p.c === 'r' || (p.c === 'w' && (p.t === 'river' || p.t === 'body of water' || p.t === 'wadi'))) {
+      // solo nome (aree, fiumi, mari)
+      if (p.c === 'r') { grid.add([x - 3, y - 3, x + 3, y + 3]); continue; }
+      drawWaterLabel(p, x, y, grid, sel);
+      continue;
+    }
+    drawSymbol(p, x, y, r, sel);
+    hits.push({ p, x, y, r: Math.max(r + 7, 13) });
+    // etichetta
+    const tier = p.tier, size = tier === 3 ? 15 : tier === 2 ? 13.2 : 12;
+    const weight = tier === 3 ? 650 : tier === 2 ? 600 : 500;
+    const ital = p.c === 'm' || p.c === 'w' || p.c === 'o';
+    const font = `${ital ? 'italic ' : ''}${weight} ${size}px ${UI_F}`;
+    const text = p.n, w = tw(font, text);
+    const cands = [
+      [x + r + 4, y - 1, 'left'], [x - r - 4, y - 1, 'right'],
+      [x, y - r - size * .62 - 2, 'center'], [x, y + r + size * .62 + 3, 'center'],
+      [x + r + 3, y - r - size * .5, 'left'], [x + r + 3, y + r + size * .5, 'left'],
+      [x - r - 3, y - r - size * .5, 'right'], [x - r - 3, y + r + size * .5, 'right'],
+    ];
+    if (labels > 420 && !f) continue;
+    let placedLabel = false;
+    for (const [lx, ly, al] of cands) {
+      const rect = al === 'left' ? [lx, ly - size * .6, lx + w, ly + size * .6] : al === 'right' ? [lx - w, ly - size * .6, lx, ly + size * .6] : [lx - w / 2, ly - size * .6, lx + w / 2, ly + size * .6];
+      if (grid.hit(rect, p) && !f) continue;
+      grid.add(rect); labels++;
+      ctx.textAlign = al; ctx.textBaseline = 'middle';
+      const fill = sel ? pal.accent : dim ? alpha(pal.ink, .4) : p.c === 'w' ? pal.water : p.c === 'm' ? mixc(rgbHex(pal.mount), rgbHex(pal.ink), .25) : pal.ink;
+      labelText(ctx, text, lx, ly, font, fill, alpha(pal.halo, .92), size > 14 ? 3.6 : 3.2);
+      hits.push({ p, r: rect, label: true });
+      placedLabel = true;
+      break;
+    }
+    if (!placedLabel && tier === 3) {          // i luoghi piu' importanti hanno sempre il nome
+      const [lx, ly, al] = cands[0];
+      const rect = [lx, ly - size * .6, lx + w, ly + size * .6];
+      grid.add(rect); ctx.textAlign = al; ctx.textBaseline = 'middle';
+      labelText(ctx, text, lx, ly, font, sel ? pal.accent : pal.ink, alpha(pal.halo, .95), 3.8);
+      hits.push({ p, r: rect, label: true });
+    }
+  }
+}
+function symbolSize(p) { return p.tier === 3 ? 5.6 : p.tier === 2 ? 4.5 : 3.6; }
+function drawSymbol(p, x, y, r, sel) {
+  const ink = sel ? pal.accent : pal.ink, k = p.k;
+  ctx.save(); ctx.translate(x, y);
+  if (p.c === 'm') {
+    const s = r * 1.35; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 1.05, s * .75); ctx.lineTo(-s * 1.05, s * .75); ctx.closePath();
+    ctx.fillStyle = k === 1 ? alpha(pal.mount, .25) : pal.mount; ctx.fill();
+    ctx.lineWidth = 1.2; ctx.strokeStyle = alpha(pal.halo, .9); ctx.stroke();
+    if (k === 1) { ctx.setLineDash([2, 2]); ctx.strokeStyle = pal.mount; ctx.stroke(); }
+  } else if (p.c === 'w') {
+    ctx.beginPath(); ctx.arc(0, 0, r * .9, 0, 7);
+    ctx.fillStyle = k === 1 ? alpha(pal.water, .25) : pal.water; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = alpha(pal.halo, .95); ctx.stroke();
+  } else if (p.c === 'o') {
+    const s = r * 1.1; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s, 0); ctx.lineTo(0, s); ctx.lineTo(-s, 0); ctx.closePath();
+    ctx.fillStyle = k === 1 ? 'transparent' : ink; ctx.fill(); ctx.lineWidth = 1.3; ctx.strokeStyle = k === 1 ? ink : alpha(pal.halo, .9); ctx.stroke();
+  } else {
+    // insediamento: pieno = certo, a meta' = probabile, anello tratteggiato = ipotetico
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7);
+    if (k === 3) { ctx.fillStyle = ink; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = alpha(pal.halo, .95); ctx.stroke(); }
+    else if (k === 2) { ctx.fillStyle = alpha(pal.halo, 1); ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * .45, 0, 7); ctx.fillStyle = ink; ctx.fill(); }
+    else { ctx.fillStyle = alpha(pal.halo, .85); ctx.fill(); ctx.lineWidth = 1.5; ctx.setLineDash([2.2, 2]); ctx.strokeStyle = ink; ctx.stroke(); ctx.setLineDash([]); }
+    if (p.tier === 3 && k === 3) { ctx.beginPath(); ctx.arc(0, 0, r * .38, 0, 7); ctx.fillStyle = alpha(pal.halo, .95); ctx.fill(); }
+  }
+  ctx.restore();
+}
+function drawWaterLabel(p, x, y, grid, sel) {
+  // fiumi: nome lungo il corso; mari e laghi: nome corsivo spaziato
+  const g = GEO[p.id], size = p.tier === 3 ? 14 : 12.5, font = `italic 500 ${size}px ${UI_F}`;
+  let lx = x, ly = y, ang = 0;
+  if (g && g.t === 'L') {
+    const vb = viewBounds(-30); let best = 1e18, bi = null, bp = null;
+    for (const part of g.parts) {
+      const a = part.p;
+      for (let i = 0; i < a.length; i += 2) {
+        const px = toX(a[i]), py = toY(a[i + 1]);
+        if (px < S.W * .1 || px > S.W - 70 || py < 70 || py > S.H - 60) continue;
+        const d = (px - (S.W + pad().l) / 2) ** 2 + (py - S.H / 2) ** 2;
+        if (d < best) { best = d; bi = i; bp = a; }
+      }
+    }
+    if (!bp) return;
+    const i0 = Math.max(0, bi - 6), i1 = Math.min(bp.length - 2, bi + 6);
+    lx = toX(bp[bi]); ly = toY(bp[bi + 1]);
+    ang = Math.atan2(toY(bp[i1 + 1]) - toY(bp[i0 + 1]), toX(bp[i1]) - toX(bp[i0]));
+    if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+    ang = clamp(ang, -1.2, 1.2);
+  }
+  const text = p.n, w = tw(font, text);
+  const rect = [lx - w / 2 - 3, ly - size, lx + w / 2 + 3, ly + size * .2];
+  if (grid.hit(rect)) return; grid.add(rect);
+  ctx.save(); ctx.translate(lx, ly - size * .5); ctx.rotate(ang);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  labelText(ctx, text, 0, 0, font, sel ? pal.accent : pal.water, alpha(pal.halo, .9), 3.2);
+  ctx.restore();
+  hits.push({ p, r: rect, label: true });
+}
+
+function drawSelection() {
+  const p = S.sel; if (!p || !p.ll) return;
+  const x = toX(p.x), y = toY(p.y), s = sz();
+  // area di incertezza
+  if (p.rad) {
+    const mpp = 40075016.686 * Math.cos(p.ll[1] * D2R) / s, rr = p.rad / mpp;
+    if (rr > 8) { ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = alpha(pal.accent, .07); ctx.fill(); ctx.setLineDash([6, 5]); ctx.strokeStyle = alpha(pal.accent, .6); ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]); }
+  }
+  // ipotesi alternative
+  if (p.alt) {
+    for (const a of p.alt) {
+      const ax = toX(mu(a.ll[0])), ay = toY(mv(a.ll[1]));
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = alpha(pal.accent, .55); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ax, ay); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(ax, ay, 5, 0, 7); ctx.fillStyle = alpha(pal.halo, .95); ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = pal.accent; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]);
+      const font = `italic 500 12px ${UI_F}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      labelText(ctx, a.m, ax + 9, ay, font, pal.accent, alpha(pal.halo, .92), 3.4);
+      hits.push({ p, alt: a, x: ax, y: ay, r: 14 });
+    }
+  }
+  // alone
+  const t = S.bloom, r0 = symbolSize(p) + 6;
+  ctx.beginPath(); ctx.arc(x, y, r0 + (1 - t) * 4, 0, 7); ctx.lineWidth = 2.2; ctx.strokeStyle = alpha(pal.accent, .9); ctx.stroke();
+  if (t > 0) { ctx.beginPath(); ctx.arc(x, y, r0 + (1 - t) * 34, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = alpha(pal.accent, t * .6); ctx.stroke(); }
+}
+
+function drawVignette() {
+  const g = ctx.createRadialGradient(S.W / 2, S.H / 2, Math.min(S.W, S.H) * .45, S.W / 2, S.H / 2, Math.max(S.W, S.H) * .8);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, pal.dark ? 'rgba(0,0,0,.28)' : alpha(pal.ink, .09));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S.W, S.H);
+}
+function updateScale() {
+  const mpp = 40075016.686 * Math.cos(unlat(S.v) * D2R) / sz();
+  const target = 90 * mpp, pow = Math.pow(10, Math.floor(Math.log10(target))), n = [1, 2, 5].map(m => m * pow).filter(m => m <= target * 1.4).pop() || pow;
+  const px = n / mpp, km = n / 1000;
+  const bar = $('#scalebar'); bar.style.width = px + 'px'; $('#scaletx').textContent = (km >= 1 ? km + ' km' : n + ' m');
+}
+
+/* =====================================================================
+   Itinerari: disegno e animazione
+   ===================================================================== */
+function drawJourneyLines() {
+  const j = S.journey.j, col = j.c, prog = S.jprog;      // prog: numero di tratti completati (frazionario)
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  j.legs.forEach((leg, li) => {
+    if (leg.path.length < 2) return;
+    const done = clamp(prog - li, 0, 1);
+    const full = S.jplay || S.jprog > 0 ? done : 1;
+    const pts = pathPx(leg.path, 1);
+    // tratto futuro (tenue)
+    if (full < 1) { strokePx(pts, alpha(col, .28), 2.2, leg.sea ? [4, 6] : [2, 6]); }
+    if (full > 0) {
+      const part = full >= 1 ? pts : cutPx(pts, full);
+      strokePx(part, alpha(pal.halo, .9), 6.4, null);
+      strokePx(part, col, 3.4, leg.sea ? [9, 7] : null);
+    }
+    if (full >= 1) arrowAt(pts, col);
+  });
+}
+function pathPx(path) { return path.map(p => [toX(p[0]), toY(p[1])]); }
+function strokePx(pts, color, w, dash) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+}
+function cutPx(pts, f) {
+  let tot = 0; for (let i = 1; i < pts.length; i++) tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  let want = tot * f, out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (want >= d) { out.push(pts[i]); want -= d; }
+    else { const t = want / d; out.push([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t]); break; }
+  }
+  return out;
+}
+function pointAt(pts, f) { const c = cutPx(pts, f); return c[c.length - 1]; }
+function arrowAt(pts, col) {
+  let tot = 0; for (let i = 1; i < pts.length; i++) tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  if (tot < 46) return;
+  const c = cutPx(pts, .55), n = c.length, a = c[n - 2] || c[0], b = c[n - 1];
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-5, -5.5); ctx.lineTo(-2, 0); ctx.lineTo(-5, 5.5); ctx.closePath();
+  ctx.fillStyle = col; ctx.strokeStyle = alpha(pal.halo, .95); ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill();
+  ctx.restore();
+}
+function drawJourneyStops(grid) {
+  const j = S.journey.j, col = j.c;
+  const byPlace = new Map();
+  j.stops.forEach((s, i) => { if (!byPlace.has(s.p)) byPlace.set(s.p, []); byPlace.get(s.p).push(i); });
+  const reached = (S.jplay || S.jprog > 0) ? S.jprog : 99;
+  for (const [pid, idxs] of byPlace) {
+    const p = byId.get(pid), x = toX(p.x), y = toY(p.y);
+    if (x < -60 || x > S.W + 60 || y < -60 || y > S.H + 60) continue;
+    const vis = idxs.filter(i => i <= reached + .02); if (!vis.length && (S.jplay || S.jprog > 0)) { }
+    const cur = S.jstop >= 0 && idxs.includes(S.jstop);
+    const lab = idxs.length === 1 ? String(idxs[0] + 1) : idxs.length === 2 ? `${idxs[0] + 1}·${idxs[1] + 1}` : `${idxs[0] + 1}…${idxs[idxs.length - 1] + 1}`;
+    ctx.font = `700 11.5px ${UI_F}`; const w = Math.max(22, ctx.measureText(lab).width + 12);
+    ctx.save(); ctx.translate(x, y);
+    ctx.beginPath(); ctx.roundRect(-w / 2, -11, w, 22, 11);
+    ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = cur ? 3 : 2; ctx.strokeStyle = cur ? pal.ink : alpha(pal.halo, 1); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, 0, .5);
+    ctx.restore();
+    grid.add([x - w / 2, y - 12, x + w / 2, y + 12]);
+    hits.push({ p, x, y, r: 16, jidx: idxs[0] });
+    // nome
+    const font = `600 13.5px ${UI_F}`, tx = p.n, tww = tw(font, tx);
+    const cands = [[x + w / 2 + 5, y, 'left'], [x - w / 2 - 5, y, 'right'], [x, y - 22, 'center'], [x, y + 22, 'center']];
+    for (const [lx, ly, al] of cands) {
+      const rect = al === 'left' ? [lx, ly - 9, lx + tww, ly + 9] : al === 'right' ? [lx - tww, ly - 9, lx, ly + 9] : [lx - tww / 2, ly - 9, lx + tww / 2, ly + 9];
+      if (grid.hit(rect)) continue; grid.add(rect);
+      ctx.textAlign = al; ctx.textBaseline = 'middle'; labelText(ctx, tx, lx, ly, font, pal.ink, alpha(pal.halo, .95), 3.6); break;
+    }
+  }
+  // indicatore mobile durante la riproduzione
+  if (S.jplay || S.jprog > 0 && S.jprog < j.stops.length - 1) {
+    const li = Math.min(j.legs.length - 1, Math.floor(S.jprog)), leg = j.legs[li];
+    if (leg && leg.path.length > 1) {
+      const pt = pointAt(pathPx(leg.path), clamp(S.jprog - li, 0, 1));
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 8, 0, 7); ctx.fillStyle = alpha(pal.halo, 1); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke();
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, 7); ctx.fillStyle = col; ctx.fill();
+    }
+  }
+}
+let jLast = 0;
+function journeyStep(now) {
+  const jr = S.journey; if (!jr) { S.jplay = false; return false; }
+  const j = jr.j, dt = jLast ? Math.min(60, now - jLast) : 16; jLast = now;
+  const li = Math.min(j.legs.length - 1, Math.floor(S.jprog));
+  const leg = j.legs[li];
+  // velocita': tratto di durata proporzionale alla distanza (1.1 s .. 3 s)
+  const dur = leg ? clamp(Math.sqrt(leg.len) * 14000, 1100, 3200) : 1000;
+  S.jprog += dt / dur;
+  if (S.jprog >= j.legs.length) { S.jprog = j.legs.length; S.jplay = false; setJStop(j.stops.length - 1, false); S.dirty = true; renderJourneyBar(); return false; }
+  const cur = Math.floor(S.jprog) + (S.jprog % 1 > .5 ? 1 : 0);
+  if (cur !== S.jstop) { setJStop(cur, false); }
+  // la camera segue il punto
+  const l2 = j.legs[Math.floor(S.jprog)];
+  if (l2 && l2.path.length > 1) {
+    const pt = pointAt(pathPx(l2.path), S.jprog % 1), pd = pad();
+    const x0 = pd.l + 60, x1 = S.W - pd.r - 30, y0 = pd.t + 50, y1 = S.H - pd.b - 30;
+    if (pt[0] < x0 || pt[0] > x1 || pt[1] < y0 || pt[1] > y1) {
+      const u = (pt[0] - S.W / 2) / sz() + S.u, v = (pt[1] - S.H / 2) / sz() + S.v;
+      flyTo(u, v, Math.max(S.z, 6.4), 700);
+    }
+  }
+  S.dirty = true; return true;
+}
+
+/* =====================================================================
+   Interazione: trascinamento, pinch, rotella, inerzia
+   ===================================================================== */
+const ptrs = new Map(); let drag = null, pinch0 = null, moved = false;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  cancelAnim(); S.inertia = null; S.jplay && false;
+  if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0, sx: e.clientX, sy: e.clientY }; moved = false; cv.classList.add('drag'); }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), z: S.z, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; drag = null; moved = true; }
+});
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect();
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinch0) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    zoomAt(pinch0.z + Math.log2(d / pinch0.d), cx - r.left, cy - r.top, true);
+    panBy(cx - pinch0.cx, cy - pinch0.cy); pinch0.cx = cx; pinch0.cy = cy; return;
+  }
+  if (drag && ptrs.size === 1) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(1, now - drag.t);
+    if (!moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) moved = true;
+    if (moved) { panBy(dx, dy); drag.vx = .8 * drag.vx + .2 * dx / dt; drag.vy = .8 * drag.vy + .2 * dy / dt; }
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+  } else if (e.pointerType === 'mouse') {
+    const h2 = hitAt(e.clientX - r.left, e.clientY - r.top);
+    cv.classList.toggle('hit', !!h2);
+  }
+});
+const endPtr = e => {
+  const had = ptrs.has(e.pointerId); ptrs.delete(e.pointerId);
+  if (!had) return;
+  if (ptrs.size < 2) pinch0 = null;
+  if (drag && ptrs.size === 0) {
+    cv.classList.remove('drag');
+    const r = cv.getBoundingClientRect();
+    if (!moved && e.type === 'pointerup') clickAt(e.clientX - r.left, e.clientY - r.top);
+    else if (Math.hypot(drag.vx, drag.vy) > .08 && !reduceMotion) { S.inertia = { vx: drag.vx, vy: drag.vy, t: performance.now() }; kick(); }
+    drag = null;
+  }
+  if (ptrs.size === 1) { const [p] = [...ptrs.values()]; drag = { x: p.x, y: p.y, t: performance.now(), vx: 0, vy: 0, sx: p.x, sy: p.y }; }
+};
+cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+cv.addEventListener('dblclick', e => { const r = cv.getBoundingClientRect(); zoomAnimated(S.z + 1, e.clientX - r.left, e.clientY - r.top); });
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); S.inertia = null;
+  const r = cv.getBoundingClientRect();
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  const x = e.clientX - r.left, y = e.clientY - r.top, step = -dy * (e.ctrlKey ? .012 : .0019);
+  if (!DESK || reduceMotion) { cancelAnim(); zoomAt(S.z + step, x, y, true); return; }
+  wheelZoom(step, x, y);
+}, { passive: false });
+/* PC: gli scatti della rotella diventano uno zoom continuo verso il puntatore */
+function wheelZoom(step, x, y) {
+  const prev = S.anim && S.anim.wheel ? S.anim : null;
+  const a = prev || { wheel: true, to: S.z, last: 0 };
+  a.to = clamp(a.to + step, S.minZ, S.maxZ); a.x = x; a.y = y;
+  if (prev) return;
+  a.step = now => {
+    const dt = a.last ? Math.min(100, now - a.last) : 16; a.last = now;
+    const left = a.to - S.z, done = Math.abs(left) < .004;
+    zoomAt(done ? a.to : S.z + left * (1 - Math.exp(-dt / 60)), a.x, a.y, true);
+    return !done;
+  };
+  cancelAnim(); S.anim = a; lastMove = performance.now(); kick();
+}
+cv.addEventListener('keydown', e => {
+  const k = e.key, st = 80;
+  if (k === '+' || k === '=') zoomAnimated(S.z + .8);
+  else if (k === '-' || k === '_') zoomAnimated(S.z - .8);
+  else if (k === 'ArrowLeft') panBy(st, 0); else if (k === 'ArrowRight') panBy(-st, 0);
+  else if (k === 'ArrowUp') panBy(0, st); else if (k === 'ArrowDown') panBy(0, -st);
+  else return;
+  e.preventDefault();
+});
+function panBy(dx, dy) { const s = sz(); S.u -= dx / s; S.v -= dy / s; clampView(); dirty(); }
+function zoomAt(z, x, y, instant) {
+  z = clamp(z, S.minZ, S.maxZ); const s0 = sz(), s1 = 256 * Math.pow(2, z);
+  const pu = S.u + (x - S.W / 2) / s0, pv = S.v + (y - S.H / 2) / s0;
+  S.z = z; S.u = pu - (x - S.W / 2) / s1; S.v = pv - (y - S.H / 2) / s1; clampView(); dirty();
+}
+function zoomAnimated(z, x = S.W / 2, y = S.H / 2) {
+  cancelAnim(); z = clamp(z, S.minZ, S.maxZ);
+  const s0 = sz(), pu = S.u + (x - S.W / 2) / s0, pv = S.v + (y - S.H / 2) / s0, z0 = S.z, t0 = performance.now(), ms = reduceMotion ? 0 : 320;
+  S.anim = { step(now) {
+    const t = ms ? clamp((now - t0) / ms, 0, 1) : 1, e = 1 - Math.pow(1 - t, 3), zz = z0 + (z - z0) * e, s1 = 256 * Math.pow(2, zz);
+    S.z = zz; S.u = pu - (x - S.W / 2) / s1; S.v = pv - (y - S.H / 2) / s1; clampView(); S.dirty = true; return t < 1;
+  } }; kick();
+}
+function inertiaStep(now) {
+  const i = S.inertia; if (!i) return false;
+  const dt = Math.min(40, now - i.t); i.t = now;
+  panBy(i.vx * dt, i.vy * dt); const f = Math.pow(.0035, dt / 1000); i.vx *= f; i.vy *= f;
+  if (Math.hypot(i.vx, i.vy) < .012) { S.inertia = null; return false; }
+  return true;
+}
+function hitAt(x, y) {
+  let best = null, bd = 1e9;
+  for (let i = hits.length - 1; i >= 0; i--) {
+    const h2 = hits[i];
+    if (h2.r && h2.r.length) { if (x >= h2.r[0] - 2 && x <= h2.r[2] + 2 && y >= h2.r[1] - 2 && y <= h2.r[3] + 2) { const d = 40; if (d < bd) { bd = d; best = h2; } } }
+    else { const d = Math.hypot(x - h2.x, y - h2.y); if (d <= h2.r && d < bd) { bd = d; best = h2; } }
+  }
+  return best;
+}
+function clickAt(x, y) {
+  const h2 = hitAt(x, y);
+  if (h2) {
+    if (h2.alt) { flyTo(mu(h2.alt.ll[0]), mv(h2.alt.ll[1]), Math.max(S.z, 9)); return; }
+    if (S.journey && h2.jidx != null) { setJStop(h2.jidx, true); }
+    selectPlace(h2.p, { fly: false });
+  } else if (S.sel) { /* un tocco sul vuoto non deseleziona: evita perdite durante il trascinamento */ }
+}
+
+/* =====================================================================
+   Pannello: elenco, ricerca, scheda, itinerari
+   ===================================================================== */
+const ICON = {
+  s: c => `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="${c}"/><circle cx="10" cy="10" r="2" fill="var(--bg2)"/></svg>`,
+  r: c => `<svg viewBox="0 0 20 20"><path d="M3 5.5l5-2 4 2 5-1.5v11l-5 1.5-4-2-5 2z" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2.5 2" stroke-linejoin="round"/></svg>`,
+  m: c => `<svg viewBox="0 0 20 20"><path d="M10 3.5L17 16H3z" fill="${c}"/></svg>`,
+  w: c => `<svg viewBox="0 0 20 20"><path d="M10 3c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.600 2-5 5-9z" fill="${c}"/></svg>`,
+  o: c => `<svg viewBox="0 0 20 20"><path d="M10 3.5l6.500 6.500-6.500 6.500L3.500 10z" fill="${c}"/></svg>`,
+};
+const iconFor = p => ICON[p.c](p.c === 'm' ? 'var(--m-mount)' : p.c === 'w' ? 'var(--m-water)' : p.c === 'r' ? hueOf(p) : 'var(--ink)');
+const CERT = {
+  3: ['Identificazione certa', 'Gli studiosi concordano sull\'ubicazione.'],
+  2: ['Identificazione probabile', 'La maggior parte degli studiosi la colloca qui, ma con qualche riserva.'],
+  1: ['Ubicazione ipotetica', 'L\'ubicazione è discussa: il punto indicato è l\'ipotesi più accreditata fra quelle proposte.'],
+  0: ['Non localizzabile', 'Questo luogo non ha un\'ubicazione precisa sulla carta.'],
+};
+const SPECIAL = { unknown_place: 'Luogo di ubicazione sconosciuta.', nonspecific_place: 'Luogo simbolico o profetico, senza una posizione precisa.', multiple_locations: 'Luogo che comprende più ubicazioni (per esempio la tenda del convegno durante il cammino nel deserto).' };
+const bookName = n => (books[n - 1] || {}).n || '';
+const vBook = n => Math.floor(n / 1e6), vCh = n => Math.floor(n / 1e3) % 1e3, vVs = n => n % 1e3;
+const refText = n => `${bookName(vBook(n))} ${vCh(n)}:${vVs(n)}`;
+const bookIdOf = n => (books[n - 1] || {}).id;
+const hashOf = n => `${bookIdOf(vBook(n)).toLowerCase()}-${vCh(n)}-${vVs(n)}`;
+
+const elPlaces = $('#b-places'), elJ = $('#b-journeys');
+/* epoche: cursore 0 = tutte, 1..N = un periodo; un luogo compare se e' citato in un testo ambientato in quel periodo.
+   Con un'epoca attiva si possono mostrare anche i territori storici (data/territories.json): disegni schematici. */
+const eraBit = () => S.era ? 1 << (S.era - 1) : 0;
+const eraName = k => k ? PER.periods[k - 1].n : 'Tutte le epoche';
+const panelOff = () => wide() && document.body.classList.contains('phidden');
+let eraUI = null;
+function eraCount() { const b = eraBit(); let n = 0; for (const p of P) if (p.ll && (p.pm & b)) n++; return n; }
+const framesOf = k => (TER && PER && k) ? TER.frames.filter(f => f.era === PER.periods[k - 1].id) : [];
+function curFrame() {
+  if (!prefs.terr || !S.era) return null;
+  const fs = framesOf(S.era); return fs.length ? fs[Math.min(S.fi, fs.length - 1)] : null;
+}
+function updateEraUI() {
+  if (!PER) return;
+  const pr = S.era ? PER.periods[S.era - 1] : null, flag = $('#eraflag');
+  const fs = framesOf(S.era), fr = curFrame();
+  if (eraUI) {
+    eraUI.rng.value = S.era; eraUI.rng.setAttribute('aria-valuetext', eraName(S.era));
+    eraUI.name.textContent = eraName(S.era);
+    eraUI.date.textContent = pr ? pr.d : 'Muovi il cursore per vedere solo i luoghi di un periodo';
+    eraUI.desc.textContent = pr ? pr.s : ''; eraUI.desc.hidden = !pr;
+    eraUI.cnt.textContent = pr ? `${eraCount()} luoghi citati in questa epoca` : '';
+    eraUI.all.hidden = !pr;
+    eraUI.tb.hidden = !fs.length;
+    if (fs.length) eraUI.tb.replaceChildren(
+      h('button', { class: 'chip', 'aria-pressed': String(!!prefs.terr), onclick: () => { prefs.terr = !prefs.terr; savePrefs(); updateEraUI(); dirty(); }, text: 'Territori' }),
+      ...(prefs.terr && fs.length > 1 ? fs.map((f, i) => h('button', { class: 'chip', 'aria-pressed': String(f === fr), onclick: () => { S.fi = i; updateEraUI(); dirty(); }, text: f.y })) : []));
+    eraUI.cap.hidden = !fr;
+    if (fr) eraUI.cap.textContent = `${fr.t}, ${fr.y}. Confini schematici disegnati dal progetto: quelli antichi erano fluidi e spesso discussi.`;
+  }
+  if (!$('#eraft')) return;
+  flag.hidden = !(pr || panelOff());
+  $('#eraft').textContent = eraName(S.era);
+  $('#erax').hidden = !pr; $('#eraprev').disabled = !S.era; $('#eranext').disabled = S.era >= PER.periods.length;
+}
+function setEra(k) {
+  if (!PER) return;
+  S.era = clamp(k | 0, 0, PER.periods.length); S.fi = 0;
+  updateEraUI(); renderList(); if (!S.journey) renderJourneys(); dirty();
+}
+function eraCard() {
+  if (!PER) return null;
+  const rng = h('input', { type: 'range', min: 0, max: PER.periods.length, step: 1, value: S.era, 'aria-label': 'Epoca biblica' });
+  const name = h('div', { class: 'en' }), date = h('div', { class: 'ed' }), desc = h('p', { class: 'es' }), cnt = h('div', { class: 'ec' });
+  const tb = h('div', { class: 'eb' }), cap = h('div', { class: 'ef' });
+  const all = h('button', { class: 'ex', onclick: () => setEra(0) }, 'Tutte');
+  eraUI = { rng, name, date, desc, cnt, all, tb, cap };
+  rng.addEventListener('input', () => setEra(+rng.value));
+  const card = h('div', { class: 'era' }, h('div', { class: 'eh' }, h('span', { class: 'el', text: 'Epoca' }), all), name, date, rng, desc, cnt, tb, cap);
+  updateEraUI();
+  return card;
+}
+
+/* territori storici: poligoni schematici, ritagliati sulla terraferma */
+function drawTerritories(landPath, vb) {
+  const f = curFrame(); if (!f) return;
+  ctx.save(); ctx.clip(landPath, 'evenodd'); ctx.lineJoin = 'round';
+  for (const t of f.z) {
+    if (!inter(t.b, vb)) continue;
+    const col = REGION_HUES[t.h % REGION_HUES.length];
+    ctx.beginPath();
+    for (let i = 0; i < t.u.length; i++) { const x = toX(t.u[i]), y = toY(t.v[i]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.closePath();
+    ctx.fillStyle = alpha(col, pal.dark ? .22 : .17); ctx.fill();
+    ctx.strokeStyle = alpha(col, pal.dark ? .85 : .75); ctx.lineWidth = t.p > 1 ? 1.6 : 1.3;
+    ctx.setLineDash(t.p > 1 ? [] : [7, 5]); ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.restore();
+}
+const TL_OFFS = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1], [0, -3], [0, 3], [-1, -2], [1, -2], [-1, 2], [1, 2], [0, -4], [0, 4]];
+const inPoly = (t, u, v) => {
+  let c = false; const n = t.u.length;
+  for (let i = 0, j = n - 1; i < n; j = i++) if ((t.v[i] > v) !== (t.v[j] > v) && u < (t.u[j] - t.u[i]) * (v - t.v[i]) / (t.v[j] - t.v[i]) + t.u[i]) c = !c;
+  return c;
+};
+function drawTerrLabels(grid, pass) {          // pass 'big': imperi, prima dei luoghi; 'small': il resto, dopo
+  const f = curFrame(); if (!f) return;
+  ctx.textBaseline = 'middle';
+  for (const t of f.z) {
+    const x0 = toX(t.lx), y0 = toY(t.ly), w0 = (t.b[2] - t.b[0]) * sz();
+    if ((w0 > 700) !== (pass === 'big')) continue;
+    if (w0 < 60) continue;
+    const text = t.n.toUpperCase(), maxS = w0 > 700 ? 32 : 22;
+    let size = clamp(Math.max(9.5 + (S.z - 5) * 1.5, w0 * .05), 10, maxS), sp = size * .3 + 2;
+    let font = `600 ${size}px ${UI_F}`, w = spacedWidth(font, text, sp);
+    if (w > w0 * .92) {                                      // il territorio e' stretto: rimpicciolisce il nome
+      size *= w0 * .92 / w; if (size < 9) continue;
+      sp = size * .3 + 2; font = `600 ${size}px ${UI_F}`; w = spacedWidth(font, text, sp);
+    }
+    // prova l'ancora e poi posizioni vicine: dentro il territorio, sulla terra, senza coprire altri nomi
+    const st = size * 1.7, top = wide() ? 40 : 76; let pos = null;
+    for (const [dx, dy] of TL_OFFS) {
+      const x = x0 + dx * st * 1.8, y = y0 + dy * st;
+      if (x < 20 || x > S.W - 20 || y < top || y > S.H - 10) continue;
+      if (!inPoly(t, S.u + (x - S.W / 2) / sz(), S.v + (y - S.H / 2) / sz())) continue;
+      if (lastLand && !ctx.isPointInPath(lastLand, x * S.dpr, y * S.dpr, 'evenodd')) continue;
+      const r = [x - w / 2 - 4, y - size / 2 - 2, x + w / 2 + 4, y + size / 2 + 2];
+      if (grid.hit(r)) continue;
+      pos = { x, y, r }; break;
+    }
+    if (!pos) continue;
+    grid.add(pos.r);
+    ctx.font = font; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = alpha(pal.halo, .85);
+    ctx.fillStyle = alpha(mixc(rgbHex(REGION_HUES[t.h % REGION_HUES.length]), rgbHex(pal.ink), .35), pal.dark ? .95 : .9);
+    spaced(text, pos.x, pos.y, sp, 'center', ctx.strokeStyle, ctx.fillStyle);
+  }
+}
+
+/* pannello nascondibile (solo PC) */
+function setPanel(hidden) {
+  hidden = !!hidden && wide();
+  document.body.classList.toggle('phidden', hidden);
+  prefs.phide = hidden; savePrefs();
+  if (hidden && $('#panel').contains(document.activeElement)) document.activeElement.blur();
+  S.dirty = true; snap.ok = false; updateEraUI(); kick();
+}
+
+let listLimit = 60;
+
+function renderPlaces() {
+  const root = elPlaces; root.replaceChildren();
+  if (S.detail) { renderDetail(root, S.detail); return; }
+  const sb = h('div', { class: 'sbox' },
+    h('svg', { viewBox: '0 0 24 24', class: 'i', html: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>' }),
+    h('input', { type: 'search', id: 'q', placeholder: 'Cerca un luogo o un capitolo (Atti 13)', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search', 'aria-label': 'Cerca un luogo o un capitolo', value: S.q }),
+    h('button', { class: 'x', 'aria-label': 'Cancella', hidden: !S.q, onclick: () => { S.q = ''; renderPlaces(); $('#q').focus(); } }, h('svg', { class: 'i', viewBox: '0 0 24 24', style: 'width:16px;height:16px', html: '<path d="M6 6l12 12M18 6L6 18"/>' })));
+  root.append(sb);
+  const inp = sb.querySelector('input');
+  inp.addEventListener('input', () => { S.q = inp.value; listLimit = 60; renderList(); sb.querySelector('.x').hidden = !S.q; });
+  inp.addEventListener('focus', () => { if (!wide()) setSheet('full'); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('.pi', elPlaces); first && first.click(); inp.blur(); } });
+  // filtri
+  const chips = h('div', { class: 'chips' });
+  for (const k of ['s', 'r', 'm', 'w', 'o']) {
+    const b = h('button', { class: 'chip', 'aria-pressed': String(!!prefs.cats[k]), html: ICON[k]('currentColor') + CATS[k] });
+    b.onclick = () => { prefs.cats[k] = prefs.cats[k] ? 0 : 1; if (!Object.values(prefs.cats).some(Boolean)) prefs.cats[k] = 1; savePrefs(); b.setAttribute('aria-pressed', !!prefs.cats[k]); renderList(); dirty(); };
+    chips.append(b);
+  }
+  root.append(chips);
+  const ec = eraCard(); if (ec) root.append(ec);
+  if (S.chapter) root.append(h('div', { class: 'banner' }, h('span', { html: `<b>${S.chapter.set.size}</b> luoghi in <b>${esc(S.chapter.label)}</b>` }), h('button', { onclick: () => { setChapter(null); } }, 'Mostra tutti')));
+  root.append(h('div', { id: 'plist' }));
+  renderList();
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function parseChapterQuery(q) {
+  const m = /^(.*?\D)\s*(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?$/.exec(q.trim());
+  if (!m) return null;
+  const key = norm(m[1]).replace(/[\s.]/g, '');
+  if (key.length < 2) return null;
+  let found = null;
+  books.forEach((b, i) => {
+    const names = [norm(b.n).replace(/[\s.]/g, ''), norm(b.ab).replace(/[\s.]/g, '')];
+    if (names.some(n => n === key) || (key.length >= 3 && names[0].startsWith(key))) { if (!found) found = i + 1; }
+  });
+  if (!found) return null;
+  const ch = +m[2], bk = books[found - 1];
+  return { b: found, c: ch, v: m[3] ? +m[3] : null, label: `${bk.n} ${ch}` };
+}
+function placesInChapter(b, c) {
+  const lo = b * 1e6 + c * 1e3, hi = lo + 999;
+  return P.filter(p => p.ll && p.v.some(n => n >= lo && n <= hi));
+}
+
+function renderList() {
+  const host = $('#plist'); if (!host) return;
+  host.replaceChildren();
+  const q = norm(S.q);
+  let list, note = null;
+  const ref = q ? parseChapterQuery(S.q) : null;
+  if (ref) {
+    list = placesInChapter(ref.b, ref.c).sort((a, b) => a.rank - b.rank);
+    note = h('div', { class: 'banner' }, h('span', { html: `<b>${list.length}</b> luoghi in <b>${esc(ref.label)}</b>` }),
+      list.length ? h('button', { onclick: () => { setChapter({ set: new Set(list.map(p => p.id)), label: ref.label, b: ref.b, c: ref.c }, true); } }, 'Mostra sulla mappa') : null);
+  } else if (q) {
+    const toks = q.split(' ');
+    list = P.filter(p => toks.every(t => p.key.includes(t))).map(p => {
+      const n = norm(p.n), e = norm(p.e);
+      const s = (n === q ? 100 : n.startsWith(q) ? 60 : e.startsWith(q) ? 50 : n.includes(' ' + q) ? 30 : 10) + Math.min(20, p.vc / 10);
+      return [p, s];
+    }).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  } else {
+    list = P.filter(p => p.ll && placeVisible(p) && (!S.chapter || S.chapter.set.has(p.id))).sort((a, b) => a.rank - b.rank);
+    if (!S.chapter) list = list.slice(0);
+  }
+  if (note) host.append(note);
+  if (!list.length) { host.append(h('div', { class: 'empty', text: q ? 'Nessun luogo trovato.' : 'Nessun luogo da mostrare.' })); return; }
+  const ul = h('div', { class: 'plist' });
+  list.slice(0, listLimit).forEach(p => ul.append(placeItem(p)));
+  host.append(ul);
+  if (list.length > listLimit) host.append(h('button', { class: 'more', onclick: () => { listLimit += 100; renderList(); } }, `Mostra altri (${list.length - listLimit})`));
+}
+function placeItem(p) {
+  const sub = [p.e !== p.n ? p.e.replace(/\s+\d+$/, '') : null, types[p.t] || p.t].filter(Boolean).join(' · ');
+  return h('button', { class: 'pi', onclick: () => selectPlace(p, { fly: true }) },
+    h('span', { class: 'ico', html: iconFor(p) }),
+    h('span', { class: 'tx' }, h('div', { class: 'nm', text: p.n }), h('div', { class: 'sb', text: sub })),
+    h('span', { class: 'ct', text: p.vc + (p.vc === 1 ? ' versetto' : ' versetti') }));
+}
+
+function setChapter(ch, fit) {
+  S.chapter = ch; S.q = '';
+  if (ch) {
+    const ps = [...ch.set].map(id => byId.get(id)).filter(p => p && p.ll);
+    if (fit && ps.length) { const xs = ps.map(p => p.x), ys = ps.map(p => p.y); fitBounds([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 900, 40); }
+    setHash('ch=' + bookIdOf(ch.b).toLowerCase() + '-' + ch.c);
+  } else setHash('');
+  S.detail = null; S.sel = null; renderPlaces(); dirty();
+}
+
+/* scheda di un luogo */
+function selectPlace(p, o = {}) {
+  if (panelOff()) setPanel(false);          // la scheda del luogo sta nel pannello: lo riapro
+  S.sel = p; S.detail = p; S.bloom = 1;
+  if (!wide()) setSheet('mid');
+  if (o.fly !== false && p.ll) {
+    let z = Math.max(S.z, p.c === 'r' ? 6.4 : p.c === 'w' && p.t === 'river' ? 7 : 8.2);
+    if (p.c === 'r' && GEO[p.id]) { fitBounds(GEO[p.id].b, 900); }
+    else if (p.t === 'river' && GEO[p.id]) { fitBounds(GEO[p.id].b, 900); }
+    else if (p.c === 'r') flyTo(p.x, p.y, Math.min(z, 6.6)); else flyTo(p.x, p.y, z);
+  }
+  setTab('places', true);
+  renderPlaces();
+  setHash('p=' + p.id);
+  dirty();
+  $('#b-places').scrollTop = 0;
+}
+const vcache = new Map();
+async function verseText(n) {
+  const b = vBook(n), id = bookIdOf(b);
+  let d = vcache.get(id);
+  if (!d) { d = fetch('../data/it/' + id + '.json').then(r => r.json()).then(j => j.c).catch(() => null); vcache.set(id, d); }
+  const c = await d; if (!c) return null;
+  return (c[vCh(n) - 1] || [])[vVs(n) - 1] || null;
+}
+function renderDetail(root, p) {
+  const back = S.journey && S.jfocus ? h('button', { class: 'back', onclick: () => { S.detail = null; S.sel = null; setTab('journeys', true); renderJourneys(); dirty(); } }, h('svg', { class: 'i', viewBox: '0 0 24 24', style: 'width:16px;height:16px', html: '<path d="M15 5l-7 7 7 7"/>' }), 'Itinerario')
+    : h('button', { class: 'back', onclick: () => { S.detail = null; S.sel = null; setHash(S.chapter ? 'ch=' + bookIdOf(S.chapter.b).toLowerCase() + '-' + S.chapter.c : ''); renderPlaces(); dirty(); } }, h('svg', { class: 'i', viewBox: '0 0 24 24', style: 'width:16px;height:16px', html: '<path d="M15 5l-7 7 7 7"/>' }), 'Luoghi');
+  root.append(back);
+  root.append(h('h2', { class: 'pname', text: p.n }));
+  const eng = p.e.replace(/\s+\d+$/, '');
+  root.append(h('div', { class: 'psub' }, eng !== p.n ? h('i', { text: eng }) : null, eng !== p.n ? ' · ' : null, types[p.t] || p.t));
+  const k = p.ll ? p.k : 0;
+  root.append(h('span', { class: 'badge k' + k }, h('span', { class: 'd' }), CERT[k][0]));
+  root.append(h('p', { class: 'note', text: p.sp ? SPECIAL[p.sp] || CERT[0][1] : CERT[k][1] }));
+  const facts = h('dl', { class: 'facts' });
+  if (p.m && p.m.toLowerCase() !== p.n.toLowerCase()) facts.append(h('dt', { text: 'Oggi' }), h('dd', { text: p.m }));
+  if (p.ll) facts.append(h('dt', { text: 'Coordinate' }), h('dd', { text: `${Math.abs(p.ll[1]).toFixed(3)}° ${p.ll[1] >= 0 ? 'N' : 'S'}, ${Math.abs(p.ll[0]).toFixed(3)}° ${p.ll[0] >= 0 ? 'E' : 'O'}` }));
+  const nb = new Set(p.v.map(vBook)).size;
+  facts.append(h('dt', { text: 'Nella Bibbia' }), h('dd', { text: `${p.vc} ${p.vc === 1 ? 'versetto' : 'versetti'} in ${nb} ${nb === 1 ? 'libro' : 'libri'}` }));
+  if (PER && p.pm) facts.append(h('dt', { text: 'Epoche' }), h('dd', { text: PER.periods.filter((_, i) => p.pm >> i & 1).map(x => x.n).join(' · ') }));
+  if (GEO[p.id] && GEO[p.id].t === 'P' && GEO[p.id].parts.length > 1) facts.append(h('dt', { text: 'Area' }), h('dd', { text: 'Contorni sovrapposti: più sono scuri, più è probabile che quella zona appartenga alla regione. I confini esatti non sono noti.' }));
+  if (p.lt === 'c' && p.rad) facts.append(h('dt', { text: 'Area' }), h('dd', { text: `ubicazione approssimata, entro circa ${p.rad >= 1000 ? Math.round(p.rad / 1000) + ' km' : p.rad + ' m'}` }));
+  if (p.lt === 's') facts.append(h('dt', { text: 'Posizione' }), h('dd', { text: 'all\'interno di un insediamento, punto esatto ignoto' }));
+  root.append(facts);
+  if (p.alt && p.alt.length) {
+    root.append(h('div', { class: 'glabel', text: 'Altre ipotesi' }));
+    const al = h('div', { class: 'alts' });
+    p.alt.forEach(a => al.append(h('button', { class: 'alt', onclick: () => flyTo(mu(a.ll[0]), mv(a.ll[1]), Math.max(S.z, 9)) }, a.m, h('small', { text: CERT[a.s][0].replace('Identificazione ', '').replace('Ubicazione ', '') }))));
+    root.append(al);
+  }
+  // versetti per libro
+  root.append(h('div', { class: 'glabel', text: 'Dove compare' }));
+  const quote = h('div', { class: 'vq', hidden: true });
+  root.append(quote);
+  const groups = new Map();
+  p.v.forEach(n => { const b = vBook(n); if (!groups.has(b)) groups.set(b, []); groups.get(b).push(n); });
+  const wrap = h('div');
+  let first = true;
+  for (const [b, vs] of groups) {
+    const open = groups.size === 1 || (first && vs.length <= 14);
+    const box = h('div', { class: 'bk' + (open ? ' open' : '') });
+    const hd = h('button', { 'aria-expanded': open, onclick: () => { box.classList.toggle('open'); hd.setAttribute('aria-expanded', box.classList.contains('open')); } },
+      h('svg', { class: 'i', viewBox: '0 0 24 24', html: '<path d="M9 5l7 7-7 7"/>' }), bookName(b), h('span', { class: 'c', text: vs.length }));
+    const chips = h('div', { class: 'vs' });
+    vs.forEach(n => {
+      const c = h('button', { class: 'vchip', text: `${vCh(n)}:${vVs(n)}`, 'aria-pressed': 'false' });
+      c.onclick = async () => {
+        $$('.vchip[aria-pressed="true"]', wrap).forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', 'true');
+        quote.hidden = false; quote.replaceChildren(h('div', { class: 'r' }, refText(n), h('a', { href: `../index.html#${hashOf(n)}` }, 'Apri nel testo →')), h('span', { text: '…' }));
+        const t = await verseText(n);
+        quote.replaceChildren(h('div', { class: 'r' }, refText(n), h('a', { href: `../index.html#${hashOf(n)}` }, 'Apri nel testo →')), h('span', { html: highlight(t || 'Testo non disponibile.', p) }));
+        reveal(quote);
+      };
+      chips.append(c);
+    });
+    box.append(hd, chips); wrap.append(box); first = false;
+  }
+  root.append(wrap);
+  const foot = h('div', { class: 'foot' });
+  foot.innerHTML = 'Identificazione e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY 4.0)' + (p.wd ? ` · <a href="https://www.wikidata.org/wiki/${p.wd}" target="_blank" rel="noopener">Wikidata</a>` : '') + '. Testo: Riveduta 2020.';
+  root.append(foot);
+}
+function highlight(t, p) {
+  const e = esc(t), n = esc(p.n);
+  const base = n.replace(/^(Monte|Valle di|Mare di|Fiume|Torrente|Deserto di|Porta di)\s+/, '');
+  try { return e.replace(new RegExp('(' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g'), '<mark>$1</mark>'); } catch (_) { return e; }
+}
+
+/* itinerari */
+function renderJourneys() {
+  const root = elJ; root.replaceChildren();
+  if (S.journey) { renderJourneyDetail(root); return; }
+  const jl = S.era ? JR.filter(j => j.pm & eraBit()) : JR;
+  if (S.era) root.append(h('div', { class: 'banner' }, h('span', { html: `<b>${jl.length}</b> ${jl.length === 1 ? 'itinerario' : 'itinerari'} in <b>${esc(eraName(S.era))}</b>` }), h('button', { onclick: () => setEra(0) }, 'Mostra tutti')));
+  else root.append(h('p', { class: 'note', style: 'margin:2px 2px 12px', text: 'Scegli un viaggio per vederlo sulla mappa e ripercorrerlo tappa per tappa.' }));
+  if (!jl.length) root.append(h('div', { class: 'empty', text: 'Nessun itinerario in questa epoca.' }));
+  jl.forEach(j => root.append(h('button', { class: 'jcard', onclick: () => openJourney(j) },
+    h('span', { class: 'sw', style: `background:${j.c}` }),
+    h('span', {}, h('div', { class: 't', text: j.t }), h('div', { class: 's', text: j.s })),
+    h('span', { class: 'r', text: j.ref }))));
+}
+function openJourney(j, noFit) {
+  S.journey = { j, set: new Set(j.stops.map(s => s.p)) };
+  S.jprog = 0; S.jplay = false; S.jstop = -1; S.jfocus = false;
+  S.sel = null; S.detail = null; S.chapter = null;
+  setTab('journeys', true); renderJourneys(); renderPlaces();
+  if (!wide()) setSheet('mid');
+  if (!noFit) fitBounds(j.b, 1000, 40);
+  setHash('j=' + j.id); dirty();
+}
+function closeJourney() {
+  S.journey = null; S.jplay = false; S.jprog = 0; S.jstop = -1;
+  renderJourneys(); setHash(''); dirty();
+}
+function setJStop(i, focus) {
+  S.jstop = i;
+  const li = $$('.stop', elJ); li.forEach((x, k) => x.classList.toggle('on', k === i));
+  const on = li[i]; if (on && S.tab === 'journeys' && !focus) reveal(on);
+  const cnt = $('#jcnt'); if (cnt) cnt.textContent = `${Math.max(0, i) + 1} / ${S.journey.j.stops.length}`;
+  S.dirty = true;
+}
+function renderJourneyBar() {
+  const b = $('#jplay'); if (!b) return;
+  b.innerHTML = S.jplay ? '<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M8 5v14M16 5v14"/></svg>Pausa' : '<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>' + (S.jprog > 0 && S.jprog < S.journey.j.legs.length ? 'Riprendi' : 'Riproduci');
+}
+function renderJourneyDetail(root) {
+  const j = S.journey.j;
+  root.append(h('button', { class: 'back', onclick: closeJourney }, h('svg', { class: 'i', viewBox: '0 0 24 24', style: 'width:16px;height:16px', html: '<path d="M15 5l-7 7 7 7"/>' }), 'Itinerari'));
+  root.append(h('div', { class: 'jhead' }, h('span', { class: 'sw', style: `background:${j.c}` }), h('div', {}, h('h2', { class: 'pname', style: 'font-size:24px;margin:0', text: j.t }), h('div', { class: 'psub', style: 'margin:0', text: `${j.s} · ${j.ref}` }))));
+  const play = h('div', { class: 'jplay' },
+    h('button', { class: 'pbtn', id: 'jplay', onclick: toggleJourney }),
+    h('button', { class: 'sq', 'aria-label': 'Tappa precedente', onclick: () => stepJourney(-1) }, h('svg', { class: 'i', viewBox: '0 0 24 24', html: '<path d="M15 5l-7 7 7 7"/>' })),
+    h('button', { class: 'sq', 'aria-label': 'Tappa successiva', onclick: () => stepJourney(1) }, h('svg', { class: 'i', viewBox: '0 0 24 24', html: '<path d="M9 5l7 7-7 7"/>' })),
+    h('span', { class: 'cnt', id: 'jcnt', text: `${j.stops.length} tappe` }));
+  root.append(play);
+  const ul = h('div', { class: 'stops' });
+  j.stops.forEach((s, i) => {
+    const p = byId.get(s.p), n = parseRefNum(s.r);
+    ul.append(h('button', { class: 'stop', onclick: () => focusStop(i) },
+      h('span', { class: 'num', style: `background:${j.c}`, text: i + 1 }),
+      h('span', { style: 'min-width:0' }, h('div', { class: 'nm', text: p.n }), h('div', { class: 'rf', text: n ? refText(n) : s.r }), s.note ? h('div', { class: 'nt', text: s.note }) : null)));
+  });
+  root.append(ul);
+  root.append(h('div', { class: 'foot', text: 'Le linee uniscono le tappe in ordine e non rappresentano i percorsi reali; i tratti tratteggiati sono per mare.' }));
+  renderJourneyBar();
+}
+function parseRefNum(r) {
+  const m = /^([1-3A-Z]{3})\s+(\d+):(\d+)/.exec(r || ''); if (!m) return null;
+  const bi = books.findIndex(b => b.id === m[1]); return bi < 0 ? null : (bi + 1) * 1e6 + (+m[2]) * 1e3 + (+m[3]);
+}
+function toggleJourney() {
+  const j = S.journey.j;
+  if (S.jplay) { S.jplay = false; renderJourneyBar(); return; }
+  if (S.jprog >= j.legs.length - .001 || S.jprog === 0) { S.jprog = 0; setJStop(0, false); fitBounds(j.b, 700, 40); }
+  S.jplay = true; jLast = 0; renderJourneyBar(); kick();
+}
+function stepJourney(d) {
+  const j = S.journey.j; S.jplay = false;
+  let i = clamp((S.jstop < 0 ? (d > 0 ? -1 : 1) : S.jstop) + d, 0, j.stops.length - 1);
+  focusStop(i); renderJourneyBar();
+}
+function focusStop(i) {
+  const j = S.journey.j, s = j.stops[i], p = byId.get(s.p);
+  S.jplay = false; S.jprog = i; setJStop(i, true);
+  S.sel = p; S.bloom = 1;
+  flyTo(p.x, p.y, Math.max(7.2, Math.min(S.z, 8.6)), 800);
+  dirty(); renderJourneyBar();
+}
+
+/* =====================================================================
+   Pannello: schede, sheet su telefono, URL
+   ===================================================================== */
+function setTab(t, silent) {
+  S.tab = t;
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  $('#b-places').hidden = t !== 'places'; $('#b-journeys').hidden = t !== 'journeys';
+  if (!silent) { if (t === 'journeys') renderJourneys(); }
+  syncBar();
+}
+$$('#tabs button').forEach(b => b.onclick = () => { setTab(b.dataset.t); });
+
+/* telefono: la tendina ha tre posizioni: nascosta, a meta', tutta aperta */
+let sheetState = 'hidden', sheetY = 0;
+const sheetEl = $('#panel');
+function sheetHeight(s) {
+  const H = sheetEl.offsetHeight;
+  return s === 'full' ? H : s === 'mid' ? Math.min(H, Math.round(innerHeight * .42)) : 0;
+}
+const sheetPos = s => s === 'hidden' ? sheetEl.offsetHeight + 24 : sheetEl.offsetHeight - sheetHeight(s);
+function moveSheet(y) { sheetY = y; sheetEl.style.transform = `translate3d(0,${y}px,0)`; }
+function syncBar() { $$('#mbar button').forEach(b => b.setAttribute('aria-pressed', sheetState !== 'hidden' && b.dataset.t === S.tab)); }
+function setSheet(s) {
+  if (wide()) return;
+  sheetState = s; document.body.dataset.sheet = s;
+  const a = document.activeElement;
+  if (s !== 'full' && a && sheetEl.contains(a) && a.tagName === 'INPUT') a.blur();
+  moveSheet(sheetPos(s));
+  // la parte fuori schermo diventa spazio in fondo, cosi' si arriva sempre all'ultima riga
+  const hidden = s === 'hidden' ? 0 : sheetEl.offsetHeight - sheetHeight(s);
+  $$('.pbody').forEach(p => { p.style.paddingBottom = (hidden + 18) + 'px'; });
+  document.documentElement.style.setProperty('--toast-b', ($('#mbar').offsetHeight + (s === 'full' ? 0 : sheetHeight(s)) + 12) + 'px');
+  syncBar();
+}
+$$('#mbar button').forEach(b => b.onclick = () => {
+  const t = b.dataset.t;
+  if (sheetState !== 'hidden' && S.tab === t) { setSheet('hidden'); return; }
+  setTab(t); setSheet(sheetState === 'hidden' ? 'mid' : sheetState);
+});
+(() => {
+  const grab = $('#grab'); let d = null, swallow = 0;
+  const start = (x, y, target) => { d = { x, y, target, mode: null, base: 0, from: 0, pts: [] }; };
+  const move = (x, y, e) => {
+    if (!d || d.mode === 'no') return;
+    const dx = x - d.x, dy = y - d.y;
+    if (!d.mode) {
+      if (!dx && !dy) return;
+      if (Math.abs(dx) > Math.abs(dy)) { d.mode = 'no'; return; }
+      const body = d.target.closest('.pbody');
+      // a tendina tutta aperta il contenuto scorre; si trascina solo dalla maniglia o tirando giu' dall'inizio
+      if (sheetState === 'full' && body && !(body.scrollTop <= 0 && dy > 0)) { d.mode = 'no'; return; }
+      if (e.cancelable) e.preventDefault();
+      if (Math.abs(dy) < 5) return;
+      d.mode = 'sheet'; d.base = y;
+      d.from = new DOMMatrixReadOnly(getComputedStyle(sheetEl).transform).m42;
+      sheetEl.classList.add('dragging');
+    }
+    if (e.cancelable) e.preventDefault();
+    let ny = d.from + (y - d.base);
+    if (ny < 0) ny *= .2;
+    moveSheet(Math.min(ny, sheetEl.offsetHeight));
+    const now = e.timeStamp; d.pts.push([now, y]); while (d.pts.length > 2 && now - d.pts[0][0] > 90) d.pts.shift();
+  };
+  const end = e => {
+    if (!d) return; const g = d; d = null;
+    if (g.mode !== 'sheet') return;
+    swallow = performance.now() + 350;
+    const a = g.pts[0], b = g.pts[g.pts.length - 1];
+    const v = a && b && b[0] > a[0] && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // px/ms, positivo = verso il basso
+    const proj = sheetY + v * 220, mid = sheetPos('mid');
+    // partendo dall'alto un colpo secco si ferma a meta'; scompare solo se la si porta piu' in basso
+    const opts = sheetY < mid - 20 ? ['full', 'mid'] : ['full', 'mid', 'hidden'];
+    const best = opts.reduce((m, k) => Math.abs(sheetPos(k) - proj) < Math.abs(sheetPos(m) - proj) ? k : m);
+    sheetEl.classList.remove('dragging');
+    setSheet(best);
+  };
+  sheetEl.addEventListener('touchstart', e => { if (wide() || e.touches.length !== 1) return; const t = e.touches[0]; start(t.clientX, t.clientY, e.target); }, { passive: true });
+  sheetEl.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY, e); }, { passive: false });
+  sheetEl.addEventListener('touchend', end); sheetEl.addEventListener('touchcancel', end);
+  // mouse (finestra stretta su PC): si trascina dalla maniglia
+  grab.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; grab.setPointerCapture(e.pointerId); start(e.clientX, e.clientY, grab); });
+  grab.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e.clientX, e.clientY, e); });
+  grab.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e); });
+  sheetEl.addEventListener('click', e => { if (performance.now() < swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+  grab.addEventListener('click', () => setSheet(sheetState === 'full' ? 'mid' : 'full'));
+})();
+/* scorre solo l'elenco della tendina, senza spostare la pagina */
+function reveal(el) {
+  const box = el.closest('.pbody'); if (!box) return;
+  const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+  const bottom = wide() ? b.bottom : Math.min(b.bottom, innerHeight - $('#mbar').offsetHeight);
+  const d = r.top < b.top ? r.top - b.top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - b.top) : 0;
+  if (d) box.scrollBy({ top: d, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+/* iPhone con app salvata sulla Home: porta la pagina all'altezza piena dello schermo */
+(() => {
+  const de = document.documentElement, ios = /iPhone|iPod/.test(navigator.userAgent);
+  const stand = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!ios) return;
+  let probe = null, fell = false;
+  const full = () => Math.max(screen.width, screen.height), portrait = () => innerHeight > innerWidth;
+  const typing = () => document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type === 'search';
+  function run() {
+    if (!stand() || !portrait()) { de.classList.remove('ios-sa'); return; }
+    if (typing()) return;
+    de.style.setProperty('--full', full() + 'px'); de.classList.add('ios-sa');
+    setTimeout(() => {
+      if (fell || typing() || !portrait()) return;
+      if (!probe) { probe = h('div', { style: 'position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none' }); document.body.append(probe); }
+      if (full() - probe.offsetHeight > 8) {     // ripiego: il layout parte sotto la barra di stato e arriva in fondo
+        fell = true; const m = $('meta[name=viewport]'); m.setAttribute('content', m.getAttribute('content').replace('viewport-fit=cover', 'viewport-fit=auto'));
+      }
+    }, 350);
+  }
+  run();
+  ['orientationchange', 'pageshow', 'focus', 'resize'].forEach(ev => addEventListener(ev, () => setTimeout(run, 100)));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(run, 100); });
+  // dopo la tastiera iOS puo' lasciare il viewport corto: si fa ricalcolare
+  document.addEventListener('focusout', e => { if (e.target.tagName !== 'INPUT') return; setTimeout(() => {
+    if (!stand() || !portrait() || typing() || full() - innerHeight <= 4) return;
+    const app = $('#app'), box = $('#b-places'), top = box.scrollTop; app.style.display = 'none'; void app.offsetHeight; app.style.display = ''; box.scrollTop = top; run(); resize(); dirty();
+  }, 250); });
+})();
+
+function setHash(s) { try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {} }
+function applyHash() {
+  const hs = decodeURIComponent(location.hash.slice(1)); if (!hs) return false;
+  let m;
+  if ((m = /^p=([a-z0-9]+)$/i.exec(hs))) { const p = byId.get(m[1]); if (p) { selectPlace(p, { fly: true }); return true; } }
+  if ((m = /^j=([a-z0-9]+)$/i.exec(hs))) { const j = JR.find(x => x.id === m[1]); if (j) { openJourney(j); return true; } }
+  if ((m = /^(?:ch|v)=([a-z0-9]{3})-(\d+)/i.exec(hs))) {
+    const bi = books.findIndex(b => b.id.toLowerCase() === m[1].toLowerCase());
+    if (bi >= 0) {
+      const ps = placesInChapter(bi + 1, +m[2]);
+      if (ps.length) { setTab('places', true); if (!wide()) setSheet('mid'); setChapter({ set: new Set(ps.map(p => p.id)), label: `${books[bi].n} ${+m[2]}`, b: bi + 1, c: +m[2] }, true); return true; }
+      toast(`Nessun luogo localizzato in ${books[bi].n} ${+m[2]}`);
+    }
+  }
+  return false;
+}
+let toastT = 0;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+function savePrefs() { const o = { ...prefs }; delete o.relief_failed; store.set(MS, o); }
+
+/* livelli e legenda */
+function bindLayers() {
+  const box = $('#layers'), btn = $('#lbtn');
+  const open = v => { box.hidden = !v; btn.setAttribute('aria-expanded', v); btn.setAttribute('aria-pressed', v); };
+  btn.onclick = () => open(box.hidden);
+  addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+  cv.addEventListener('pointerdown', () => open(false));
+  const tg = (id, key, after) => { const b = $(id); b.setAttribute('aria-checked', !!prefs[key]); b.onclick = () => { prefs[key] = !prefs[key]; b.setAttribute('aria-checked', !!prefs[key]); if (key === 'relief') prefs.relief_failed = false; savePrefs(); after && after(); dirty(); }; };
+  tg('#o-relief', 'relief'); tg('#o-depth', 'rdepth'); tg('#o-borders', 'borders'); tg('#o-grid', 'grid'); tg('#o-sure', 'sure', renderList);
+  const seg = $('#o-style'), rint = $('#o-int'), rtint = $('#o-tint');
+  const syncRel = () => {
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === prefs.rstyle));
+    rint.value = Math.round(prefs.rint * 100); rtint.value = Math.round(prefs.rtint * 100);
+    $('#v-int').textContent = rint.value + '%'; $('#v-tint').textContent = rtint.value + '%';
+    $('#r-tint').classList.toggle('off', prefs.rstyle === 'atlas' && !atlasFail);
+  };
+  seg.querySelectorAll('button').forEach(x => x.onclick = () => { prefs.rstyle = x.dataset.v; if (x.dataset.v === 'atlas') { atlasFail = false; failedBy.atlas = 0; } syncRel(); savePrefs(); dirty(); });
+  rint.oninput = () => { prefs.rint = rint.value / 100; syncRel(); savePrefs(); dirty(); };
+  rtint.oninput = () => { prefs.rtint = rtint.value / 100; syncRel(); savePrefs(); dirty(); };
+  syncRel();
+  const L = $('#legend');
+  const sv = (inner) => `<svg viewBox="0 0 20 20">${inner}</svg>`;
+  L.innerHTML = [
+    [sv('<circle cx="10" cy="10" r="5.5" fill="var(--ink)"/>'), 'Luogo certo'],
+    [sv('<circle cx="10" cy="10" r="5.2" fill="none" stroke="var(--ink)" stroke-width="1.7"/><circle cx="10" cy="10" r="2.4" fill="var(--ink)"/>'), 'Probabile'],
+    [sv('<circle cx="10" cy="10" r="5.2" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2.4 2"/>'), 'Ipotetico'],
+    [sv('<path d="M10 3.5L17 16H3z" fill="var(--m-mount)"/>'), 'Monte'],
+    [sv('<circle cx="10" cy="10" r="5" fill="var(--m-water)"/>'), 'Sorgente, pozzo'],
+    [sv('<path d="M2 14c5-9 11-9 16 0" fill="none" stroke="var(--m-river)" stroke-width="2.4" stroke-linecap="round"/>'), 'Fiume'],
+    [sv('<path d="M3 5.5l5-2 4 2 5-1.5v11l-5 1.5-4-2-5 2z" fill="rgba(184,83,47,.14)" stroke="#b8532f" stroke-width="1.4" stroke-dasharray="2.5 2" stroke-linejoin="round"/>'), 'Regione'],
+    [sv('<path d="M10 3.5l6.500 6.500-6.500 6.500L3.500 10z" fill="var(--ink)"/>'), 'Altro'],
+  ].map(([i, t]) => `<div>${i}${t}</div>`).join('');
+}
+
+/* =====================================================================
+   Avvio
+   ===================================================================== */
+function homeView() {
+  const pd = pad(); const aw = S.W - pd.l - pd.r, ah = S.H - pd.t - pd.b;
+  const z = clamp(Math.log2(Math.min(aw / (256 * (mu(37.2) - mu(33.6))), ah / (256 * (mv(29.8) - mv(34.0))))), 6.2, 8.2);
+  flyTo(mu(35.25), mv(31.9), z, 900);
+}
+$('#zin').onclick = () => zoomAnimated(S.z + 1); $('#zout').onclick = () => zoomAnimated(S.z - 1);
+$('#home').onclick = () => { homeView(); };
+$$('#pback,#fback').forEach(a => a.addEventListener('click', e => {
+  const from = new URLSearchParams(location.search).get('from');
+  if (from) { e.preventDefault(); location.href = '../index.html#' + from; }
+}));
+addEventListener('resize', () => {
+  if (wide()) { sheetEl.style.transform = ''; $$('.pbody').forEach(p => { p.style.paddingBottom = ''; }); delete document.body.dataset.sheet; }
+  else setSheet(sheetState);
+  resize();
+});
+addEventListener('storage', e => { if (e.key === LS) { applyTheme(); dirty(); } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); dirty(); });
+addEventListener('online', () => { prefs.relief_failed = false; atlasFail = false; terrOff = false; terrFail = 0; failedBy.shade = failedBy.atlas = 0; dirty(); });
+addEventListener('popstate', () => applyHash());
+
+async function boot() {
+  applyTheme();
+  UI_F = UIF();
+  try { await loadAll(); } catch (e) {
+    $('#boot div').innerHTML = 'Non riesco a caricare i dati della mappa.<br><small>Controlla la connessione e riprova.</small>'; console.error(e); return;
+  }
+  P.forEach(p => { if (p.t === 'river' || p.t === 'wadi') riverNames.add(norm(p.e.replace(/\s+\d+$/, ''))); });
+  riverNames.add('jordan'); riverNames.add('nile'); riverNames.add('euphrates'); riverNames.add('tigris');
+  bindLayers();
+  if (PER) {
+    const ico = d => `<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="${d}"/></svg>`;
+    $('#eraflag').append(
+      h('button', { id: 'eraprev', 'aria-label': 'Epoca precedente', onclick: () => setEra(S.era - 1), html: ico('M15 5l-7 7 7 7') }),
+      h('span', { id: 'eraft' }),
+      h('button', { id: 'eranext', 'aria-label': 'Epoca successiva', onclick: () => setEra(S.era + 1), html: ico('M9 5l7 7-7 7') }),
+      h('button', { id: 'erax', 'aria-label': 'Mostra tutte le epoche', onclick: () => setEra(0), html: ico('M6 6l12 12M18 6L6 18') }));
+  }
+  $('#phide').addEventListener('click', () => setPanel(true));
+  $('#pshow').addEventListener('click', () => setPanel(false));
+  addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'p' || e.ctrlKey || e.metaKey || e.altKey || !wide()) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
+    e.preventDefault(); setPanel(!document.body.classList.contains('phidden'));
+  });
+  if (prefs.phide && wide()) document.body.classList.add('phidden');
+  updateEraUI();
+  setSheet('hidden');
+  resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { UI_F = UIF(); textW.clear(); dirty(); });
+  renderPlaces(); renderJourneys();
+  // vista iniziale
+  const pd = pad(); S.z = clamp(7.0, S.minZ, S.maxZ);
+  S.u = mu(35.25); S.v = mv(31.9); homeView(); S.anim = null;
+  { const aw = S.W - pd.l - pd.r, ah = S.H - pd.t - pd.b; const z = clamp(Math.log2(Math.min(aw / (256 * (mu(37.2) - mu(33.6))), ah / (256 * (mv(29.8) - mv(34.0))))), 6.2, 8.2); S.z = z;
+    const s1 = sz(); S.u = mu(35.25) - ((S.W + pd.l - pd.r) / 2 - S.W / 2) / s1; S.v = mv(31.9) - ((S.H + pd.t - pd.b) / 2 - S.H / 2) / s1; clampView(); }
+  S.dirty = true; draw(); kick();
+  applyHash();
+  setTimeout(() => $('#boot').classList.add('off'), 60);
+  window.__map = { S, P, JR, byId, selectPlace, openJourney, flyTo, setChapter, setEra, setPanel, curFrame, draw: () => { S.dirty = true; draw(); }, setSheet, hits: () => hits, prefs };
+}
+boot();
+})();
+</script>
+</body>
+</html>
