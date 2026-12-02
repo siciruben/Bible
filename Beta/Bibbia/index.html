@@ -3154,7 +3154,7 @@ function bindExtra(){setTimeout(bindMobile,0);setTimeout(bindDiag,0);setTimeout(
   let sx=null,sy=0,st=0;
   rd.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();}else sx=null;},{passive:true});
   rd.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
-    if(Date.now()-st<600&&Math.abs(dx)>85&&Math.abs(dy)<45&&!String(getSelection()).length){const p=dx<0?nextCh():prevCh();p&&go(p.bi,p.c,null);}},{passive:true});
+    if(!document.body.classList.contains('ink-on')&&Date.now()-st<600&&Math.abs(dx)>85&&Math.abs(dy)<45&&!String(getSelection()).length){ /* con la penna attiva lo swipe tra capitoli è bloccato */const p=dx<0?nextCh():prevCh();p&&go(p.bi,p.c,null);}},{passive:true});
   let gy=null;const insp=$('#insp');
   const ob=$('#offbtn');
   ob.onclick=async()=>{
