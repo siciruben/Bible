@@ -373,7 +373,8 @@ body.home-on.pop-open .scrim{pointer-events:none}
 /* ===== MOBILE v4: solo telefono (max 760px); desktop e tablet invariati ===== */
 @media (hover:none){.v:hover:not([data-hl]):not(.sel){background:transparent}}
 @media (max-width:760px){
-  #app{position:fixed;top:0;left:0;right:0;bottom:0;height:auto}
+  #app{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;grid-template-columns:minmax(0,1fr)}
+  #bar{justify-self:start;width:min-content;min-width:100%}
   body.home-on #app{grid-template-rows:minmax(0,1fr)}
   body{-webkit-text-size-adjust:100%}
   button,.v,.w,.sw,.chip,.hrow{touch-action:manipulation}
@@ -1286,8 +1287,255 @@ body.ink-on #inktb{display:flex}
   .nbbody.drawer::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:6}
   .nbtop #nbsidebtn{display:grid}
 }
+<style id="notes-v4">
+/* ===== Blocco note v4: telefono a schermo intero che segue la tastiera, barra strumenti in basso, tablet, bersagli tocco ===== */
+html.nb-open,html.nb-open body{overflow:hidden;overscroll-behavior:none}
+/* interlinea: l'icona fa parte del menu (non è più un elemento a sé che sembra cliccabile) */
+.nblhw{position:relative;padding-left:0;color:var(--ink2);cursor:pointer}
+.nblhw:hover{color:inherit}
+.nblhw svg{position:absolute;left:6px;top:50%;transform:translateY(-50%);pointer-events:none}
+.nbbar select.nblh{max-width:none;width:auto;padding-left:28px;padding-right:2px}
+#nbov{overscroll-behavior:contain}
+#nbov button:focus-visible,#nbov [role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nbbar .tb:focus-visible{outline-offset:-2px}
+.nbchips .nbchip.more{width:auto;margin:0;padding:2px 4px 2px 2px;background:transparent;border:0;border-radius:0;font-weight:500;flex:none}
+.nbmenu button.nbm-mobonly{display:none}
+.nbmenu button.nbm-danger{color:#d64545}
+.nbsheetw{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Tablet (iPad) e finestre strette: il pannello Bibbia si sovrappone invece di rubare spazio alla nota */
+@media(min-width:761px) and (max-width:1180px){
+  .nbbody{position:relative;--sdw:250px}
+  .nbbody.bp{grid-template-columns:var(--sdw) minmax(0,1fr)!important}
+  .nbbody.bp.nosd{grid-template-columns:0px minmax(0,1fr)!important}
+  .nbbody.bp .nbbp{position:absolute;top:0;right:0;bottom:0;width:min(430px,88%);margin:10px;min-width:0;z-index:6;box-shadow:var(--shadow)}
+  .nblib-models{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:900px){.nbgrid{grid-template-columns:1fr}}
+/* Schermi a tocco: bersagli da almeno 40-44 px e testo >= 16 px (iOS non ingrandisce la pagina nei campi) */
+@media(pointer:coarse){
+  .nbtop .ibtn{width:42px;height:42px}
+  .nbtop .ibtn svg{width:22px;height:22px}
+  .nbbar{padding:4px 8px}
+  .nbbar .tb{min-width:42px;height:42px;padding:0 10px}
+  .nbbar .tb svg{width:20px;height:20px}
+  .nbbar .tb b,.nbbar .tb span{font-size:14px}
+  .nbbar .sep{height:22px;margin:0 6px}
+  .nbbar select{height:42px}
+  .nbpal{gap:8px;padding:10px 12px}
+  .nbpal button{width:34px;height:34px}
+  #nbov input:not([type=checkbox]),#nbov textarea,#nbov select:not(.nbvsel){font-size:16px!important}
+  .nbmeta .nbcatselect,.nbmeta .nbmetatag,.nbmeta .nbmetatags input{height:38px}
+  .nbmenu button{padding:13px 14px}
+  .nbnav,.nbitem,.nbrel{min-height:44px}
+  .nbitem.sm{padding:11px 12px!important}
+  .nbpgchip{padding:7px 12px}
+  .nbcard,.nblib-model{min-height:48px}
+  .nblib-search,.nblib-sort,.nblib-new,.nbback{height:44px}
+  .nbbps{height:44px}.nbbpo .nbtr,select.nbvsel{height:40px}
+  .nbbpv .vv{padding:2px 0}
+}
+/* Telefono: schermo intero, segue la tastiera */
+@media(max-width:760px){
+  #nbov,#nbov.on{inset:0!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important;transform:none}
+  /* con la tastiera lo sfondo copre sempre tutto lo schermo; il contenuto occupa solo l'area visibile */
+  body.kb #nbov{top:0!important;height:100dvh!important;padding-top:var(--vvt,0px)!important;padding-bottom:var(--kb,0px)!important;background:var(--bg)!important}
+  #nbov:before{display:none!important}
+  .nbtop{padding:calc(env(safe-area-inset-top) + var(--topx,0px) + 6px) calc(env(safe-area-inset-right) + 8px) 6px calc(env(safe-area-inset-left) + 6px);gap:2px}
+  .nbtop h2{padding-left:6px}
+  .nbtop .nbbeta{display:none}
+  .nbtop .nbdel{display:none}
+  .nbmenu button.nbm-mobonly{display:block}
+  .nbst{max-width:84px}
+  .nbed{padding:0!important;overflow:hidden!important}
+  .nbmeta{position:static!important;flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 12px 6px!important}
+  .nbmeta::-webkit-scrollbar{display:none}
+  .nbmeta>*{flex:none}
+  .nbmeta .nbmetatags input{width:150px}
+  .nbsheetw{order:2;padding:0!important;align-items:stretch}
+  .nbrt{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:12px 18px 40vh!important;min-height:100%;box-sizing:border-box;font-size:17px}
+  /* barra degli strumenti in basso, sopra la tastiera, a larghezza piena */
+  .nbtbw{order:3;flex:none;margin:0!important;max-width:none!important;width:100%;box-sizing:border-box;padding:6px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 10px)!important;background:var(--bg)}
+  body.kb .nbtbw{padding-bottom:8px!important}
+  /* pillola scorrevole in stile Note di Apple */
+  .nbbar{border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;box-shadow:0 2px 12px rgba(0,0,0,.10)!important;padding:4px 10px!important;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent 100%)}
+  .nbpal,.nbqp{top:auto!important;bottom:calc(100% - 2px)}
+  .nbpal{flex-wrap:wrap;max-width:calc(100vw - 24px)}
+  .nbqp{left:12px!important;width:calc(100vw - 24px)!important;max-width:none}
+  .nbskbar{width:calc(100% - 24px)}
+  .nblib{padding:14px 14px calc(34px + env(safe-area-inset-bottom))}
+  .nbbody.drawer .nbside{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;width:min(88%,360px)}
+  /* pannello Bibbia a tutto schermo sopra la nota */
+  .nbbody{position:relative}
+  .nbbody.bp .nbbp{position:absolute;inset:0;margin:0;border:0;border-radius:0;box-shadow:none;min-width:0;z-index:5}
+  .nbbody.bp.bpx .nbbp{transform:translateY(24px)}
+  .nbbpf{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.kb .nbbpf{padding-bottom:12px}
+  .nbbpv{padding:8px 16px 18px}
+  .nbref{display:none!important}
+}
+/* Telefono in orizzontale: più spazio alla scrittura */
+@media(max-width:940px) and (max-height:520px) and (orientation:landscape) and (hover:none){
+  .nbtop{padding-top:4px!important;padding-bottom:4px}
+  .nbtop .ibtn{width:38px;height:38px}
+  .nbmeta{padding:4px 12px!important}
+  .nbbar .tb,.nbbar select{height:36px;min-height:0}
+}
+/* menu della barra: stessa forma a pillola degli altri pulsanti (niente rettangolo alla selezione) */
+#nbov button,#nbov select,#nbov input,#nbov label{-webkit-tap-highlight-color:transparent}
+.nbbar select{-webkit-appearance:none;appearance:none;box-sizing:border-box;border-radius:999px;padding:0 28px 0 14px;max-width:none;outline:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23736f67' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:12px;transition:background-color .15s,color .15s;text-overflow:clip;white-space:nowrap}
+.nbbar select:hover,.nbbar select:focus{background-color:var(--accent-soft);color:var(--accent)}
+.nbbar select:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.nbbar select.nblh{padding-left:30px;padding-right:28px}
+.nbbar{gap:4px}
+.nbbar select option{color:var(--ink);background:var(--card)}
+.nblib-sort,.nblib-search,.nblib-new{border-radius:999px!important}
+/* scorri a sinistra per eliminare */
+.nbsw{position:relative;border-radius:16px;margin-bottom:4px}
+.nbsw:has(>.nbitem){border-radius:14px}
+.nbsw.sw-on{overflow:hidden}
+.nbsw>.nbcard,.nbsw>.nbitem{width:100%;box-sizing:border-box;height:100%;margin:0!important;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.nbsw-fg{position:relative;z-index:1;will-change:transform}
+.nbside .nbsw-fg:not(.on){background:var(--bg2)}
+.nbsw-act{position:absolute;top:0;right:0;bottom:0;width:96px;border:0;border-radius:16px;background:#d64545;color:#fff;font:600 14px var(--ui);visibility:hidden}
+.nbsw.sw-on .nbsw-act{visibility:visible}
+/* conferma in stile app */
+.nbask{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:nbaskin .16s ease-out}
+@keyframes nbaskin{from{opacity:0}}
+.nbask-box{width:min(340px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px 20px 18px;font-family:var(--ui)}
+.nbask-box:focus{outline:0}
+.nbask-box h3{margin:0 0 6px;font:600 18px/1.3 var(--ui)}
+.nbask-box p{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.nbask-act{display:flex;gap:8px}
+.nbask-act button{flex:1;height:44px;border:0;border-radius:999px;font:600 14.5px var(--ui);background:var(--accent-soft);color:var(--accent)}
+.nbask-act button.danger{background:#d64545;color:#fff}
+.nbask-act button:hover{filter:brightness(.96)}
 </style>
 
+<style id="bar-v20">
+/* ===== v20: barra superiore ridisegnata (proposta B) =====
+   Titolo e frecce in un'unica pillola. A destra: Cerca, Mappa, Versione, Note, Aa e menu ⋯ (computer e tablet).
+   Su telefono la Mappa resta nella barra in basso e le pillole scorrono in orizzontale nella barra in alto. */
+#bar .ibtn{border-radius:999px}
+#bar .ibtn svg.dots{fill:currentColor;stroke:none}
+#navpill{display:flex;align-items:center;height:34px;padding:0 2px;border-radius:999px;background:var(--bg2);min-width:0;flex:0 1 auto}
+#navpill .ibtn{width:30px;height:30px;flex:none;color:var(--ink2)}
+#navpill .ibtn svg{width:17px;height:17px;stroke-width:2.1}
+#navpill .titlebtn{height:30px;padding:0 6px;border-radius:999px;font:600 14.5px var(--ui);color:var(--ink);min-width:0}
+body.home-on #navpill{visibility:hidden}
+.baract{display:flex;align-items:center;gap:6px;min-width:0}
+#bar .pillb{width:auto;min-width:0;height:34px;padding:0 13px;border-radius:999px;background:var(--bg2);color:var(--ink2);display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--ui);white-space:nowrap;flex:none}
+#bar .pillb svg{width:18px;height:18px}
+#bar .pillb:hover{background:var(--accent-soft);color:var(--accent)}
+#bar .pillb[hidden]{display:none!important}
+#bar #verbtn .vabbr{box-shadow:none;padding:0;border-radius:0;font-size:12.5px;font-weight:600;letter-spacing:.05em}
+#bar #notesbtn{display:inline-flex;padding:0 14px 0 11px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent);font-size:13.5px}
+#bar #notesbtn i{display:none}
+#bar #trbtn[aria-pressed="true"],#bar #multiCopyToggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#morebtn[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
+/* menu ⋯ */
+.pop.mpop{width:300px;padding:8px;background:var(--card)}
+.mitem{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 12px;border-radius:12px;font:500 14.5px var(--ui);color:var(--ink);text-align:left}
+.mitem:hover{background:var(--gfill)}
+.mitem[hidden]{display:none}
+.mitem svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mitem span{flex:1;min-width:0}
+.msw{position:relative;flex:none;width:36px;height:22px;border-radius:999px;background:var(--line);transition:background .15s}
+.msw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.mitem[aria-checked="true"] .msw{background:var(--accent)}
+.mitem[aria-checked="true"] .msw::after{transform:translateX(14px)}
+.msep{height:1px;background:var(--line);margin:6px 8px}
+.msep[hidden]{display:none}
+/* computer e tablet: gli strumenti meno usati stanno nel menu ⋯ (in barra solo mentre sono attivi) */
+@media (min-width:761px){
+  #bar #trbtn,#bar #multiCopyToggle,#bar #offtop,#bar #inkbtn{display:none!important}
+  #bar #trbtn[aria-pressed="true"]:not([hidden]),#bar #multiCopyToggle[aria-pressed="true"]{display:inline-flex!important}
+  body.ink-on #bar #inkbtn{display:grid!important}
+}
+/* telefono: pillola compatta a sinistra, le altre pillole scorrono in orizzontale */
+@media (max-width:760px){
+  #bar{width:auto!important;min-width:0!important;justify-self:stretch!important;gap:0;padding-left:10px!important;padding-right:0!important}
+  #bar .spacer,#morebtn,#mpop{display:none!important}
+  #navpill{flex:none;height:36px}
+  #navpill .ibtn{width:32px;height:32px}
+  #navpill .titlebtn{flex:none!important;height:32px;padding:0 4px!important;justify-content:center}
+  #navpill #titleab{font-size:14.5px}
+  .baract{flex:1 1 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;padding:4px 12px 4px 6px;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4px,#000 calc(100% - 18px),transparent 100%)}
+  .baract::-webkit-scrollbar{display:none}
+  #bar .pillb{height:36px;padding:0 14px}
+  #bar #notesbtn{display:inline-flex!important}
+  #bar #multiCopyToggle{display:none!important}
+  #bar #setbtn{width:36px;height:36px;flex:none;background:var(--bg2)}
+  #bar #verbtn{order:1}#bar #notesbtn{order:2}#bar #trbtn{order:3}#bar #offtop{order:4}#bar #setbtn{order:5}
+}
+/* ===== v21: barra in basso a isola (telefono): solo icone, la voce attiva si allarga in pillola ===== */
+@media (max-width:760px){
+  #tabbar{display:flex;align-items:center;gap:2px;left:0;right:0;width:max-content;max-width:calc(100vw - 28px);margin:0 auto;height:58px;padding:0 7px;border-radius:999px!important;grid-template-columns:none}
+  #tabbar button{flex-direction:row;gap:0;height:44px;min-width:46px;padding:0 11px;border-radius:999px;color:var(--ink2);font:600 13px/1 var(--ui);letter-spacing:0;transition:background .25s,color .25s,padding .25s}
+  #tabbar button svg{width:22px;height:22px;stroke-width:1.5;flex:none}
+  #tabbar .tl{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .28s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .28s}
+  #tabbar button.on{background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent);padding:0 15px 0 12px}
+  #tabbar button.on .tl{max-width:80px;opacity:1;margin-left:7px}
+  #tabbar button:active{transform:scale(.94)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#tabbar button,#tabbar .tl{transition:none}}
+/* ===== v22: pillola del riferimento senza illuminazione, stato "aperto" sui pulsanti, misure un po' piu' grandi ===== */
+#bar #navpill button,#bar #navpill button:hover,#bar #navpill button:active,#bar #navpill button:focus{background:transparent!important;-webkit-tap-highlight-color:transparent;box-shadow:none}
+#bar #navpill .ibtn,#bar #navpill .ibtn:hover{color:var(--ink2)}
+#bar #navpill .titlebtn,#bar #navpill .titlebtn:hover{color:var(--ink)}
+#bar #navpill button:focus:not(:focus-visible){outline:none}
+#bar #navpill button:active{transform:none}
+#bar .act,#bar .act:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg))!important;color:var(--accent)!important}
+#bar button{-webkit-tap-highlight-color:transparent}
+@media (min-width:761px){
+  #bar .ibtn:not(.pillb){width:38px;height:38px}
+  #bar .ibtn svg{width:21px;height:21px}
+  #bar .pillb{height:37px;padding:0 14px;font-size:13.5px}
+  #bar .pillb svg{width:19px;height:19px}
+  #bar #verbtn .vabbr{font-size:13px}
+  #bar #notesbtn{font-size:14px;padding:0 15px 0 12px}
+  #bar #navpill{height:37px}
+  #bar #navpill .ibtn{width:32px;height:33px}
+  #bar #navpill .ibtn svg{width:18px;height:18px}
+  #bar #navpill .titlebtn{height:33px;font-size:15.5px}
+}
+@media (max-width:760px){
+  #bar{padding-left:6px!important}
+  #bar .baract{padding-left:4px}
+  #bar #navpill{order:0;flex:none;height:40px}
+  #bar #navpill .ibtn{width:34px;height:38px}
+  #bar #navpill .ibtn svg{width:18px;height:18px}
+  #bar #navpill .titlebtn{height:38px}
+  #bar #navpill #titleab{font-size:15.5px}
+  #bar .pillb{height:40px;padding:0 15px;font-size:14px}
+  #bar .pillb svg{width:20px;height:20px}
+  #bar #verbtn .vabbr{font-size:13.5px}
+  #bar #notesbtn{font-size:14.5px}
+  #bar #setbtn{width:40px;height:40px}
+  #bar #setbtn svg{width:21px;height:21px}
+  #tabbar{height:64px;padding:0 8px}
+  #tabbar button{height:50px;min-width:52px;padding:0 13px;font-size:14px}
+  #tabbar button svg{width:24px;height:24px}
+  #tabbar button.on{padding:0 17px 0 14px}
+  #tabbar button.on .tl{max-width:90px;margin-left:8px}
+  #tabbar button{-webkit-tap-highlight-color:transparent}
+}
+/* ===== Home su telefono: "Strumenti per approfondire" e "Recenti" a schede morbide ===== */
+@media (max-width:760px){
+  .hm-tools{display:flex;flex-direction:column;gap:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+  .hm-tools .hm-tool{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:1px;align-items:center;min-height:0;padding:10px;border:0;border-radius:16px;background:transparent}
+  .hm-tools .hm-tool:hover{background:var(--accent-soft)}
+  .hm-tools .hm-ti{grid-row:1/3;width:40px;height:40px;margin:0;border-radius:999px}
+  .hm-tools .hm-ti svg{width:20px;height:20px}
+  .hm-tools .hm-tt{align-self:end}
+  .hm-tools .hm-td{align-self:start}
+  #hrecent:has(.hrec){display:flex;flex-direction:column;gap:8px;background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
+  #hrecent .hrec{margin:0;min-height:0;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:none}
+  #hrecent .hrec+.hrec{border-top:1px solid var(--line)}
+  #hrecent .hrec::after{display:none}
+  #hrecent .hrec:hover{background:var(--card);border-color:var(--accent)}
+}
+</style>
 </head>
 <body>
 <div id="sbscrim" aria-hidden="true"></div>
@@ -1295,17 +1543,22 @@ body.ink-on #inktb{display:flex}
   <header id="bar">
     <button class="ibtn" id="navtoggle" aria-label="Libri e capitoli"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
     <span class="brand" role="img" aria-label="Bibbia"><svg class="blogo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#1f1e1d"/><text x="15" y="21.7" text-anchor="middle" font-size="19" font-weight="700" fill="#e08b6b">B</text></svg></span>
-    <button class="ibtn" id="prev" aria-label="Capitolo precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="titlebtn" id="titlebtn" aria-label="Scegli libro e capitolo"><span id="title" data-full="Giovanni 3">Giovanni 3</span><span id="titleab" aria-hidden="true"></span></button>
-    <button class="ibtn" id="next" aria-label="Capitolo successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="navpill" id="navpill">
+      <button class="ibtn" id="prev" aria-label="Capitolo precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="titlebtn" id="titlebtn" aria-label="Scegli libro e capitolo"><span id="title" data-full="Giovanni 3">Giovanni 3</span><span id="titleab" aria-hidden="true"></span></button>
+      <button class="ibtn" id="next" aria-label="Capitolo successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <span class="spacer"></span>
-    <button class="ibtn" id="mapbtn" aria-label="Mappa biblica"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg></button>
-    <button class="ibtn" id="searchbtn" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    <button class="ibtn" id="trbtn" type="button" hidden aria-pressed="false" aria-label="Traduci"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg></button>
-    <button class="ibtn vbtn" id="verbtn" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button>
-    <button class="ibtn" id="multiCopyToggle" type="button" aria-label="Attiva selezione multipla" title="Selezione multipla"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
-    <button class="ibtn" id="offtop" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></button>
+    <div class="baract" id="baract">
+    <button class="ibtn" id="searchbtn" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+    <button class="ibtn" id="mapbtn" aria-label="Mappa biblica" title="Mappa biblica"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg></button>
+    <button class="ibtn vbtn pillb" id="verbtn" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button>
+    <button class="ibtn pillb" id="trbtn" type="button" hidden aria-pressed="false" aria-label="Traduci"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="plbl">Traduci</span></button>
+    <button class="ibtn pillb" id="multiCopyToggle" type="button" aria-label="Attiva selezione multipla" title="Selezione multipla"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="plbl">Seleziona</span></button>
+    <button class="ibtn pillb" id="offtop" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="plbl">Offline</span></button>
     <button class="ibtn" id="setbtn" data-pop="pop" aria-label="Aspetto del testo"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16.3 16.5h4.4"/></svg></button>
+    <button class="ibtn" id="morebtn" data-pop="mpop" aria-label="Altri strumenti" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="dots"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+    </div>
   <div id="prog"></div></header>
   <div id="body">
     <section id="home" aria-label="Home"><div class="hwrap">
@@ -1350,11 +1603,11 @@ body.ink-on #inktb{display:flex}
 </div>
 
 <nav id="tabbar" aria-label="Menu principale">
-  <button type="button" id="tb-home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button type="button" id="tb-books"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Libri</button>
-  <button type="button" id="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cerca</button>
-  <button type="button" id="tb-map"><svg viewBox="0 0 24 24"><path d="M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>Mappa</button>
-  <button type="button" id="tb-saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Salvati</button>
+  <button type="button" id="tb-home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></svg><span class="tl">Home</span></button>
+  <button type="button" id="tb-books"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button>
+  <button type="button" id="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="tl">Cerca</span></button>
+  <button type="button" id="tb-map"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="tl">Mappa</span></button>
+  <button type="button" id="tb-saved"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="tl">Salvati</span></button>
 </nav>
 <div class="modal" id="smodal" role="dialog" aria-label="Cerca">
   <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Parola, versetto (Gv 3:16) o Strong (G25, H1254)" autocomplete="off" spellcheck="false"><button class="btn" id="sclose">Chiudi</button></div>
@@ -1396,6 +1649,13 @@ body.ink-on #inktb{display:flex}
   <div class="vgroup">Italiano</div><div class="seg vstack" id="viseg"><button data-vi="r20">Riveduta 2020</button><button data-vi="nr">Nuova Riveduta</button><button data-vi="lnd">Nuova Diodati</button></div>
   <div class="vgroup">English</div><div class="seg vstack" id="viseg-en"><button data-vi="kjv">King James Version</button><button data-vi="nkjv">New King James Version</button></div>
   <div class="vgroup">Español</div><div class="seg vstack" id="viseg-es"><button data-vi="rvr">Reina-Valera 1960</button></div>
+</div>
+<div class="pop mpop" id="mpop" role="menu" aria-label="Altri strumenti">
+  <button type="button" role="menuitemcheckbox" class="mitem" id="mi-tr" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span>Traduci in italiano</span><i class="msw"></i></button>
+  <button type="button" role="menuitemcheckbox" class="mitem" id="mi-multi" aria-checked="false"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Selezione multipla</span><i class="msw"></i></button>
+  <button type="button" role="menuitemcheckbox" class="mitem" id="mi-ink" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Penna</span><i class="msw"></i></button>
+  <div class="msep" role="separator"></div>
+  <button type="button" role="menuitem" class="mitem" id="mi-off"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span>Scarica per uso offline</span></button>
 </div>
 <div class="pop" id="opop" role="dialog" aria-label="Uso offline">
   <label>Uso offline</label><button type="button" class="btn rowbtn" id="offbtn">Scarica tutto (circa 60 MB)</button><div class="hint" id="offhint">Dopo il download la Bibbia funziona anche senza connessione.</div>
@@ -1613,7 +1873,7 @@ function applySettings(){
 }
 /* Cambio versione: ricarica il capitolo corrente (o la home) con la nuova versione */
 /* Pannelli in alto: Aspetto (pop), Versione (vpop), Download (opop). Uno solo aperto per volta. */
-const POPS=['pop','vpop','opop'];
+const POPS=['pop','vpop','opop','mpop'];
 function closePops(){POPS.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});document.body.classList.remove('pop-open');if(S.scrimFor==='pop')$('#scrim').classList.remove('on');}
 function togglePop(id,e){if(e)e.stopPropagation();const el=document.getElementById(id);const on=!el.classList.contains('on');closePops();
   if(on){el.classList.add('on');document.body.classList.add('pop-open');if(isPhone()){$('#scrim').classList.add('on');S.scrimFor='pop';}}}
@@ -1894,8 +2154,8 @@ function selectVerse(v){
 function updateMultiToolbar(){
   const b=$('#multiCopyToggle'),off=$('#offtop');
   if(b){b.classList.toggle('on',S.multiMode);b.setAttribute('aria-pressed',String(S.multiMode));b.setAttribute('aria-label',S.multiMode?'Disattiva selezione multipla':'Attiva selezione multipla');}
-  if(off){if(sheetMode()&&S.multiMode){off.removeAttribute('data-pop');off.setAttribute('aria-label','Copia versetti');off.innerHTML='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';}
-    else{off.setAttribute('data-pop','opop');off.setAttribute('aria-label','Scarica per uso offline');off.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>';}}
+  if(off){if(sheetMode()&&S.multiMode){off.removeAttribute('data-pop');off.setAttribute('aria-label','Copia versetti');off.innerHTML='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="plbl">Copia</span>';}
+    else{off.setAttribute('data-pop','opop');off.setAttribute('aria-label','Scarica per uso offline');off.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="plbl">Offline</span>';}}
 }
 function multiCopyText(){
   const verses=(S.loaded?.c?.[S.c-1]||[]),nums=S.multiVerses.slice().sort((a,b)=>a-b);
@@ -3154,7 +3414,7 @@ function bindExtra(){setTimeout(bindMobile,0);setTimeout(bindDiag,0);setTimeout(
   let sx=null,sy=0,st=0;
   rd.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();}else sx=null;},{passive:true});
   rd.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
-    if(Date.now()-st<600&&Math.abs(dx)>85&&Math.abs(dy)<45&&!String(getSelection()).length){const p=dx<0?nextCh():prevCh();p&&go(p.bi,p.c,null);}},{passive:true});
+    if(!document.body.classList.contains('ink-on')&&Date.now()-st<600&&Math.abs(dx)>85&&Math.abs(dy)<45&&!String(getSelection()).length){ /* con la penna attiva lo swipe tra capitoli è bloccato */const p=dx<0?nextCh():prevCh();p&&go(p.bi,p.c,null);}},{passive:true});
   let gy=null;const insp=$('#insp');
   const ob=$('#offbtn');
   ob.onclick=async()=>{
@@ -3494,6 +3754,7 @@ const svg=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
 const ibtn=(title,path,fn)=>{const b=h('button',{class:'ibtn',type:'button',title,'aria-label':title,on:{click:fn}});b.innerHTML=svg(path);return b;};
 const bNew=ibtn('Nuova nota','<path d="M12 5v14M5 12h14"/>',()=>newNote());
 const bDel=ibtn('Elimina nota','<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',()=>del());
+bDel.classList.add('nbdel');
 const bX=ibtn('Chiudi','<path d="M6 6l12 12M18 6L6 18"/>',()=>close());
 const bBib=ibtn('Pannello Bibbia','<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4.5A1.5 1.5 0 0 1 3 16zM21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5a1.5 1.5 0 0 0 1.5-1.5z"/>',()=>toggleBP(!bpOn));
 bBib.setAttribute('aria-pressed','false');
@@ -3506,7 +3767,8 @@ toggleSide(sideOn);
 function closeMenu(){menu.classList.remove('on');bSet.setAttribute('aria-expanded','false');}
 const bPdf=h('button',{type:'button',role:'menuitem',text:'Esporta PDF',on:{click:()=>{closeMenu();pdf();}}});
 const bOut=h('button',{type:'button',role:'menuitem',text:'Scollega account',on:{click:()=>{closeMenu();out();}}});
-const menu=h('div',{class:'nbmenu',role:'menu'},bPdf,bOut);
+const bDelM=h('button',{type:'button',role:'menuitem',class:'nbm-mobonly nbm-danger',text:'Elimina nota',on:{click:()=>{closeMenu();del();}}});
+const menu=h('div',{class:'nbmenu',role:'menu'},bPdf,bDelM,bOut);
 const bSet=ibtn('Opzioni','<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',e=>{e.stopPropagation();const o=menu.classList.toggle('on');bSet.setAttribute('aria-expanded',String(o));});
 bSet.setAttribute('aria-haspopup','menu');bSet.setAttribute('aria-expanded','false');
 const gw=h('span',{class:'nbgw'},bSet,menu);
@@ -3522,7 +3784,7 @@ const sb=id('setbtn');sb.parentNode.insertBefore(btn,sb);
 
 function status(t){st.textContent=t||'';}
 function msg(title,text,btns,hint){clearTimeout(bpTm);body.classList.remove('bp','bpx');body.replaceChildren(h('div',{class:'nbmsg nbwide'},h('h3',{text:title}),h('p',{text}),btns,hint&&h('div',{class:'hint',text:hint})));tools(false);}
-function tools(on){bNew.disabled=bBib.disabled=!on;bPdf.disabled=bDel.disabled=!on||!cur;bOut.hidden=!mode;bSet.disabled=bPdf.disabled&&bOut.hidden;if(bSet.disabled)closeMenu();}
+function tools(on){bNew.disabled=bBib.disabled=!on;bPdf.disabled=bDel.disabled=bDelM.disabled=!on||!cur;bOut.hidden=!mode;bSet.disabled=bPdf.disabled&&bOut.hidden&&bDelM.disabled;if(bSet.disabled)closeMenu();}
 
 /* ---- Google ---- */
 const gready=()=>CLIENT_ID.indexOf('INSERISCI')<0;
@@ -3590,7 +3852,7 @@ function renderList(){tools(true);const sy=side.scrollTop;side.replaceChildren()
   rel.slice(0,8).forEach(({o,n})=>side.append(h('button',{type:'button',class:'nbrel',on:{click:()=>pick(o)}},h('b',{text:o.title||'Senza titolo'}),h('small',{text:(o.category||'Studio')+' · '+n+(n===1?' passo in comune':' passi in comune')}))));
   /* tutte le altre note, in compatto */
   side.append(sec('Tutte le note',notes.length));
-  notes.forEach(n=>side.append(h('button',{class:'nbitem sm'+(cur&&cur.id===n.id?' on':''),type:'button','aria-current':cur&&cur.id===n.id?'true':null,on:{click:()=>pick(n)}},h('b',{text:n.title||'Senza titolo'}),h('small',{text:(n.category||'Studio')+(n.t?' · '+ago(n.t):'')}))));
+  notes.forEach(n=>side.append(swipable(h('button',{class:'nbitem sm'+(cur&&cur.id===n.id?' on':''),type:'button','aria-current':cur&&cur.id===n.id?'true':null,on:{click:()=>pick(n)}},h('b',{text:n.title||'Senza titolo'}),h('small',{text:(n.category||'Studio')+(n.t?' · '+ago(n.t):'')})),()=>delItem({kind:'note',n,title:n.title||'Senza titolo'}))));
   side.scrollTop=sy;
 }
 function mount(){clearTimeout(bpTm);body.classList.remove('bpx');body.replaceChildren(side,ed,...(bpOn?[bpEl()]:[]));body.classList.toggle('bp',bpOn);renderList();[side,ed].forEach(x=>{x.classList.add('nbfade');setTimeout(()=>x.classList.remove('nbfade'),450);});}
@@ -3772,12 +4034,12 @@ async function bpLoad(){const t=++bp.tok,{bi,c}=bp.r,ver=VK(),id=B[bi].id;bp.nam
   bpUpd();}
 function bpPaint(){bp.list.querySelectorAll('.vv').forEach(x=>x.classList.toggle('on',bp.sel.has(+x.dataset.v)));bpUpd();}
 function bpUpd(){const n=bp.sel.size;bp.ins.disabled=!n;bp.ins.textContent=n?'Inserisci ('+n+')':'Inserisci';
-  bp.info.textContent=n?lblRuns(bpRuns())+' · '+VERSIONS[VK()].abbr+(bp.tx?' · tradotto':''):'Seleziona i versetti, poi inseriscili o trascinali nella nota';}
+  bp.info.textContent=n?lblRuns(bpRuns())+' · '+VERSIONS[VK()].abbr+(bp.tx?' · tradotto':''):(matchMedia('(pointer:coarse)').matches?'Tocca i versetti da inserire nella nota':'Seleziona i versetti, poi inseriscili o trascinali nella nota');}
 function bpClick(v,e){if(e.shiftKey&&bp.anchor){const a=Math.min(bp.anchor,v),z=Math.max(bp.anchor,v);for(let i=a;i<=z;i++)bp.sel.add(i);}
   else{bp.sel.has(v)?bp.sel.delete(v):bp.sel.add(v);bp.anchor=v;}bpPaint();}
 function bpRuns(){const a=[...bp.sel].sort((x,y)=>x-y),o=[];a.forEach(v=>{const l=o[o.length-1];if(l&&v===l.v2+1)l.v2=v;else o.push({bi:bp.r.bi,c:bp.r.c,v1:v,v2:v});});return o;}
 function bpHtml(){const ver=VK(),rs=bpRuns();return rs.map((r,i)=>pHtml(r,ver,bp.vs.slice(r.v1-1,r.v2).map((t,k)=>({v:r.v1+k,t:bpT(r.v1-1+k)})),i===rs.length-1,!!bp.tx)).join('');}
-function bpInsert(){if(!bp.sel.size)return;insertAt(bpHtml());bp.sel.clear();bpPaint();}
+function bpInsert(){if(!bp.sel.size)return;insertAt(bpHtml());bp.sel.clear();bpPaint();if(matchMedia('(max-width:760px)').matches)toggleBP(false);}
 function bpDrag(v,e){if(!bp.sel.has(v)){bp.sel.clear();bp.sel.add(v);bp.anchor=v;bpPaint();}
   const html=bpHtml(),runs=bpRuns(),txt=runs.map(r=>bp.vs.slice(r.v1-1,r.v2).map(plain).join(' ')+' ('+lbl(r)+')').join('\n');
   e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('application/x-nbp',html);e.dataTransfer.setData('text/plain',txt);
@@ -3787,7 +4049,8 @@ function bpDrag(v,e){if(!bp.sel.has(v)){bp.sel.clear();bp.sel.add(v);bp.anchor=v
 
 /* -- riferimenti vivi: "Gv 3:16" sottolineato, scheda al passaggio del mouse -- */
 const REFRE=/(?<![\p{L}\d])(?:([1-3])\s?)?(\p{Lu}\p{Ll}{1,14}\.?)\s?(\d{1,3})\s?[:,]\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?(?!\d)/gu;
-let refs=[],scanT=null;
+let refs=[],scanT=null,keepFn=null;
+if(window.visualViewport){const kv=()=>{if(keepFn&&ov.classList.contains('on')){keepFn();setTimeout(keepFn,120);setTimeout(keepFn,360);}};visualViewport.addEventListener('resize',kv);}
 function scanRefs(ea){refs=[];const rs=[],tw=document.createTreeWalker(ea,NodeFilter.SHOW_TEXT);let n;
   while((n=tw.nextNode())){const t=n.data;REFRE.lastIndex=0;let m;
     while((m=REFRE.exec(t))){const r=parseP((m[1]?m[1]+' ':'')+m[2]+' '+m[3]+':'+m[4]+(m[5]?'-'+m[5]:''),true);if(!r)continue;
@@ -3859,7 +4122,7 @@ function toolbar(ea,ch){
     const off=()=>{act=false;p.classList.remove('on');ea.focus();document.execCommand('styleWithCSS',false,true);try{document.execCommand(c,false,ink());}catch(e){}tidy();ch();syncFn&&syncFn();};
     const b=mk(html,title,()=>{if(act||styleAt(prop)||p.classList.contains('on')){off();return;}
       act=true;document.querySelectorAll('.nbpal.on').forEach(x=>x.classList.remove('on'));p.classList.add('on');
-      p.style.left=Math.max(0,b.getBoundingClientRect().left-wr.getBoundingClientRect().left)+'px';syncFn&&syncFn();},()=>act||!!styleAt(prop),'tbp');
+      p.style.left=Math.max(0,Math.min(b.getBoundingClientRect().left-wr.getBoundingClientRect().left,wr.clientWidth-p.offsetWidth-4))+'px';syncFn&&syncFn();},()=>act||!!styleAt(prop),'tbp');
     const p=h('div',{class:'nbpal'},cols.map(k=>{const s=h('button',{type:'button',class:'tbp',title:'Colore','aria-label':'Colore',on:{mousedown:e=>e.preventDefault(),click:()=>{act=true;ex(c,k);p.classList.remove('on');syncFn&&syncFn();}}});s.style.background=k;return s;}));
     wr.append(p);bar.append(b);};
   const qi=h('input',{type:'text',placeholder:'es. Rm 8:1-4','aria-label':'Passo biblico',autocomplete:'off'});
@@ -3894,7 +4157,15 @@ function toolbar(ea,ch){
     al('justifyCenter','ac','Centra'),al('justifyRight','ar','Allinea a destra'),
     mk(ic('hr'),'Linea di separazione',()=>ex('insertHorizontalRule')),sep(),qbtn,sep(),
     mk(ic('undo'),'Annulla',()=>ex('undo')),mk(ic('redo'),'Ripeti',()=>ex('redo')));
-  syncFn=()=>{if(document.activeElement!==ea)return;sts.forEach(a=>{let on=false;try{on=a[1]();}catch(e){}a[0].classList.toggle('on',!!on);});
+  /* le tendine prendono la larghezza del testo scelto: pillola con spazi uguali a sinistra e a destra */
+  const fit=x=>{try{const c=fit.c||(fit.c=document.createElement('canvas').getContext('2d')),cs=getComputedStyle(x);if(!x.isConnected||!x.options.length)return;
+    c.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    x.style.width=Math.ceil(c.measureText(x.options[x.selectedIndex].text).width+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+4)+'px';}catch(e){}};
+  const fitAll=()=>[sel,sz,lh].forEach(fit);
+  [sel,sz,lh].forEach(x=>x.addEventListener('change',()=>fit(x)));
+  requestAnimationFrame(fitAll);setTimeout(fitAll,400);try{document.fonts.ready.then(fitAll);}catch(e){}
+  addEventListener('resize',fitAll);
+  syncFn=()=>{fitAll();if(document.activeElement!==ea)return;sts.forEach(a=>{let on=false;try{on=a[1]();}catch(e){}a[0].classList.toggle('on',!!on);});
     try{const z=parseFloat(styleAt('fontSize'))||DEF;sz.value=SIZES.reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a,DEF);}catch(e){}
     try{const v=parseFloat(lhAt())||1.8;lh.value=LH.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,LHD);}catch(e){}
     try{const f=(document.queryCommandValue('fontName')||'').replace(/["']/g,'').split(',')[0].trim();sel.value=fkey(f)||'Literata';}catch(e){}};
@@ -3924,6 +4195,17 @@ function editor(n,raw){
   const addMetaTag=()=>{const v=tagInput.value.trim().replace(/^#/,'').replace(/[;,]+$/,'');if(v&&!tagValues.some(x=>x.toLocaleLowerCase('it')===v.toLocaleLowerCase('it')))tagValues.push(v);tagInput.value='';paintTags();metaChanged();};
   tagInput.addEventListener('keydown',e=>{if(e.key===' '||e.key===','||e.key==='Enter'){e.preventDefault();addMetaTag();}else if(e.key==='Backspace'&&!tagInput.value&&tagValues.length){tagValues.pop();paintTags();metaChanged();}});tagInput.addEventListener('blur',addMetaTag);cat.addEventListener('change',metaChanged);paintTags();metaBar.append(cat,tagWrap);
   const sw=h('div',{class:'nbsheetw'},ea);ed.replaceChildren(metaBar,toolbar(ea,ch),sw);liveRefs(ea);
+  /* il cursore resta sempre visibile: scrivendo verso il fondo (o aprendo la tastiera) il foglio scorre insieme a chi scrive */
+  const caretRect=()=>{const s=getSelection();if(!s.rangeCount||!ea.contains(s.anchorNode))return null;const r=s.getRangeAt(0).cloneRange();r.collapse(false);
+    const l=r.getClientRects();let q=l.length?l[l.length-1]:r.getBoundingClientRect();
+    if(!q||(!q.height&&!q.width)){let n=r.endContainer;n=n&&(n.nodeType===1?n:n.parentElement);q=n&&n.getBoundingClientRect();}return q;};
+  const keep=()=>{if(!ea.isConnected||document.activeElement!==ea)return;const q=caretRect();if(!q||!(q.height||q.width))return;
+    const R=sw.getBoundingClientRect(),lh=q.height||24,top=R.top+lh*.8,bot=R.bottom-lh*1.8;
+    if(q.bottom>bot)sw.scrollTop+=q.bottom-bot;else if(q.top<top)sw.scrollTop-=top-q.top;};
+  keepFn=()=>requestAnimationFrame(keep);
+  ea.addEventListener('input',keepFn);ea.addEventListener('focus',()=>{keepFn();setTimeout(keepFn,320);});
+  const onSel=()=>{if(!ea.isConnected){document.removeEventListener('selectionchange',onSel);return;}if(document.activeElement===ea)keepFn();};
+  document.addEventListener('selectionchange',onSel);
   renderList();ea.addEventListener('input',()=>{clearTimeout(ctxT);ctxT=setTimeout(renderList,450);});sw.addEventListener('scroll',()=>hideCard(true),{passive:true});return ea;}
 
 async function pick(n){body.classList.remove('drawer');hideCard(true);await flush();cur=n;renderList();status('');if(n.text==null)ed.replaceChildren(sk('nbskbar'),h('div',{class:'nbsheetw'},skelSheet()));try{editor(n,n.text!=null?n.text:await be().get(n));status('');}catch(e){status('Impossibile aprire la nota');}}
@@ -3931,8 +4213,7 @@ async function flush(){if(!dirty||!cur)return;clearTimeout(timer);const n=cur;di
   try{await be().save(n,n.text);n.t=Date.now();n.r=rawRefs(n.text);libSave();status('Salvato');renderList();}catch(e){dirty=true;status('Non salvato: riprovo appena torna la connessione');}}
 window.addEventListener('online',()=>flush());
 async function newNote(template){await flush();const models={studio:{category:'Studio',html:'<h2>Testo</h2><p><br></p><h2>Osserva</h2><p><br></p><h2>Interpreta</h2><p><br></p><h2>Applica</h2><p><br></p>'},predica:{category:'Predica',html:'<h2>Tema</h2><p><br></p><h2>Introduzione</h2><p><br></p><h2>1. Primo punto</h2><p><br></p><h2>2. Secondo punto</h2><p><br></p><h2>3. Terzo punto</h2><p><br></p><h2>Conclusione e applicazione</h2><p><br></p>'},diario:{category:'Diario',html:'<h2>Data e lettura</h2><p><br></p><h2>Che cosa ho imparato</h2><p><br></p><h2>Preghiera</h2><p><br></p>'},parola:{category:'Studio',html:'<h2>Parola e numero Strong</h2><p><br></p><h2>Significato</h2><p><br></p><h2>Occorrenze e contesto</h2><p><br></p><h2>Collegamenti</h2><p><br></p>'}};const model=models[template]||{category:'Studio',html:''};try{const n=await be().create('Senza titolo',model.html,model);Object.assign(n,model);n.pv=pvOf(model.html);n.r=[];notes.unshift(n);libSave();cur=n;mount();editor(n,model.html).focus();status('');}catch(e){status('Impossibile creare la nota');}}
-async function del(){if(!cur||!confirm('Eliminare «'+cur.title+'»?'))return;const n=cur;dirty=false;clearTimeout(timer);
-  try{await be().del(n);notes=notes.filter(x=>x!==n);libSave();showLibrary();status('Nota eliminata');}catch(e){status('Impossibile eliminare');}}
+async function del(){if(!cur)return;await delItem({kind:'note',n:cur,title:cur.title||'Senza titolo'});}
 function out(){if(!confirm('Scollegare Google Drive da questo browser? Le note restano nel tuo Drive.'))return;
   try{if(token&&window.google)google.accounts.oauth2.revoke(token);}catch(e){}token=null;L.d('mode');L.d('folder');L.d('tok');L.d('hint');L.d('lib');mode=null;folder=null;notes=[];cur=null;ready=false;intro();}
 async function load(){status('Carico le note…');skelLoad();ready=false;
@@ -3946,7 +4227,7 @@ function intro(){tools(false);status('');
   go.style.background='var(--accent)';go.style.color='var(--accent-ink)';
   const lo=h('button',{class:'btn',type:'button',text:'Usa solo su questo dispositivo',on:{click:()=>{mode='local';L.s('mode','local');load();}}});
   msg('Collega il tuo Google Drive','Le note vengono salvate come file di testo in una cartella «'+FOLDER+'» nel tuo Drive. L’app vede solo i file che crea lei, non il resto del Drive.',[go,lo],gready()?'Potrai esportare ogni nota in PDF.':'Il Client ID Google non è ancora configurato: per ora puoi provare il blocco note solo su questo dispositivo.');}
-function open(){loadFonts();ov.classList.add('on');if(ready)return;if(mode==='drive'||mode==='local')load();else intro();}
+function open(){loadFonts();ov.classList.add('on');document.documentElement.classList.add('nb-open');if(ready)return;if(mode==='drive'||mode==='local')load();else intro();}
 window.openBibleNotes=open;
 /* ---- Libreria a schede, passi citati e collegamento con gli appunti sui versetti ---- */
 const CATS=['Studio','Predica','Diario','Appunto sul versetto'],CATLABEL={'Appunto sul versetto':'Appunti sui versetti'};
@@ -3968,6 +4249,42 @@ async function indexMissing(){if(mode!=='drive'||indexing)return;const todo=note
   try{await Promise.all([worker(),worker(),worker()]);}catch(e){}
   indexing=false;libSave();if(!cur)renderList();fillGrid();}
 /* note del Blocco note + appunti sui versetti, in un'unica lista */
+/* conferma in stile app (al posto della finestra del browser) */
+function ask(title,text,okLabel){return new Promise(res=>{
+  const done=v=>{back.remove();res(v);};
+  const no=h('button',{type:'button',text:'Annulla',on:{click:()=>done(false)}}),yes=h('button',{type:'button',class:'danger',text:okLabel||'Elimina',on:{click:()=>done(true)}});
+  const back=h('div',{class:'nbask',role:'alertdialog','aria-modal':'true','aria-label':title,on:{click:e=>{if(e.target===back)done(false);},keydown:e=>{e.stopPropagation();if(e.key==='Escape')done(false);}}},
+    h('div',{class:'nbask-box',tabindex:'-1'},h('h3',{text:title}),h('p',{text}),h('div',{class:'nbask-act'},no,yes)));
+  ov.append(back);back.firstElementChild.focus();});}
+async function delItem(i){
+  if(!await ask('Eliminare questa nota?','«'+i.title+'» verrà eliminata.','Elimina'))return false;
+  if(i.kind==='note'){const n=i.n;if(n===cur){dirty=false;clearTimeout(timer);}
+    try{await be().del(n);notes=notes.filter(x=>x!==n);libSave();if(cur===n)showLibrary();else{renderList();fillGrid();}status('Nota eliminata');return true;}
+    catch(e){status('Impossibile eliminare');return false;}}
+  try{delete store.nt[i.k];if(store.ntm)delete store.ntm[i.k];save();if(typeof refreshVerse==='function'&&S&&S.v)refreshVerse(S.v);}catch(e){}
+  renderList();fillGrid();status('Nota eliminata');return true;}
+/* scorrimento verso sinistra (touch/penna) che scopre «Elimina», come su iPhone */
+let swOpen=null;
+function swipable(el,onDel){
+  const w=h('div',{class:'nbsw'}),act=h('button',{type:'button',class:'nbsw-act',text:'Elimina','aria-label':'Elimina'}),W=104;
+  el.classList.add('nbsw-fg');w.append(act,el);
+  let x0=0,y0=0,base=0,dx=0,lock=null,open=false,moved=false,id=null,tm=0;
+  const set=(v,anim)=>{el.style.transition=anim?'transform .24s cubic-bezier(.2,.7,.2,1)':'none';el.style.transform=v?'translateX('+v+'px)':'';};
+  const close=()=>{open=false;set(0,true);clearTimeout(tm);tm=setTimeout(()=>{if(!open)w.classList.remove('sw-on');},260);if(swOpen===api)swOpen=null;};
+  const api={close};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.button>0)return;if(swOpen&&swOpen!==api)swOpen.close();
+    x0=e.clientX;y0=e.clientY;base=open?-W:0;dx=0;lock=null;id=e.pointerId;moved=false;});
+  el.addEventListener('pointermove',e=>{if(id!==e.pointerId||e.pointerType==='mouse')return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(lock==null&&(Math.abs(mx)>8||Math.abs(my)>8)){lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lock==='x'){try{el.setPointerCapture(id);}catch(_){}w.classList.add('sw-on');clearTimeout(tm);}}
+    if(lock!=='x')return;moved=true;dx=mx;
+    let v=base+dx;v=Math.min(0,v);if(v<-W)v=-W+(v+W)*.6;set(Math.max(v,-W*2.2));});
+  const end=e=>{if(id!==e.pointerId)return;id=null;if(lock!=='x')return;lock=null;const v=base+dx;
+    if(v<-W*1.55){set(-w.offsetWidth,true);setTimeout(async()=>{const ok=await onDel();if(!ok&&w.isConnected)close();},180);}
+    else if(v<-W*.5){open=true;set(-W,true);swOpen=api;}else close();};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return;}if(open){e.preventDefault();e.stopPropagation();close();}},true);
+  act.addEventListener('click',async()=>{const ok=await onDel();if(!ok&&w.isConnected)close();});
+  return w;}
 function libItems(){
   const out=notes.map(n=>({kind:'note',n,id:n.id,cat:n.category||'Studio',title:n.title||'Senza titolo',pv:n.pv||'',tags:n.tags||[],t:n.t||0,r:n.r}));
   const keys=new Set([...Object.keys(store.nt||{}),...Object.keys(store.ntm||{})]);
@@ -3977,7 +4294,7 @@ function libItems(){
   return out;}
 function navNodes(){
   const all=libItems(),cnt=c=>all.filter(i=>c==='Tutte'||i.cat===c).length;
-  const out=[h('div',{class:'nbsh'},h('span',{text:'Le mie note'}),h('span',{text:String(all.length)}))];
+  const out=[h('div',{class:'nbsh'},h('span',{text:'Le mie note'}))];
   ['Tutte',...CATS].forEach(c=>out.push(h('button',{type:'button',class:'nbnav'+(listCategory===c?' on':''),on:{click:()=>{listCategory=c;libBook=null;libTag=null;paintLib();}}},h('span',{text:CATLABEL[c]||c}),h('span',{text:String(cnt(c))}))));
   const bc=new Map();all.forEach(i=>new Set((i.r||[]).map(x=>x[0])).forEach(b=>bc.set(b,(bc.get(b)||0)+1)));
   if(bc.size){out.push(h('div',{class:'nbdiv'}),h('div',{class:'nblsection'},'Per libro'));
@@ -4010,7 +4327,7 @@ function fillGrid(){if(!lib.grid||!lib.grid.isConnected)return;
   if(pq){const nh=rows.filter(i=>hit(i.r,pq)).length;lib.count.replaceChildren(nh+(nh===1?' nota cita ':' note citano '),h('b',{text:lbl(pq)}),tail);}
   else lib.count.textContent=rows.length+(rows.length===1?' nota':' note')+tail;
   lib.grid.replaceChildren();
-  if(!rows.length){lib.grid.style.display='block';lib.grid.append(all.length?h('div',{class:'nbmsg'},h('h3',{text:'Nessuna nota trovata'}),h('p',{text:'Prova con un’altra parola o togli un filtro.'})):h('div',{class:'nbmsg'},h('h3',{text:'Nessuna nota'}),h('p',{text:'Scegli un modello o crea la tua prima nota.'})));return;}
+  if(!rows.length){lib.grid.style.display='block';lib.grid.append(all.length?h('div',{class:'nbmsg'},h('h3',{text:'Nessuna nota trovata'}),h('p',{text:'Prova con un’altra parola o togli un filtro.'})):h('div',{class:'nbmsg'},h('h3',{text:'Nessuna nota'}),h('p',{text:'Crea la tua prima nota.'})));return;}
   lib.grid.style.display='';
   rows.forEach(i=>{const rs=(i.r||[]);
     const card=h('button',{type:'button',class:'nbcard',on:{click:()=>i.kind==='note'?pick(i.n):openVerse(i.bi,i.c,i.v)}},
@@ -4018,7 +4335,7 @@ function fillGrid(){if(!lib.grid||!lib.grid.isConnected)return;
     if(i.kind==='verse'){const hc=store.hl[i.k],bm=store.bm[i.k];
       if(hc||bm)card.append(h('div',{class:'nbcard-hl'},hc?h('i',{style:'background:'+HLC[hc]}):null,h('span',{text:[hc?'evidenziato':'',bm?'segnalibro':''].filter(Boolean).join(' · ')})));}
     else if(rs.length){const ch=h('div',{class:'nbchips'});rs.slice(0,3).forEach(x=>ch.append(h('span',{class:'nbchip',text:refLbl(x)})));if(rs.length>3)ch.append(h('span',{class:'nbchip more',text:'+'+(rs.length-3)}));card.append(ch);}
-    lib.grid.append(card);});}
+    lib.grid.append(swipable(card,()=>delItem(i)));});}
 function paintLib(){body.classList.remove('drawer');if(!cur)renderList();fillGrid();}
 function showLibrary(){hideCard(true);cur=null;curEa=null;status('');ed.replaceChildren(buildLib());renderList();fillGrid();}
 async function toLibrary(){hideCard(true);await flush();showLibrary();}
@@ -4043,7 +4360,7 @@ window.BibleNotesAPI={
     catch(e){status('Impossibile creare la nota');}})
 };
 
-async function close(){pending=null;hideCard(true);await flush();ov.classList.remove('on');}
+async function close(){pending=null;hideCard(true);await flush();ov.classList.remove('on');document.documentElement.classList.remove('nb-open');closeMenu();}
 
 /* ---- PDF (stampa del browser: mantiene la formattazione) ---- */
 const PRINT='@page{size:A4;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}html,body{margin:0;padding:0}body{font:11pt/1.65 Literata,Georgia,serif;color:#1c1b1a;-webkit-hyphens:auto;hyphens:auto}table.pg{width:100%;border-collapse:collapse}.sp{height:22mm}.doc{margin:0;padding:0 24mm}.doc div,.doc p{margin:0 0 .6em;orphans:3;widows:3}.doc h1,.doc h2,.doc h3{font-family:Inter,Arial,sans-serif;line-height:1.3;break-after:avoid;page-break-after:avoid}.doc h1{font-size:19pt;font-weight:650;margin:1.3em 0 .4em}.doc h2{font-size:14.5pt;font-weight:650;margin:1.2em 0 .35em}.doc h3{font-size:12pt;font-weight:600;margin:1em 0 .3em}.doc h1.t{font:700 27pt/1.2 Literata,Georgia,serif;letter-spacing:-.015em;margin:0 0 .25em}.doc .meta{font:9.5pt Inter,Arial,sans-serif;color:#8a867d;margin:0 0 1.2em;padding-bottom:1em;border-bottom:.6pt solid #d8d4ca}ul,ol{margin:0 0 .7em;padding-left:1.5em}li{margin:.12em 0}li>p,li>div{margin:0}blockquote{margin:.9em 0;padding:.1em 0 .1em 1em;border-left:2pt solid #c9c4b8;color:#4a4742;font-style:italic;break-inside:avoid}pre{font:9.5pt/1.55 Menlo,Consolas,monospace;background:#f4f2ee;border-radius:5pt;padding:9pt 11pt;white-space:pre-wrap;break-inside:avoid;margin:.8em 0}table:not(.pg){border-collapse:collapse;margin:.9em 0;break-inside:avoid}table:not(.pg) td,table:not(.pg) th{border:.5pt solid #bdb8ac;padding:5pt 9pt;vertical-align:top}hr{border:0;border-top:.6pt solid #cfcabe;margin:1.4em 0}a{color:#1d4f9f;text-decoration:underline;text-underline-offset:2pt}ul.cl{list-style:none;padding-left:2pt}ul.cl li{position:relative;padding-left:20pt}ul.cl li::before{content:"";position:absolute;left:0;top:.38em;width:9pt;height:9pt;border:1.2pt solid #8a867d;border-radius:50%}ul.cl li[data-c="1"]::before{background:#8a867d;box-shadow:inset 0 0 0 1.6pt #fff}ul.cl li[data-c="1"]{color:#8a867d;text-decoration:line-through}span[style*="background"]{border-radius:4pt;padding:.5pt 2.5pt;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
@@ -4258,6 +4575,43 @@ const nb=document.getElementById('notesbtn')||document.getElementById('setbtn');
 /* nella home la penna non c'e': se era attiva, si spegne */
 new MutationObserver(()=>{if(document.body.classList.contains('home-on')&&on)setOn(false);}).observe(document.body,{attributes:true,attributeFilter:['class']});
 updBtns();load();
+})();
+</script>
+<script>
+/* ===== v20: menu ⋯ della barra superiore ed etichetta "Note" ===== */
+(function(){
+const g=id=>document.getElementById(id);
+const mp=g('mpop'),mb=g('morebtn');if(!mp||!mb)return;
+const nb=g('notesbtn');
+if(nb&&!nb.querySelector('.plbl')){nb.classList.add('pillb');nb.insertAdjacentHTML('beforeend','<span class="plbl">Note</span>');}
+const on=b=>!!b&&b.getAttribute('aria-pressed')==='true';
+function sync(){
+  const tr=g('trbtn'),mc=g('multiCopyToggle'),ib=g('inkbtn'),home=document.body.classList.contains('home-on');
+  const it=g('mi-tr');it.hidden=!tr||tr.hidden;it.setAttribute('aria-checked',String(on(tr)));
+  const im=g('mi-multi');im.hidden=!mc||home;im.setAttribute('aria-checked',String(on(mc)));
+  const ii=g('mi-ink');ii.hidden=!ib||home;ii.setAttribute('aria-checked',String(on(ib)));
+  const sp=document.querySelector('#mpop .msep');if(sp)sp.hidden=it.hidden&&im.hidden&&ii.hidden;
+  mb.setAttribute('aria-expanded',String(mp.classList.contains('on')));
+}
+const mo=new MutationObserver(sync);
+mo.observe(mp,{attributes:true,attributeFilter:['class']});
+['trbtn','multiCopyToggle','inkbtn'].forEach(id=>{const b=g(id);if(b)mo.observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']});});
+mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+/* le voci azionano i pulsanti originali (stessa logica di prima), poi il menu si chiude */
+const proxy=(mi,id)=>{const el=g(mi);if(el)el.addEventListener('click',()=>{const b=g(id);if(b)b.click();if(typeof closePops==='function')closePops();sync();});};
+proxy('mi-tr','trbtn');proxy('mi-multi','multiCopyToggle');proxy('mi-ink','inkbtn');
+/* "Scarica per uso offline" apre il suo pannello al posto del menu */
+g('mi-off').addEventListener('click',e=>{e.stopPropagation();if(typeof togglePop==='function')togglePop('opop',e);});
+/* v22: il pulsante del pannello aperto (Aa, versione, offline, menu) si colora tutto */
+const popBtns=()=>document.querySelectorAll('#bar [data-pop]');
+function syncAct(){popBtns().forEach(b=>{const p=document.getElementById(b.dataset.pop);b.classList.toggle('act',!!p&&p.classList.contains('on'));});}
+['pop','vpop','opop','mpop'].forEach(id=>{const p=g(id);if(p)new MutationObserver(syncAct).observe(p,{attributes:true,attributeFilter:['class']});});
+syncAct();
+/* v22: su telefono la pillola del riferimento scorre insieme alle altre */
+const navp=g('navpill'),act=g('baract'),bar=g('bar'),spacer=bar&&bar.querySelector('.spacer'),mq=matchMedia('(max-width:760px)');
+function placeNav(){if(!navp||!act)return;if(mq.matches){if(navp.parentNode!==act)act.prepend(navp);}else if(navp.parentNode!==bar){bar.insertBefore(navp,spacer);}}
+placeNav();if(mq.addEventListener)mq.addEventListener('change',placeNav);else mq.addListener(placeNav);
+sync();
 })();
 </script>
 </body>

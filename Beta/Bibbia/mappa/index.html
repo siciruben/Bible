@@ -2,11 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mappa biblica</title>
 <meta name="theme-color" id="tc" content="#1f1e1d">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
-if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
+if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mappa biblica">
@@ -79,14 +79,14 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .pbody[hidden]{display:none}
 
 @media(min-width:820px){
-  #panel{left:12px;top:12px;bottom:12px;width:396px;border-radius:20px}
+  #panel{left:12px;top:calc(12px + var(--topx,0px));bottom:12px;width:396px;border-radius:20px}
   #fback{display:none}
 }
 #mbar{display:none}
 @media(max-width:819.98px){
   body{background:var(--bg)}
   /* tendina: altezza fissa, si muove solo con transform (scorre fluida) */
-  #panel{left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);bottom:var(--bar);border-radius:22px 22px 0 0;border-bottom:0;
+  #panel{left:0;right:0;top:calc(env(safe-area-inset-top) + 62px + var(--topx,0px));bottom:var(--bar);border-radius:22px 22px 0 0;border-bottom:0;
     background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
     transform:translate3d(0,110%,0);transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s;will-change:transform}
   body[data-sheet="hidden"] #panel{visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s .38s}
@@ -103,7 +103,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
   #mbar button[aria-pressed="true"]{color:var(--ink)}
   #mbar button[aria-pressed="true"] span{background:var(--accent-soft);color:var(--accent)}
   .grab{display:flex}
-  #fback{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 12px);width:42px;height:42px;border-radius:50%;
+  #fback{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 7px + var(--topx,0px));width:42px;height:42px;border-radius:50%;
     display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);
     -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
   #attr,#scale{display:none!important}
@@ -121,6 +121,10 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink3);pointer-events:none}
 .sbox input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 38px 0 36px;font-size:15px;outline:none}
 .sbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:manipulation}
+@media(pointer:coarse){input:not([type="range"]),.sbox input{font-size:16px}}
+.sbox input{text-overflow:ellipsis}
 .sbox .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}
 .sbox .x:hover{background:var(--accent-soft);color:var(--accent)}
 .sbox .x[hidden]{display:none}
@@ -145,7 +149,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .era .es{font-size:13px;color:var(--ink2);line-height:1.5;margin:5px 0 0}
 .era .es[hidden]{display:none}
 .era .ec{font-size:12px;color:var(--ink3);margin-top:6px}
-#eraflag{position:absolute;z-index:4;left:62px;top:calc(env(safe-area-inset-top) + 15px);max-width:calc(100% - 140px);display:flex;align-items:center;gap:4px;
+#eraflag{position:absolute;z-index:4;left:62px;top:calc(env(safe-area-inset-top) + 9px + var(--topx,0px));max-width:calc(100% - 140px);display:flex;align-items:center;gap:4px;
   padding:5px;border-radius:99px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink)}
 #eraflag[hidden]{display:none}
 #eraflag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
@@ -153,7 +157,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 #eraflag button:hover{background:var(--accent-soft);color:var(--accent)}
 #eraflag button:disabled{opacity:.3;pointer-events:none}
 #eraflag button[hidden]{display:none}
-@media(min-width:820px){#eraflag{left:424px;top:22px;max-width:calc(100% - 424px - 80px)}}
+@media(min-width:820px){#eraflag{left:424px;top:calc(22px + var(--topx,0px));max-width:calc(100% - 424px - 80px)}}
 .era .eb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .era .eb[hidden]{display:none}
 .era .chip{padding:4px 10px;font-size:12px}
@@ -162,13 +166,13 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 /* nascondere il pannello (solo PC) */
 .phide{display:none;margin-left:auto;width:32px;height:32px;border-radius:10px;place-items:center;color:var(--ink3)}
 .phide:hover{background:var(--card);color:var(--ink)}
-#pshow{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 12px);display:none}
+#pshow{position:absolute;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px));display:none}
 @media(min-width:820px){
   .phide{display:grid}
   #panel{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s}
   body.phidden #panel{transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s .32s}
   body.phidden #pshow{display:grid}
-  body.phidden #eraflag{left:66px;top:18px}
+  body.phidden #eraflag{left:66px;top:calc(18px + var(--topx,0px))}
 }
 .glabel{font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:14px 2px 6px}
 
@@ -246,7 +250,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .stops::before{content:"";position:absolute;left:18px;top:14px;bottom:14px;width:2px;background:var(--line)}
 
 /* controlli sulla mappa */
-#ctl{position:absolute;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;flex-direction:column;gap:8px}
+#ctl{position:absolute;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px));display:flex;flex-direction:column;gap:8px}
 .cb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .cb:hover{color:var(--accent)}
@@ -254,10 +258,18 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .cg{display:flex;flex-direction:column;border-radius:21px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .cg .cb{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:40px}
 .cg .cb+.cb{border-top:1px solid var(--line)}
-#layers{position:absolute;z-index:7;right:62px;top:calc(env(safe-area-inset-top) + 12px);width:min(300px,calc(100vw - 80px));max-height:calc(100% - 24px);overflow:auto;
+#layers{position:absolute;z-index:7;right:62px;top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px));width:min(300px,calc(100vw - 80px));max-height:calc(100% - 24px - var(--topx,0px));overflow:auto;
   padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 #layers[hidden]{display:none}
+/* telefono: pulsanti in alto alla stessa altezza della barra della Bibbia (segue lo slider "Abbassa la barra in alto");
+   con la tastiera aperta la tendina resta tutta in piedi (copre la mappa anche dietro la barra della tastiera) */
+@media(max-width:819.98px){
+  #ctl,#layers{top:calc(env(safe-area-inset-top) + 7px + var(--topx,0px))}
+  #layers{max-height:calc(100% - 14px - var(--topx,0px))}
+  .sbox{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:2px 0 8px}
+  body.kb #b-places{padding-bottom:calc(var(--kbh,0px) + 24px)!important}
+}
 #layers h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
 .sw-row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;width:100%;text-align:left}
 .sw-row .tg{margin-left:auto;width:38px;height:22px;border-radius:99px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;flex:none}
@@ -921,13 +933,17 @@ function draw(offscreen) {
   ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .7 : .6); ctx.lineWidth = 7; ctx.stroke(landPath);
   ctx.fillStyle = pal.land; ctx.fill(landPath, 'evenodd');
   const rs = reliefStyle(), rI = clamp(prefs.rint, 0, 1) / .5;
-  // colori per altitudine
-  if (prefs.rtint > 0 && rs === 'shade' && !terrOff && online()) {
+  // colori per altitudine: solo nello stile "Atlante colorato"; "Ombreggiato" resta in sole sfumature
+  const tintOn = prefs.rtint > 0 && rs === 'atlas' && !terrOff && online();
+  const drawTint = () => {
     ctx.save(); ctx.clip(landPath, 'evenodd');
-    ctx.globalCompositeOperation = pal.dark ? 'source-over' : 'multiply'; ctx.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .75 : .9);
+    // chiaro: moltiplica sotto l'ombreggiatura; scuro: sopra, con fusione "color" (tinta/saturazione dei colori, luminosita' del rilievo)
+    ctx.globalCompositeOperation = pal.dark ? 'color' : 'multiply';
+    ctx.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .85 : .9);
     drawTerr(vb, 'land');
     ctx.restore();
-  }
+  };
+  if (tintOn && !pal.dark) drawTint();
   // ombreggiatura: piu' morbida da lontano, piu' netta da vicino
   if (prefs.relief && !prefs.relief_failed && S.z >= 4.2 && prefs.rint > 0) {
     ctx.save(); ctx.clip(landPath, 'evenodd');
@@ -941,6 +957,7 @@ function draw(offscreen) {
     drawRelief(vb, rs);
     ctx.restore();
   }
+  if (tintOn && pal.dark) drawTint();
   ctx.strokeStyle = alpha(pal.coast, .95); ctx.lineWidth = .9; ctx.stroke(landPath);
   lastLand = landPath; drawTerritories(landPath, vb);
 
@@ -1711,7 +1728,21 @@ function renderPlaces() {
   root.append(sb);
   const inp = sb.querySelector('input');
   inp.addEventListener('input', () => { S.q = inp.value; listLimit = 60; renderList(); sb.querySelector('.x').hidden = !S.q; });
-  inp.addEventListener('focus', () => { if (!wide()) setSheet('full'); });
+  inp.addEventListener('focus', () => { if (!wide()) { setSheet('full'); [0, 250, 600].forEach(t => setTimeout(() => { if (document.activeElement === inp) window.scrollTo(0, 0); }, t)); } });
+  /* touch con tendina non aperta del tutto: il campo e' sotto la tastiera, e iOS sposterebbe tutta la pagina in su (e poi di scatto in giu').
+     Si apre la tastiera con un campo d'appoggio in alto, la tendina sale con la sua animazione e solo dopo il focus passa al campo vero. */
+  let tp = null;
+  inp.addEventListener('touchstart', e => { tp = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  inp.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    if (!tp || wide() || sheetState === 'full' || document.activeElement === inp) { tp = null; return; }
+    const moved = Math.abs(t.clientX - tp.x) > 8 || Math.abs(t.clientY - tp.y) > 8; tp = null;
+    if (moved) return;
+    if (e.cancelable) e.preventDefault();
+    const kp = kbProxy(); kp.focus({ preventScroll: true });
+    setSheet('full');
+    setTimeout(() => { if (document.activeElement === kp) { inp.focus({ preventScroll: true }); } }, 400);
+  }, { passive: false });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('.pi', elPlaces); first && first.click(); inp.blur(); } });
   // filtri
   const chips = h('div', { class: 'chips' });
@@ -2087,6 +2118,29 @@ function reveal(el) {
   }, 250); });
 })();
 
+/* tastiera: serve solo a lasciare spazio in fondo all'elenco */
+(() => {
+  const vv = window.visualViewport; if (!vv) return;
+  const root = document.documentElement.style;
+  const upd = () => {
+    const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    root.setProperty('--kbh', (kb + 64) + 'px');
+    document.body.classList.toggle('kb', kb > 80 && !wide());
+  };
+  vv.addEventListener('resize', upd); vv.addEventListener('scroll', upd); upd();
+})();
+/* niente zoom di pagina col pizzico (iOS); la mappa gestisce il suo zoom da sola */
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+let kbProxyEl = null;
+function kbProxy() {
+  if (!kbProxyEl) {
+    kbProxyEl = h('input', { type: 'search', 'aria-hidden': 'true', tabindex: '-1', autocomplete: 'off', style: 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;margin:0;font-size:16px;pointer-events:none' });
+    document.body.append(kbProxyEl);
+  }
+  return kbProxyEl;
+}
+
 function setHash(s) { try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {} }
 function applyHash() {
   const hs = decodeURIComponent(location.hash.slice(1)); if (!hs) return false;
@@ -2121,7 +2175,7 @@ function bindLayers() {
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === prefs.rstyle));
     rint.value = Math.round(prefs.rint * 100); rtint.value = Math.round(prefs.rtint * 100);
     $('#v-int').textContent = rint.value + '%'; $('#v-tint').textContent = rtint.value + '%';
-    $('#r-tint').classList.toggle('off', prefs.rstyle === 'atlas' && !atlasFail);
+    $('#r-tint').classList.toggle('off', !(prefs.rstyle === 'atlas' && !atlasFail));
   };
   seg.querySelectorAll('button').forEach(x => x.onclick = () => { prefs.rstyle = x.dataset.v; if (x.dataset.v === 'atlas') { atlasFail = false; failedBy.atlas = 0; } syncRel(); savePrefs(); dirty(); });
   rint.oninput = () => { prefs.rint = rint.value / 100; syncRel(); savePrefs(); dirty(); };
