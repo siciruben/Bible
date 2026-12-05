@@ -7,7 +7,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'bibbia-shell-v1';
+const CACHE_NAME = 'bibbia-shell-v19';
 const RUNTIME_CACHE = 'bibbia-runtime-v1';
 
 const FILES_TO_CACHE = [
@@ -16,7 +16,20 @@ const FILES_TO_CACHE = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './mappa/index.html',
+  './storia/index.html',
+  './storia/data/people.json',
+  './storia/data/events.json',
+  './storia/data/dictplaces.json',
+  './storia/data/books.json',
+  './storia/data/dict/index.json',
+  './mappa/data/places.json',
+  './mappa/data/geo.json',
+  './mappa/data/journeys.json',
+  './mappa/data/base.json',
+  './mappa/data/periods.json',
+  './mappa/data/territories.json'
 ];
 
 /* INSTALLAZIONE */
@@ -29,8 +42,9 @@ self.addEventListener('install', event => {
     })()
   );
 
-  // Non attiviamo forzatamente la nuova versione.
-  // Aspetta che le finestre della vecchia versione vengano chiuse.
+  // Le pagine vengono sempre rilette dalla rete (vedi sotto), quindi la nuova versione
+  // puo' attivarsi subito: non resta "in attesa" e non genera falsi avvisi di aggiornamento.
+  self.skipWaiting();
 });
 
 /* ATTIVAZIONE */
@@ -72,17 +86,21 @@ self.addEventListener('fetch', event => {
   /* PAGINA PRINCIPALE */
 
   if (request.mode === 'navigate') {
+    // La mappa e' una pagina a se': ha una voce di cache propria,
+    // altrimenti sostituirebbe la pagina principale.
+    const key = url.pathname.includes('/mappa/') ? './mappa/index.html' : url.pathname.includes('/storia/') ? './storia/index.html' : './index.html';
     event.respondWith(
       (async () => {
         try {
           // Cerca sempre online la versione più recente.
-          const response = await fetch(request);
+          // 'no-cache' obbliga a controllare col server, cosi' non si riusa una copia vecchia della pagina.
+          const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
 
           if (response && response.ok) {
             const cache = await caches.open(CACHE_NAME);
 
             await cache.put(
-              './index.html',
+              key,
               response.clone()
             );
           }
@@ -94,7 +112,7 @@ self.addEventListener('fetch', event => {
           const cache = await caches.open(CACHE_NAME);
 
           return (
-            await cache.match('./index.html')
+            await cache.match(key)
           ) || Response.error();
         }
       })()

@@ -341,7 +341,7 @@ body{touch-action:manipulation}
   <aside id="panel" aria-label="Luoghi e itinerari">
     <div class="grab" id="grab" role="separator" aria-label="Trascina per ridimensionare"><i></i></div>
     <div class="phead">
-      <a class="pback" href="../index.html" id="pback"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg>Bibbia</a>
+      <a class="pback" href="../index.html" id="pback"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg><span id="pbacklbl">Bibbia</span></a>
       <div class="ptitle">Mappa <b>biblica</b></div>
       <button class="phide" id="phide" aria-label="Nascondi il pannello" title="Nascondi il pannello (P)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
@@ -1904,7 +1904,7 @@ function renderDetail(root, p) {
   }
   root.append(wrap);
   const foot = h('div', { class: 'foot' });
-  foot.innerHTML = 'Identificazione e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY 4.0)' + (p.wd ? ` · <a href="https://www.wikidata.org/wiki/${p.wd}" target="_blank" rel="noopener">Wikidata</a>` : '') + '. Testo: Riveduta 2020.';
+  foot.innerHTML = 'Identificazione e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY 4.0)'  + '. Testo: Riveduta 2020.';
   root.append(foot);
 }
 function highlight(t, p) {
@@ -2206,7 +2206,14 @@ function homeView() {
 $('#zin').onclick = () => zoomAnimated(S.z + 1); $('#zout').onclick = () => zoomAnimated(S.z - 1);
 $('#home').onclick = () => { homeView(); };
 $$('#pback,#fback').forEach(a => a.addEventListener('click', e => {
-  const from = new URLSearchParams(location.search).get('from');
+  const q = new URLSearchParams(location.search);
+  /* aperta da Storia: la freccia torna dov'eri in Storia (stessa sezione), non alla pagina principale */
+  if (q.get('back') === 'storia') {
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.href = '../storia/index.html';
+    return;
+  }
+  const from = q.get('from');
   if (from) { e.preventDefault(); location.href = '../index.html#' + from; }
 }));
 addEventListener('resize', () => {
@@ -2218,6 +2225,7 @@ addEventListener('storage', e => { if (e.key === LS) { applyTheme(); dirty(); } 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); dirty(); });
 addEventListener('online', () => { prefs.relief_failed = false; atlasFail = false; terrOff = false; terrFail = 0; failedBy.shade = failedBy.atlas = 0; dirty(); });
 addEventListener('popstate', () => applyHash());
+if (new URLSearchParams(location.search).get('back') === 'storia') { const l = document.getElementById('pbacklbl'); if (l) l.textContent = 'Storia'; }
 
 async function boot() {
   applyTheme();

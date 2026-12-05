@@ -479,13 +479,6 @@ def build(args):
                 rec["sp"] = sorted(specials)[0]
         if friendly in ALIASES:
             rec["al"] = ALIASES[friendly]
-        wd = None
-        for src in (a.get("linked_data") or {}).values():
-            if isinstance(src, dict) and re.fullmatch(r"Q\d+", src.get("id", "") or ""):
-                wd = src["id"]
-                break
-        if wd:
-            rec["wd"] = wd
         rec["v"] = sorts
         if args.report:
             rec["_s"] = round(aligner.last, 2) if org == "aligned" else ""
