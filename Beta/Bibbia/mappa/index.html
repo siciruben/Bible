@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mappa biblica</title>
-<meta name="theme-color" id="tc" content="#1f1e1d">
+<meta name="theme-color" id="tc" content="#1c1c1e">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
-if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
+var p=s.pal;if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
+else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mappa biblica">
@@ -20,16 +21,16 @@ if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers
 }
 /* temi dell'app + tavolozza cartografica (--m-*) */
 :root,:root[data-theme="light"]{
-  --bg:#faf9f5; --bg2:#f1efe8; --card:#ffffff; --ink:#1f1e1d; --ink2:#6a675f; --ink3:#9d998f;
-  --line:rgba(31,30,29,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
-  --glass:rgba(250,249,245,.72); --panel:rgba(250,249,245,.9); --shadow:0 14px 44px rgba(31,30,29,.18); color-scheme:light;
+  --bg:#f7f7f8; --bg2:#eeeef0; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --ink3:#9a9a9f;
+  --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
+  --glass:rgba(247,247,248,.72); --panel:rgba(247,247,248,.9); --shadow:0 14px 44px rgba(0,0,0,.18); color-scheme:light;
   --m-sea:#c9dbe3; --m-sea2:#b4cdd9; --m-land:#f5f0e1; --m-coast:#7897a5; --m-lake:#bcd5df; --m-river:#7ea7ba;
   --m-border:#b5a688; --m-ink:#3a3023; --m-ink2:#76694f; --m-water:#4b7c92; --m-halo:#f5f0e1; --m-mount:#8a5a3a;
 }
 :root[data-theme="dark"]{
-  --bg:#1f1e1d; --bg2:#262624; --card:#2d2c2a; --ink:#f3f0e8; --ink2:#aaa69c; --ink3:#77736b;
-  --line:rgba(243,240,232,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15);
-  --glass:rgba(31,30,29,.66); --panel:rgba(33,32,30,.9); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
+  --bg:#1c1c1e; --bg2:#242426; --card:#2c2c2e; --ink:#f7f7f8; --ink2:#a1a1a6; --ink3:#737378;
+  --line:rgba(255,255,255,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15);
+  --glass:rgba(0,0,0,.66); --panel:rgba(33,32,30,.9); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
   --m-sea:#141f27; --m-sea2:#1c2c38; --m-land:#2a2925; --m-coast:#4b6676; --m-lake:#1b2e3b; --m-river:#3f6b84;
   --m-border:#5b5546; --m-ink:#ece6d4; --m-ink2:#a9a290; --m-water:#7fb0c8; --m-halo:#2a2925; --m-mount:#c99a74;
 }
@@ -93,8 +94,8 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
   #panel.dragging{transition:none!important}
   #panel .phead,#panel .tabs{display:none}
   #panel .grab,#panel .pbody{touch-action:none}
-  body[data-sheet="full"] #panel .pbody{touch-action:pan-y}
-  .pbody{padding-top:2px}
+  body[data-sheet="full"] #panel .pbody,body[data-sheet="mid"] #panel #b-journeys{touch-action:pan-y}
+  .pbody{padding-top:0}
   /* barra in basso */
   #mbar{position:absolute;z-index:8;left:0;right:0;bottom:0;height:var(--bar);display:grid;grid-template-columns:1fr 1fr;align-content:start;
     padding:6px 0 0;background:var(--card);border-top:1px solid var(--line)}
@@ -118,14 +119,14 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 
 /* ricerca e filtri */
 .sbox{position:relative;margin:2px 0 8px}
-.sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink3);pointer-events:none}
-.sbox input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 38px 0 36px;font-size:15px;outline:none}
+.sbox>svg{position:absolute;left:11px;top:20px;transform:translateY(-50%);width:18px;height:18px;color:var(--ink3);pointer-events:none}
+.sbox input{display:block;width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 38px 0 36px;font-size:15px;outline:none}
 .sbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{touch-action:manipulation}
 @media(pointer:coarse){input:not([type="range"]),.sbox input{font-size:16px}}
 .sbox input{text-overflow:ellipsis}
-.sbox .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}
+.sbox .x{position:absolute;right:6px;top:20px;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}
 .sbox .x:hover{background:var(--accent-soft);color:var(--accent)}
 .sbox .x[hidden]{display:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
@@ -157,7 +158,7 @@ body{touch-action:manipulation}
 #eraflag button:hover{background:var(--accent-soft);color:var(--accent)}
 #eraflag button:disabled{opacity:.3;pointer-events:none}
 #eraflag button[hidden]{display:none}
-@media(min-width:820px){#eraflag{left:424px;top:calc(22px + var(--topx,0px));max-width:calc(100% - 424px - 80px)}}
+@media(min-width:820px){#eraflag{left:424px;top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px));height:40px;max-width:calc(100% - 424px - 80px)}}
 .era .eb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .era .eb[hidden]{display:none}
 .era .chip{padding:4px 10px;font-size:12px}
@@ -172,7 +173,7 @@ body{touch-action:manipulation}
   #panel{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s}
   body.phidden #panel{transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s,visibility 0s .32s}
   body.phidden #pshow{display:grid}
-  body.phidden #eraflag{left:66px;top:calc(18px + var(--topx,0px))}
+  body.phidden #eraflag{left:66px}
 }
 .glabel{font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:14px 2px 6px}
 
@@ -267,7 +268,8 @@ body{touch-action:manipulation}
 @media(max-width:819.98px){
   #ctl,#layers{top:calc(env(safe-area-inset-top) + 7px + var(--topx,0px))}
   #layers{max-height:calc(100% - 14px - var(--topx,0px))}
-  .sbox{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:2px 0 8px}
+  .sbox{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:4px 0 8px}
+  .sbox>svg,.sbox .x{top:24px}
   body.kb #b-places{padding-bottom:calc(var(--kbh,0px) + 24px)!important}
 }
 #layers h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
@@ -301,6 +303,12 @@ body{touch-action:manipulation}
 #boot .sp{width:26px;height:26px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#panel,#toast{transition:none}.sp{animation:none}}
+</style>
+<style>
+/* pulsanti da 40px come nel resto dell'app, icone nel colore dominante */
+#fback,.cb{width:40px;height:40px}
+.cg .cb{height:40px}
+#fback,#ctl .cb:not([aria-pressed="true"]),#mbar button svg{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -416,31 +424,18 @@ const alpha = (c, a) => { const v = rgb(c); return `rgba(${v[0]},${v[1]},${v[2]}
    Tema (condiviso con l'app: localStorage "godeep:v1")
    ===================================================================== */
 const LS = 'godeep:v1', MS = 'mappa:v1';
-const CU_DEF = { bg: '#faf9f5', bg2: '#f1efe8', card: '#ffffff', ink: '#1f1e1d', ink2: '#6a675f', accent: '#b8532f' };
 let pal = {};
-let customKeys = [];
+let customKeys = Array.from(document.documentElement.style).filter(k => k.startsWith('--') && k !== '--topx');
 function applyTheme() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(LS) || '{}').set || {}; } catch (e) {}
   let t = s.th;
-  if (!['light', 'dark', 'pergamena', 'custom'].includes(t)) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (!['light', 'dark', 'pergamena'].includes(t)) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   const r = document.documentElement;
   customKeys.forEach(k => r.style.removeProperty(k)); customKeys = [];
+  const p = s.pal;
+  if (p && p.base) { t = p.base; for (const k in p.vars) { r.style.setProperty(k, p.vars[k]); customKeys.push(k); } }
   r.setAttribute('data-theme', t);
-  if (t === 'custom' && s.cu && s.cu.bg) {
-    const c = { ...CU_DEF, ...s.cu }, dk = lumi(c.bg) < .4;
-    const sea = mixc(c.bg, dk ? '#0b1620' : '#5d8aa3', dk ? .5 : .3);
-    const v = {
-      '--bg': c.bg, '--bg2': c.bg2, '--card': c.card, '--ink': c.ink, '--ink2': c.ink2, '--ink3': mixc(c.ink2, c.bg, .45),
-      '--line': alpha(c.ink, .12), '--accent': c.accent, '--accent-ink': lumi(c.accent) > .45 ? '#1f1e1d' : '#ffffff',
-      '--accent-soft': alpha(c.accent, .13), '--glass': alpha(c.bg, .72), '--panel': alpha(c.bg, .9),
-      '--shadow': '0 14px 44px ' + (dk ? 'rgba(0,0,0,.55)' : alpha(c.ink, .16)), 'color-scheme': dk ? 'dark' : 'light',
-      '--m-sea': sea, '--m-sea2': mixc(sea, c.ink, .08), '--m-land': c.bg, '--m-coast': mixc(sea, c.ink, .35),
-      '--m-lake': mixc(sea, c.bg, .25), '--m-river': mixc('#5d8aa3', c.bg, dk ? .45 : .1), '--m-border': mixc(c.bg, c.ink, .3),
-      '--m-ink': c.ink, '--m-ink2': c.ink2, '--m-water': mixc('#4f7f94', c.bg, dk ? .2 : 0), '--m-halo': c.bg, '--m-mount': mixc('#8a5a3a', c.ink, dk ? .1 : 0),
-    };
-    for (const k in v) { r.style.setProperty(k, v[k]); customKeys.push(k); }
-  }
   const g = n => getComputedStyle(r).getPropertyValue(n).trim();
   pal = { sea: g('--m-sea'), sea2: g('--m-sea2'), land: g('--m-land'), coast: g('--m-coast'), lake: g('--m-lake'), river: g('--m-river'),
           border: g('--m-border'), ink: g('--m-ink'), ink2: g('--m-ink2'), water: g('--m-water'), halo: g('--m-halo'), mount: g('--m-mount'),
@@ -714,7 +709,10 @@ function renderSnap() {
 }
 function planSnap() {      // prepara l'immagine a mappa ferma, cosi' il prossimo movimento parte subito
   clearTimeout(snapT);
-  snapT = setTimeout(() => { if (performance.now() - lastMove >= SETTLE && !S.anim && !S.inertia && !drag && !S.jplay) renderSnap(); }, 220);
+  snapT = setTimeout(() => {
+    const go = () => { if (performance.now() - lastMove >= SETTLE && !S.anim && !S.inertia && !drag && !S.jplay) renderSnap(); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 600 }); else go();
+  }, 220);
 }
 function snapPlace() {
   const s = sz(), k = s / (256 * Math.pow(2, snap.z)), w = snap.W * k, h2 = snap.H * k;
@@ -742,13 +740,16 @@ const RSRC = {
   shade: 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',
   atlas: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
 };
+/* le tessere arrivano a raffica: un solo ridisegno ogni 60 ms invece di uno per tessera */
+let gver = 0, tdT = 0;
+function tileDirty() { gver++; if (!tdT) tdT = setTimeout(() => { tdT = 0; dirty(); }, 60); }
 const tiles = new Map(); const failedBy = { shade: 0, atlas: 0 }; let atlasFail = false;
 function tile(src, z, x, y) {
   const k = src + '/' + z + '/' + x + '/' + y; let t = tiles.get(k);
-  if (t) return t;
-  if (tiles.size > 400) { const first = tiles.keys().next().value; tiles.delete(first); }
+  if (t) { tiles.delete(k); tiles.set(k, t); return t; }
+  if (tiles.size > 700) { const first = tiles.keys().next().value; tiles.delete(first); }
   const img = new Image(); t = { img, ok: false, err: false };
-  img.onload = () => { t.ok = true; dirty(); };
+  img.onload = () => { t.ok = true; tileDirty(); };
   img.onerror = () => {
     t.err = true;
     if (++failedBy[src] > 12) { if (src === 'shade') prefs.relief_failed = true; else { atlasFail = true; dirty(); } }
@@ -763,23 +764,61 @@ function tileRect(x, y, n) {
   return [X0, Y0, Math.max(1, X1 - X0), Math.max(1, Y1 - Y0)];
 }
 function eachTile(vb, tzMin, tzMax, fn) {
-  const tz = clamp(Math.round(S.z + .2), tzMin, tzMax), n = Math.pow(2, tz);
-  const x0 = Math.floor(vb[0] * n), x1 = Math.floor(vb[2] * n), y0 = Math.floor(vb[1] * n), y1 = Math.floor(vb[3] * n);
-  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 90) return;
+  let tz = clamp(Math.round(S.z + .2), tzMin, tzMax), n, x0, x1, y0, y1;
+  for (;;) {               // schermi grandi: se servono troppe tessere si sale di un livello (meno tessere, piu' grandi)
+    n = Math.pow(2, tz);
+    x0 = Math.floor(vb[0] * n); x1 = Math.floor(vb[2] * n); y0 = Math.floor(vb[1] * n); y1 = Math.floor(vb[3] * n);
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 120 || tz <= tzMin) break;
+    tz--;
+  }
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 400) return;
   for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
     if (y < 0 || y >= n) continue;
     fn(tz, ((x % n) + n) % n, y, tileRect(x, y, n));
   }
 }
+/* Mentre una tessera arriva, al suo posto restano quelle gia' caricate: le piu' dettagliate
+   (quando si rimpicciolisce) oppure un ritaglio ingrandito di una meno dettagliata (quando si
+   ingrandisce). peek(z, x, y) restituisce solo immagini pronte e non scarica nulla.
+   I pezzi non si sovrappongono, cosi' le trasparenze non si sommano. */
+function paintTile(peek, z, x, y, r) {
+  const img = peek(z, x, y);
+  if (img) ctx.drawImage(img, r[0], r[1], r[2], r[3]);
+  else paintStandIn(peek, z, x, y, r, 2);
+}
+function hasFiner(peek, z, x, y, depth) {
+  if (!depth) return false;
+  for (let i = 0; i < 4; i++) {
+    const cx = 2 * x + (i & 1), cy = 2 * y + (i >> 1);
+    if (peek(z + 1, cx, cy) || hasFiner(peek, z + 1, cx, cy, depth - 1)) return true;
+  }
+  return false;
+}
+function paintStandIn(peek, z, x, y, r, depth) {
+  if (hasFiner(peek, z, x, y, depth)) {
+    for (let i = 0; i < 4; i++) {
+      const cx = 2 * x + (i & 1), cy = 2 * y + (i >> 1), q = tileRect(cx, cy, Math.pow(2, z + 1)), img = peek(z + 1, cx, cy);
+      if (img) ctx.drawImage(img, q[0], q[1], q[2], q[3]);
+      else paintStandIn(peek, z + 1, cx, cy, q, depth - 1);
+    }
+    return;
+  }
+  for (let d = 1; d <= 8 && d <= z; d++) {
+    const img = peek(z - d, x >> d, y >> d);
+    if (!img) continue;
+    const k = 1 << d, w = img.width / k, h2 = img.height / k;
+    ctx.drawImage(img, (x % k) * w, (y % k) * h2, w, h2, r[0], r[1], r[2], r[3]);
+    return;
+  }
+}
+
 /* stile effettivo: se l'atlante non e' raggiungibile si ricade sull'ombreggiato */
 const reliefStyle = () => (prefs.rstyle === 'atlas' && !atlasFail) ? 'atlas' : 'shade';
 const online = () => navigator.onLine !== false;
 function drawRelief(vb, src) {
   if (!prefs.relief || prefs.relief_failed || S.z < 4.2 || !online()) return;
-  eachTile(vb, 4, 11, (tz, x, y, r) => {
-    const t = tile(src, tz, x, y);
-    if (t.ok) ctx.drawImage(t.img, r[0], r[1], r[2], r[3]);
-  });
+  const peek = (z, x, y) => { const t = tiles.get(src + '/' + z + '/' + x + '/' + y); return t && t.ok ? t.img : null; };
+  eachTile(vb, 4, 11, (tz, x, y, r) => { tile(src, tz, x, y); paintTile(peek, tz, x, y, r); });
 }
 
 /* --- altimetria (Terrarium: quota = R*256 + G + B/256 - 32768, in metri) --- */
@@ -788,8 +827,8 @@ const TN = 128;
 const terr = new Map(); let terrFail = 0, terrOff = false;
 function terrTile(z, x, y) {
   const k = z + '/' + x + '/' + y; let t = terr.get(k);
-  if (t) return t;
-  if (terr.size > 160) { const first = terr.keys().next().value; terr.delete(first); }
+  if (t) { terr.delete(k); terr.set(k, t); return t; }
+  if (terr.size > 420) { const first = terr.keys().next().value; terr.delete(first); }
   t = { ok: false, el: null, key: '', land: null, sea: null }; terr.set(k, t);
   const img = new Image(); img.crossOrigin = 'anonymous';
   img.onload = () => {
@@ -800,7 +839,7 @@ function terrTile(z, x, y) {
       for (let j = 0; j < TN; j++) for (let i = 0; i < TN; i++) {
         const o = ((j * 2) * 256 + i * 2) * 4; el[j * TN + i] = d[o] * 256 + d[o + 1] + d[o + 2] / 256 - 32768;
       }
-      t.el = el; t.ok = true; dirty();
+      t.el = el; t.ok = true; try { terrCanvases(t); } catch (e) {} tileDirty();
     } catch (e) { if (++terrFail > 3) terrOff = true; }
   };
   img.onerror = () => { if (++terrFail > 12) { terrOff = true; dirty(); } };
@@ -851,11 +890,8 @@ function terrCanvases(t) {
 }
 function drawTerr(vb, kind) {
   if (terrOff || !online()) return;
-  eachTile(vb, 3, 11, (tz, x, y, r) => {
-    const t = terrTile(tz, x, y);
-    if (!t.ok) return;
-    ctx.drawImage(terrCanvases(t)[kind], r[0], r[1], r[2], r[3]);
-  });
+  const peek = (z, x, y) => { const t = terr.get(z + '/' + x + '/' + y); return t && t.ok ? terrCanvases(t)[kind] : null; };
+  eachTile(vb, 3, 11, (tz, x, y, r) => { terrTile(tz, x, y); paintTile(peek, tz, x, y, r); });
 }
 
 /* =====================================================================
@@ -898,15 +934,42 @@ function forced(p) {
   return S.sel === p || (S.journey && S.journey.set.has(p.id)) || (S.chapter && S.chapter.set.has(p.id));
 }
 
-function draw(offscreen) {
-  if (!BASE) return;
-  const W = S.W, H = S.H, s = sz(), vb = viewBounds(40);
-  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-  ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, W, H);
-  hits = [];
-
-  const lod = S.z < 5.6 ? 0 : S.z < 7.8 ? 1 : 2;
-  // ---- terra
+/* ---------------------------------------------------------------------
+   Terreno (mare, profondita', terra, rilievo): e' la parte piu' pesante del disegno.
+   - niente clip() sul contorno delle terre: il rilievo si compone su un livello a parte
+     (terra opaca + tessere con fusione), poi si ritaglia UNA volta con 'destination-in';
+   - sul mare le tessere di profondita' si disegnano senza ritaglio: la terra le ricopre;
+   - il risultato finito resta in cache: se la vista non cambia (animazioni, selezioni,
+     etichette) si ridisegna con una sola copia dell'immagine.
+   --------------------------------------------------------------------- */
+const GND = [{ key: '', ll: null, fin: null, path: null }, { key: '', ll: null }];   // 0: schermo, 1: immagine di scorrimento
+function sizedCanvas(o, name, w, h) {
+  let c = o[name]; if (!c) c = o[name] = document.createElement('canvas');
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  return c;
+}
+function drawGround(vb, lod) {
+  const main = ctx.canvas === cv, gc = GND[main ? 0 : 1];
+  const on = online();
+  const seaTerr = prefs.rdepth && !terrOff && on;
+  const rs = reliefStyle();
+  const tintOn = prefs.rtint > 0 && rs === 'atlas' && !terrOff && on;
+  const shadeOn = prefs.relief && !prefs.relief_failed && S.z >= 4.2 && prefs.rint > 0 && on;
+  if (!main) return paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn);
+  const key = [S.u, S.v, S.z, S.W, S.H, S.dpr, gver, pal.sea, pal.sea2, pal.land, pal.coast, pal.dark ? 1 : 0, rs, seaTerr ? 1 : 0, prefs.rdepth ? 1 : 0,
+    tintOn ? prefs.rtint : 0, shadeOn ? prefs.rint : 0].join('|');
+  const real = ctx;
+  if (gc.key !== key || !gc.fin) {
+    const fin = sizedCanvas(gc, 'fin', cv.width, cv.height), g = fin.getContext('2d', { alpha: false });
+    ctx = g; g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    try { gc.path = paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn); gc.key = key; }
+    finally { ctx = real; }
+  }
+  real.save(); real.setTransform(1, 0, 0, 1, 0, 0); real.drawImage(gc.fin, 0, 0); real.restore();
+  return gc.path;
+}
+function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
+  const W = S.W, H = S.H;
   const landPath = new Path2D();
   for (const r of BASE.land[lod]) {
     if (!inter(r.b, vb)) continue;
@@ -914,15 +977,19 @@ function draw(offscreen) {
     for (let i = 2; i < a.length; i += 2) landPath.lineTo(toX(a[i]), toY(a[i + 1]));
     landPath.closePath();
   }
+  ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, W, H);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  // profondita' del mare (solo fuori dalla terra)
-  const seaTerr = prefs.rdepth && !terrOff && online();
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
+  // profondita' del mare (la terra, disegnata dopo, copre le tessere che finiscono sotto di lei)
   if (seaTerr) {
-    ctx.save();
-    const outside = new Path2D(); outside.rect(-60, -60, W + 120, H + 120); outside.addPath(landPath); ctx.clip(outside, 'evenodd');
-    drawTerr(vb, 'sea');
-    ctx.restore();
+    const q = Math.min(S.dpr, 1);
+    if (q < S.dpr) {    // le tessere di quota sono gia' a bassa risoluzione: si compongono a risoluzione CSS e si ingrandiscono una volta sola
+      const dst = ctx, lo = sizedCanvas(gc, 'ls', Math.round(S.W * q), Math.round(S.H * q)), g = lo.getContext('2d');
+      ctx = g;
+      try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lo.width, lo.height); g.setTransform(q, 0, 0, q, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium'; drawTerr(vb, 'sea'); }
+      finally { ctx = dst; }
+      dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.drawImage(lo, 0, 0, dst.canvas.width, dst.canvas.height); dst.restore();
+    } else drawTerr(vb, 'sea');
   } else if (prefs.rdepth) {
     // senza rete: piattaforma costiera simulata con aloni sfumati
     ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .3 : .28); ctx.lineWidth = 30; ctx.stroke(landPath);
@@ -931,34 +998,59 @@ function draw(offscreen) {
   // alone costiero
   ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .55 : .5); ctx.lineWidth = 14; ctx.stroke(landPath);
   ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .7 : .6); ctx.lineWidth = 7; ctx.stroke(landPath);
-  ctx.fillStyle = pal.land; ctx.fill(landPath, 'evenodd');
-  const rs = reliefStyle(), rI = clamp(prefs.rint, 0, 1) / .5;
-  // colori per altitudine: solo nello stile "Atlante colorato"; "Ombreggiato" resta in sole sfumature
-  const tintOn = prefs.rtint > 0 && rs === 'atlas' && !terrOff && online();
-  const drawTint = () => {
-    ctx.save(); ctx.clip(landPath, 'evenodd');
-    // chiaro: moltiplica sotto l'ombreggiatura; scuro: sopra, con fusione "color" (tinta/saturazione dei colori, luminosita' del rilievo)
-    ctx.globalCompositeOperation = pal.dark ? 'color' : 'multiply';
-    ctx.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .85 : .9);
-    drawTerr(vb, 'land');
-    ctx.restore();
-  };
-  if (tintOn && !pal.dark) drawTint();
-  // ombreggiatura: piu' morbida da lontano, piu' netta da vicino
-  if (prefs.relief && !prefs.relief_failed && S.z >= 4.2 && prefs.rint > 0) {
-    ctx.save(); ctx.clip(landPath, 'evenodd');
-    if (rs === 'atlas') {
-      ctx.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
-      ctx.globalAlpha = clamp(pal.dark ? .1 + prefs.rint * .3 : .3 + prefs.rint * .8, 0, .95);
-    } else {
-      ctx.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
-      ctx.globalAlpha = clamp((pal.dark ? clamp(.17 + (S.z - 5) * .04, .17, .34) : clamp(.34 + (S.z - 5) * .07, .34, .68)) * rI, 0, .95);
-    }
-    drawRelief(vb, rs);
-    ctx.restore();
+  if (!tintOn && !shadeOn) {
+    ctx.fillStyle = pal.land; ctx.fill(landPath, 'evenodd');
+  } else {
+    // livello della terra: colore pieno + colori per altitudine ("Atlante colorato") + ombreggiatura
+    const tw = ctx.canvas.width, th = ctx.canvas.height, dst = ctx, ll = sizedCanvas(gc, 'll', tw, th), gl = ll.getContext('2d');
+    const q = Math.min(S.dpr, 1), low = q < S.dpr;
+    const lo = low ? sizedCanvas(gc, 'lo', Math.round(W * q), Math.round(H * q)) : null, g = low ? lo.getContext('2d') : gl;
+    ctx = g;
+    try {
+      g.setTransform(low ? q : S.dpr, 0, 0, low ? q : S.dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      g.fillStyle = pal.land; g.fillRect(0, 0, W, H);
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium';
+      const tint = () => {
+        // chiaro: moltiplica sotto l'ombreggiatura; scuro: sopra, con fusione "color" (tinta/saturazione dei colori, luminosita' del rilievo)
+        g.globalCompositeOperation = pal.dark ? 'color' : 'multiply';
+        g.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .85 : .9);
+        drawTerr(vb, 'land');
+      };
+      const shade = () => {
+        // ombreggiatura: piu' morbida da lontano, piu' netta da vicino
+        const rI = clamp(prefs.rint, 0, 1) / .5;
+        g.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
+        g.globalAlpha = rs === 'atlas' ? clamp(pal.dark ? .1 + prefs.rint * .3 : .3 + prefs.rint * .8, 0, .95)
+          : clamp((pal.dark ? clamp(.17 + (S.z - 5) * .04, .17, .34) : clamp(.34 + (S.z - 5) * .07, .34, .68)) * rI, 0, .95);
+        drawRelief(vb, rs);
+      };
+      if (pal.dark) { if (shadeOn) shade(); if (tintOn) tint(); } else { if (tintOn) tint(); if (shadeOn) shade(); }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      if (low) {         // dal livello a bassa risoluzione a quello pieno
+        gl.setTransform(1, 0, 0, 1, 0, 0); gl.globalCompositeOperation = 'copy'; gl.globalAlpha = 1;
+        gl.imageSmoothingEnabled = true; gl.imageSmoothingQuality = 'medium'; gl.drawImage(lo, 0, 0, tw, th);
+        gl.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+      }
+      gl.globalCompositeOperation = 'destination-in';
+      gl.fillStyle = '#000'; gl.fill(landPath, 'evenodd');
+      gl.globalCompositeOperation = 'source-over';
+    } finally { ctx = dst; }
+    dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.drawImage(ll, 0, 0); dst.restore();
   }
-  if (tintOn && pal.dark) drawTint();
   ctx.strokeStyle = alpha(pal.coast, .95); ctx.lineWidth = .9; ctx.stroke(landPath);
+  return landPath;
+}
+
+function draw(offscreen) {
+  if (!BASE) return;
+  const W = S.W, H = S.H, s = sz(), vb = viewBounds(40);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, W, H);
+  hits = [];
+
+  const lod = S.z < 5.6 ? 0 : S.z < 7.8 ? 1 : 2;
+  // ---- mare, rilievo e terra: vengono composti fuori schermo e tenuti in cache (vedi drawGround)
+  const landPath = drawGround(vb, lod);
   lastLand = landPath; drawTerritories(landPath, vb);
 
   // ---- laghi e fiumi
@@ -1258,7 +1350,7 @@ function drawPlaces(vb, grid) {
 }
 function symbolSize(p) { return p.tier === 3 ? 5.6 : p.tier === 2 ? 4.5 : 3.6; }
 function drawSymbol(p, x, y, r, sel) {
-  const ink = sel ? pal.accent : pal.ink, k = p.k;
+  const ink = pal.accent, k = p.k;
   ctx.save(); ctx.translate(x, y);
   if (p.c === 'm') {
     const s = r * 1.35; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 1.05, s * .75); ctx.lineTo(-s * 1.05, s * .75); ctx.closePath();
@@ -2043,8 +2135,9 @@ $$('#mbar button').forEach(b => b.onclick = () => {
       if (!dx && !dy) return;
       if (Math.abs(dx) > Math.abs(dy)) { d.mode = 'no'; return; }
       const body = d.target.closest('.pbody');
-      // a tendina tutta aperta il contenuto scorre; si trascina solo dalla maniglia o tirando giu' dall'inizio
-      if (sheetState === 'full' && body && !(body.scrollTop <= 0 && dy > 0)) { d.mode = 'no'; return; }
+      // a tendina tutta aperta (e negli itinerari anche a meta') il contenuto scorre; si trascina solo dalla maniglia o tirando giu' dall'inizio
+      const scrolls = body && (sheetState === 'full' || (body.id === 'b-journeys' && body.scrollHeight > body.clientHeight));
+      if (scrolls && !(body.scrollTop <= 0 && dy > 0)) { d.mode = 'no'; return; }
       if (e.cancelable) e.preventDefault();
       if (Math.abs(dy) < 5) return;
       d.mode = 'sheet'; d.base = y;
@@ -2159,7 +2252,10 @@ function applyHash() {
 }
 let toastT = 0;
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
-function savePrefs() { const o = { ...prefs }; delete o.relief_failed; store.set(MS, o); }
+let spT = 0;
+function flushPrefs() { if (!spT) return; clearTimeout(spT); spT = 0; const o = { ...prefs }; delete o.relief_failed; store.set(MS, o); }
+function savePrefs() { clearTimeout(spT); spT = setTimeout(flushPrefs, 350); }
+addEventListener('pagehide', flushPrefs); document.addEventListener('visibilitychange', () => { if (document.hidden) flushPrefs(); });
 
 /* livelli e legenda */
 function bindLayers() {
@@ -2190,7 +2286,7 @@ function bindLayers() {
     [sv('<path d="M10 3.5L17 16H3z" fill="var(--m-mount)"/>'), 'Monte'],
     [sv('<circle cx="10" cy="10" r="5" fill="var(--m-water)"/>'), 'Sorgente, pozzo'],
     [sv('<path d="M2 14c5-9 11-9 16 0" fill="none" stroke="var(--m-river)" stroke-width="2.4" stroke-linecap="round"/>'), 'Fiume'],
-    [sv('<path d="M3 5.5l5-2 4 2 5-1.5v11l-5 1.5-4-2-5 2z" fill="rgba(184,83,47,.14)" stroke="#b8532f" stroke-width="1.4" stroke-dasharray="2.5 2" stroke-linejoin="round"/>'), 'Regione'],
+    [sv('<path d="M3 5.5l5-2 4 2 5-1.5v11l-5 1.5-4-2-5 2z" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.4" stroke-dasharray="2.5 2" stroke-linejoin="round"/>'), 'Regione'],
     [sv('<path d="M10 3.5l6.500 6.500-6.500 6.500L3.500 10z" fill="var(--ink)"/>'), 'Altro'],
   ].map(([i, t]) => `<div>${i}${t}</div>`).join('');
 }
@@ -2270,5 +2366,6 @@ async function boot() {
 boot();
 })();
 </script>
+<script src="../segpill.js"></script>
 </body>
 </html>

@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Storia biblica</title>
-<meta name="theme-color" content="#1f1e1d">
+<meta name="theme-color" content="#1c1c1e">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
-if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=t==='custom'?'light':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
+var p=s.pal;if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
+else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Storia biblica">
@@ -16,14 +17,14 @@ if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=t==='custom'?'light':(matchMedia('
 <style>
 :root{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 :root,:root[data-theme="light"]{
-  --bg:#faf9f5; --bg2:#f1efe8; --card:#ffffff; --ink:#1f1e1d; --ink2:#6a675f; --ink3:#9d998f;
-  --line:rgba(31,30,29,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
-  --glass:rgba(250,249,245,.72); --panel:rgba(250,249,245,.9); --shadow:0 14px 44px rgba(31,30,29,.18); color-scheme:light;
+  --bg:#f7f7f8; --bg2:#eeeef0; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --ink3:#9a9a9f;
+  --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
+  --glass:rgba(247,247,248,.72); --panel:rgba(247,247,248,.9); --shadow:0 14px 44px rgba(0,0,0,.18); color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#1f1e1d; --bg2:#262624; --card:#2d2c2a; --ink:#f3f0e8; --ink2:#aaa69c; --ink3:#77736b;
-  --line:rgba(243,240,232,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15);
-  --glass:rgba(31,30,29,.66); --panel:rgba(33,32,30,.9); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
+  --bg:#1c1c1e; --bg2:#242426; --card:#2c2c2e; --ink:#f7f7f8; --ink2:#a1a1a6; --ink3:#737378;
+  --line:rgba(255,255,255,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15);
+  --glass:rgba(0,0,0,.66); --panel:rgba(33,32,30,.9); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
 }
 :root[data-theme="pergamena"]{
   --bg:#f2e8d2; --bg2:#e9dcc0; --card:#f8f0dc; --ink:#3b2e1d; --ink2:#7b684a; --ink3:#a8956f;
@@ -141,7 +142,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .stats{display:flex;gap:8px;margin:14px 0 0}.st{flex:1;padding:9px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.st b{display:block;font:700 21px/1.2 var(--ui)}.st span{font-size:11.5px;color:var(--ink2)}
 .mseg{display:flex;gap:3px;padding:3px;margin-top:12px;border-radius:999px;background:var(--bg2)}.mseg button{flex:1;height:32px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:600 13.5px var(--ui)}.mseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.13)}
 .ev .date{padding:0;background:none;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:700}
-.ev.hero,.ev.sp{padding:0;overflow:hidden}.ev.hero{border-radius:26px;box-shadow:0 8px 24px rgba(31,30,29,.12)}
+.ev.hero,.ev.sp{padding:0;overflow:hidden}.ev.hero{border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .th{position:relative;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:600 40px var(--ui);color:rgba(255,255,255,.75)}
 .hero .th{height:170px}.hero .th .dchip{position:absolute;left:12px;top:12px;padding:5px 12px;border-radius:999px;background:var(--card);color:var(--ink);font:700 12px var(--ui)}
 .hero .meta .date{display:none}.hero .bd{padding:12px 16px 14px}.hero h3{font-size:21px;margin-top:2px}
@@ -161,12 +162,11 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .tabbar button:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.tabbar button,.tabbar .tl{transition:none}}
 @media(max-width:760px){body.p-open .tabbar{opacity:0;transform:translateY(120%);pointer-events:none;visibility:hidden}}
-@media(min-width:900px){body.p-open .tabbar{right:440px}}
 .th.im{background-position:center 22%}.bkn{margin:9px 4px 0;font-size:13px;color:var(--ink2)}
 .th.pt{background-size:auto 112%,cover;background-position:center 100%,center;background-repeat:no-repeat,no-repeat}.pbig{height:210px;margin:0 0 12px;border-radius:16px;background-size:auto 112%,cover;background-position:center 100%,center;background-repeat:no-repeat,no-repeat}
 .sp .th.pt{background-size:auto 100%,cover;background-position:center bottom,center}.hero .th.pt{background-size:auto 104%,cover}
 /* ===== stesso stile della sezione principale: barra in alto piatta con pillole, controlli segmentati, barra in basso piu' grande ===== */
-:root{--gfill:rgba(31,30,29,.04);--gline:rgba(31,30,29,.10)}
+:root{--gfill:rgba(0,0,0,.04);--gline:rgba(0,0,0,.10)}
 :root[data-theme="dark"]{--gfill:rgba(255,255,255,.055);--gline:rgba(255,255,255,.12)}
 :root[data-theme="pergamena"]{--gfill:rgba(90,64,28,.06);--gline:rgba(90,64,28,.15)}
 header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(env(safe-area-inset-top) + 8px + var(--topx,0px)) 8px 8px}
@@ -260,11 +260,10 @@ body.i-open #infbd,body.i-open #infp{display:block}
 #pb .cta a{display:flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:999px;background:var(--bg2);color:var(--ink);font:700 14px var(--ui);text-decoration:none}
 #pb .cta a:first-child{flex:1;background:var(--accent);color:var(--accent-ink)}
 #pb .pbig{height:auto;aspect-ratio:5/3;margin:0;border-radius:20px}
-#pb[data-t=dict] h3{font:700 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em}
-#pb[data-t=dict] .more{display:block}
-#pb[data-t=dict] .more>p{margin:0 0 12px;font-size:15px;line-height:1.65;color:var(--ink)}
-#pb[data-t=dict] .more>p:first-of-type::first-letter{float:left;font:700 52px/.9 Georgia,serif;color:var(--accent);margin:6px 8px 0 0}
-#pb[data-t=dict] .more a{color:var(--accent)}
+/* voce del dizionario: stessi blocchi delle altre schede; il testo sta in un riquadro come il racconto biblico */
+#pb .verse.dtx p{font:15px/1.6 var(--ui)}
+#pb .verse.dtx p+p{margin-top:10px}
+#pb .verse.dtx a{color:var(--accent)}
 /* ===== skeleton di caricamento ===== */
 .sk{display:block;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,var(--card)) 0%,color-mix(in srgb,var(--ink) 4%,var(--card)) 50%,color-mix(in srgb,var(--ink) 9%,var(--card)) 100%);background-size:220% 100%;animation:skm 1.3s linear infinite}
 @keyframes skm{from{background-position:220% 0}to{background-position:-220% 0}}
@@ -281,93 +280,162 @@ body.i-open #infbd,body.i-open #infp{display:block}
 #pb .sk-img{aspect-ratio:5/3;border-radius:20px}
 .occs .occ .t .sk{margin:5px 0}
 
-/* ===== computer e iPad (da 761 px): tre colonne come la Bibbia: sezioni ed epoche a sinistra, contenuto al centro, dettaglio a destra ===== */
+/* ===== computer e iPad (da 761 px): due isole fluttuanti come Libri e Studio nella Bibbia; al centro lo stesso linguaggio del telefono ===== */
 .mapp{display:none;text-decoration:none}
-#side,#tlbar{display:none}
+#side{display:none}
 @media(min-width:761px){
-  :root{--hh:56px;--sw:240px;--pw:380px}
-  body{padding:var(--hh) 0 40px var(--sw)}
-  header{position:fixed;left:0;right:0;top:0;height:var(--hh);padding:0 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+  :root{--hh:58px;--sw:250px;--pw:370px;--gap:12px;--isle:0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07)}
+  body{padding:var(--hh) 0 40px calc(var(--sw) + var(--gap))}
+  /* barra in alto: senza riga, pillole chiare come nella Bibbia */
+  header{position:fixed;left:0;right:0;top:0;height:var(--hh);padding:0 var(--gap);display:flex;align-items:center;gap:8px;border:0}
   .top{display:contents}
-  .back{order:1;width:36px;height:36px}.ttl{order:2;height:36px}
-  .srch{order:3;flex:1;max-width:520px;margin:0 auto}
-  #q{height:36px}
-  .mapp{order:4;display:inline-flex;height:36px}.trb{height:36px}
-  #trb{order:5}.inf{order:6;margin-left:0;width:36px}
-  main,footer{max-width:900px;margin-left:auto;margin-right:auto}
-  main{padding:0 36px}
-  footer{padding:0 36px}
-  /* colonna sinistra */
-  #side{display:block;position:fixed;z-index:9;left:0;top:var(--hh);bottom:0;width:var(--sw);overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 24px;border-right:1px solid var(--line);background:var(--bg)}
-  #side #seg{position:static;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:auto;max-width:none;height:auto;margin:0;padding:2px;border:0;border-radius:12px;box-shadow:none;background:rgba(120,120,128,.14);opacity:1;transform:none;visibility:visible;pointer-events:auto}
-  #side #seg button{height:34px;min-width:0;padding:0 6px;border-radius:10px;font:600 13px/1 var(--ui);gap:0}
-  #side #seg button svg{width:15px;height:15px;stroke-width:1.9}
-  #side #seg .aa{width:auto;font:600 14px/1 Georgia,serif}
-  #side #seg .tl{max-width:none;opacity:1;margin-left:6px}
-  #side #seg button.on{background:var(--card);color:var(--ink);padding:0 6px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-  #side #seg button.on .tl{margin-left:6px}
+  .back,.ttl,.mapp,.trb,#q{box-shadow:var(--isle)}
+  .back,.ttl,.mapp,#trb,#q{background:var(--card)}
+  .back{order:1;width:40px;height:40px}.ttl{order:2;height:40px}
+  .srch{order:3;flex:1;min-width:0;max-width:520px;margin:0 auto}
+  .mapp{order:5;display:inline-flex}
+  #trb{order:6}#trb[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+  main,footer{max-width:820px;margin-left:auto;margin-right:auto}
+  main,footer{padding:0 24px}
+  /* le due isole */
+  #side,#panel{border:0;border-radius:28px;background:var(--card);box-shadow:var(--isle)}
+  #side{display:block;position:fixed;z-index:9;left:var(--gap);top:calc(var(--hh) + 2px);bottom:var(--gap);width:var(--sw);overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 18px;scrollbar-width:none}
+  #side::-webkit-scrollbar{display:none}
+  /* isola sinistra: epoche, gruppi o lettere */
   #side #chips{display:flex;flex-direction:column;gap:2px;max-width:none;margin:0;padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none}
-  #chips::before{display:block;margin:20px 6px 8px;font:600 11.5px/1 var(--ui);letter-spacing:.08em;color:var(--ink3)}
+  #chips::before{display:block;margin:10px 12px 8px;font:700 11.5px/1 var(--ui);letter-spacing:.08em;color:var(--ink3)}
   body[data-view=ev] #chips::before,body[data-view=pe] #chips::before{content:"EPOCHE"}
   body[data-view=bk] #chips::before{content:"GRUPPI"}
   body[data-view=di] #chips::before{content:"LETTERA"}
-  #side .chip{width:100%;min-width:0;height:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:transparent;box-shadow:none;text-align:left;cursor:pointer}
-  #side .chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink3);opacity:.5}
-  #side .chip small{order:1;flex:1;min-width:0;font:550 14px/1.25 var(--ui);color:var(--ink2)}
+  #side .chip{width:100%;min-width:0;height:auto;min-height:44px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:999px;background:transparent;box-shadow:none;text-align:left;cursor:pointer}
+  #side .chip small{order:1;flex:1;min-width:0;font:600 14px/1.25 var(--ui);color:var(--ink)}
   #side .chip small[data-full]{font-size:0}
-  #side .chip small[data-full]::after{content:attr(data-full);font:550 14px/1.25 var(--ui)}
-  #side .chip b{order:2;font:600 12px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums}
+  #side .chip small[data-full]::after{content:attr(data-full);font:600 14px/1.25 var(--ui)}
+  #side .chip b{order:2;font:500 12px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums}
   body[data-view=bk] #side .chip b{display:none}
   #side .chip:hover{background:var(--bg2)}
-  #side .chip.on{background:var(--accent-soft);box-shadow:none}
-  #side .chip.on::before{background:var(--accent);opacity:1}
+  #side .chip.on{background:color-mix(in srgb,var(--accent) 12%,var(--card));box-shadow:none}
   #side .chip.on small,#side .chip.on b{color:var(--accent)}
   #side .chip.on::after{display:none}
   body[data-view=di] #side #chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   body[data-view=di] #chips::before{grid-column:1/-1}
-  body[data-view=di] #side .chip{flex-direction:column;justify-content:center;gap:1px;padding:8px 2px;text-align:center;border-radius:12px;background:var(--bg2)}
-  body[data-view=di] #side .chip::before{display:none}
+  body[data-view=di] #side .chip{flex-direction:column;justify-content:center;gap:1px;padding:8px 2px;text-align:center;border-radius:16px;background:var(--bg)}
   body[data-view=di] #side .chip b{order:1;font:700 18px/1.2 var(--ui);color:var(--ink)}
   body[data-view=di] #side .chip small{order:2;flex:none;font:500 10px/1.2 var(--ui);color:var(--ink3)}
-  body[data-view=di] #side .chip.on{background:var(--accent-soft)}body[data-view=di] #side .chip.on b{color:var(--accent)}
+  body[data-view=di] #side .chip.on{background:color-mix(in srgb,var(--accent) 12%,var(--card))}body[data-view=di] #side .chip.on b{color:var(--accent)}
+  /* sezioni nella barra in alto, come i pulsanti della Bibbia (la barra in basso resta solo sul telefono) */
+  #seg{order:4;position:static;flex:none;display:flex;gap:8px;width:auto;max-width:none;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  #seg button{gap:7px;height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:var(--card);box-shadow:var(--isle);color:var(--ink2);opacity:1;font:600 14px/1 var(--ui)}
+  #seg button svg{width:20px;height:20px}
+  header #back{color:var(--ink2)}
+  #seg .aa{width:20px;font-size:15px;line-height:20px}
+  #seg .tl{display:none;max-width:none;opacity:1;margin:0}
+  #seg button.on{padding:0 16px 0 14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+  #seg button.on .tl{display:block;max-width:none;margin:0}
   /* centro */
-  .stats{display:none}
-  .mseg{max-width:360px}
-  .tb{margin-top:22px}
-  .era{margin-top:28px}
-  .tl{gap:14px}
-  .ev.sp{flex-direction:column}.sp .th{width:auto;height:116px}.sp .bd{padding:12px 16px 14px}
-  .ev.hero{grid-column:1/-1}.hero .th{height:200px}
-  body[data-view=di] .tl{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-  body[data-view=di] .ev.di{padding:12px 14px}
-  /* linea del tempo */
-  #tlbar{display:block;position:sticky;top:var(--hh);z-index:6;margin:0 -36px;padding:10px 36px 6px;background:var(--bg)}
-  #tlbar .trk{position:relative;height:46px;margin:0 22px}
-  #tlbar .trk::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:9px;background:var(--bg2)}
-  #tlbar .fill{position:absolute;left:0;top:12px;height:6px;border-radius:9px;background:var(--accent);opacity:.85;transition:width .35s cubic-bezier(.2,.8,.2,1)}
-  #tlbar .td{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0 4px;cursor:pointer;color:var(--ink3);font:600 11.5px/1 var(--ui);font-variant-numeric:tabular-nums}
-  #tlbar .td i{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--bg2);box-shadow:0 0 0 1px var(--line);transition:border-color .2s,transform .2s}
-  #tlbar .td.pass i{border-color:var(--accent)}
-  #tlbar .td.on i{border-color:var(--accent);transform:scale(1.25)}
-  #tlbar .td.on{color:var(--accent)}
-  #tlbar .td:hover i{border-color:var(--accent)}
-  /* dettaglio: pannello da destra con velo (iPad verticale) */
-  #bd{display:block;top:var(--hh)}
-  #panel{left:auto;top:var(--hh);bottom:0;right:0;width:var(--pw);max-height:none;height:auto;border-radius:0;border-width:0 0 0 1px;box-shadow:var(--shadow);transform:translateX(104%);padding-top:0}
+  .mseg{max-width:420px}
+  .stats{max-width:420px}
+  .tb{margin-top:14px}
+  .era{margin-top:28px;scroll-margin-top:calc(var(--hh) + 12px)}
+  /* isola destra: su iPad compare dal bordo con il velo */
+  #bd{display:block}
+  #panel{left:auto;top:calc(var(--hh) + 2px);bottom:var(--gap);right:var(--gap);width:var(--pw);max-height:none;height:auto;overflow:hidden;transform:translateX(calc(100% + 24px));padding-top:0}
   .grab{display:none}.phl{padding-top:0}
-  body,body.p-open{padding-right:0}
-  .ph{padding:10px 12px 6px 18px}
+  body.p-open{padding-right:0}
+  .ph{padding:12px 12px 6px 18px}
+  #pb{flex:1 1 auto}
+  #pb .verse,#pb .st2,#pb .grp{background:var(--bg);border-color:transparent}
   #pb:empty::before{content:"Seleziona un elemento per leggerne il dettaglio.";display:block;padding:48px 12px;text-align:center;color:var(--ink3);font-size:14px}
 }
 @media(min-width:1180px){
-  body,body.p-open{padding-right:var(--pw)}
+  body,body.p-open{padding-right:calc(var(--pw) + var(--gap))}
   #bd{display:none!important}
-  #panel{transform:none!important;visibility:visible!important;box-shadow:none}
+  #panel{transform:none!important;visibility:visible!important}
   #px{display:none}
+  #ptr{display:none}
 }
+/* finestre strette: nome solo sulla sezione aperta, Mappa e Traduci solo icona */
+@media(min-width:761px) and (max-width:1279px){.ttl{display:none}}
+@media(min-width:761px) and (max-width:999px){.mapp,#trb{width:40px;padding:0;justify-content:center}.mapp .trl,#trb .trl{display:none}}
+@media(min-width:1280px){#seg .tl{display:block}}
 @media(min-width:1400px){
-  :root{--sw:280px;--pw:420px}
+  :root{--sw:288px;--pw:430px}
   .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<style>
+/* icone dei pulsanti nel colore dominante */
+#back,#inf,.tabbar button{color:var(--accent)}
+.tabbar button:not(.on){opacity:.75}
+</style>
+<style>
+/* barra in basso: 6px uguali su tutti i lati, pillola attiva con icona e testo al centro */
+.tabbar{height:64px;padding:0 6px}
+.tabbar button{height:50px}
+.tabbar button.on{padding:0 16px;justify-content:center}
+.tabbar button.on{padding:0 16px}
+/* riquadro standard: stesso fondo per tutti, un'icona per tipo */
+.th.std,#pb .av.std{background:var(--accent-soft);position:relative}
+.std::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.std-ev{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E")}
+.std-pe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.8'/%3E%3Cpath d='M4.5 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6'/%3E%3C/svg%3E")}
+.std-bk{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13'/%3E%3C/svg%3E")}
+/* dizionario: elenco semplice, una riga per voce */
+body[data-view=di] main .tl{display:block;padding:0;margin:12px 4px 0;border:0}
+body[data-view=di] main .tl::before{display:none}
+body[data-view=di] main .ev.di{display:flex;align-items:center;min-height:48px;margin:0;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+body[data-view=di] main .ev.di::before,body[data-view=di] main .ev.di::after{display:none}
+body[data-view=di] main .ev.di h3{margin:0;font:500 16px/1.3 var(--ui)}
+body[data-view=di] main .ev.di .more{display:none}
+body[data-view=di] main .ev.di.sel{box-shadow:none;color:var(--accent)}
+</style>
+<style>
+/* schede come nella home: riquadro quadrato a sinistra, testo accanto */
+main .ev.sp,main .skc{display:flex;flex-direction:row;align-items:center;gap:14px;padding:14px;border-radius:24px}
+main .sp .th.std,main .skc .th{flex:none;width:92px;height:92px;min-height:92px;aspect-ratio:1;align-self:center;border-radius:22px}
+main .sp .bd{flex:1;min-width:0;padding:0}
+main .sp h3{margin:3px 0 0;font-size:19px;line-height:1.2}
+main .sp .sum,main .sp .role{margin-top:3px;font-size:13.5px;line-height:1.4}
+main .sp .nums{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px}
+main .sp .nums div{display:flex;align-items:baseline;gap:4px;font:700 13px/1.3 var(--ui);letter-spacing:0}
+main .sp .nums span{display:inline;margin:0;font:500 12.5px var(--ui)}
+</style>
+<style>
+/* testata compatta: freccia, ricerca (e traduzione) su una riga; niente pulsante info */
+.inf{display:none!important}
+@media(max-width:899px){
+  header{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+  .top{display:contents}.ttl{display:none}
+  .back{order:1}.srch{order:2;flex:1;min-width:0;margin:0}#trb{order:3}
+  #chips{order:4;flex-basis:100%;min-width:0}
+}
+@media(min-width:761px) and (max-width:899px){header{flex-wrap:nowrap}.srch{margin:0 auto}}
+</style>
+<style>
+/* barra epoche, gruppi e lettere: linguette sottolineate (su schermi grandi resta la colonna laterale) */
+@media(max-width:760px){
+#chips#chips{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px 0!important}
+#chips#chips .chip{background:none;border:0;box-shadow:none;flex:none;margin:0}
+#chips .chip::after,#chips .chip::before{display:none}
+#chips .chip small{color:var(--ink2);opacity:1}#chips .chip b{color:var(--ink)}#chips#chips{gap:0!important}
+#chips#chips .chip{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:1px;height:46px;min-height:46px;min-width:64px;padding:0 10px;border-radius:0;border-bottom:3px solid transparent}
+#chips .chip b{font:650 15px var(--ui)}#chips .chip small{font:500 11.5px var(--ui)}
+#chips#chips .chip.on{border-bottom-color:var(--accent)}#chips#chips .chip.on *{color:var(--accent)}
+body[data-view=di] #chips .chip small{display:none}body[data-view=di] #chips#chips .chip{min-width:40px;height:38px;min-height:38px}
+}
+/* ===== tablet e computer: schede compatte, su due colonne quando c’è spazio ===== */
+@media (min-width:761px) and (min-height:521px){
+main{max-width:780px!important}
+.tb h1{font-size:28px}
+.stats{gap:6px;max-width:none}.st{flex:none;display:flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px}.st b{font-size:15px}
+.mseg{max-width:320px}.mseg button{height:32px}
+.era{margin-top:22px}.era h2{font-size:21px}
+body[data-view] main .tl{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+main .ev.sp,main .skc{padding:10px;gap:12px;border-radius:18px}
+main .sp .th.std,main .skc .th{width:56px;height:56px;min-height:56px;border-radius:14px}
+main .th.std::before{width:24px;height:24px}
+main .sp h3{font-size:15.5px}
+main .sp .sum,main .sp .role{font-size:12.5px;-webkit-line-clamp:2}
 }
 </style>
 </head>
@@ -379,7 +447,7 @@ body.i-open #infbd,body.i-open #infp{display:block}
 </header>
 <aside id="side" aria-label="Navigazione"></aside>
 <main id="main"></main>
-<nav class="tabbar" id="seg" role="group" aria-label="Sezione"><button type="button" data-v="ev" class="on" aria-pressed="true" aria-label="Eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Eventi</span></button><button type="button" data-v="pe" aria-pressed="false" aria-label="Personaggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6"/></svg><span class="tl">Personaggi</span></button><button type="button" data-v="bk" aria-pressed="false" aria-label="Libri"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button><button type="button" data-v="di" aria-pressed="false" aria-label="Dizionario"><i class="aa">Aa</i><span class="tl">Dizionario</span></button></nav>
+<nav class="tabbar" id="seg" role="group" aria-label="Sezione"><button type="button" data-v="ev" class="on" aria-pressed="true" aria-label="Eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Eventi</span></button><button type="button" data-v="pe" aria-pressed="false" aria-label="Personaggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6"/></svg><span class="tl">Personaggi</span></button><button type="button" data-v="bk" aria-pressed="false" aria-label="Libri"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button><button type="button" data-v="di" aria-pressed="false" aria-label="Dizionario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18L8 5.5 13.5 18M4.6 13.5h6.8M21.5 11v7M21.5 14.5a3.2 3.5 0 1 0-6.4 0 3.2 3.5 0 0 0 6.4 0"/></svg><span class="tl">Dizionario</span></button></nav>
 <div id="bd"></div><div id="infbd"></div><div id="infp" role="dialog" aria-label="Informazioni"></div>
 <aside id="panel" role="dialog" aria-label="Dettaglio"><div class="ph"><i class="grab"></i><span class="phl" id="phl"></span><button class="trb" id="ptr" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><button id="px" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pb" id="pb"></div></aside>
 <footer>Date in cronologia: dove gli studiosi non concordano sono mostrate entrambe le ipotesi.<br>Personaggi: parentele, numero di versetti e prima menzione da <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener" style="color:var(--accent)">Theographic Bible Metadata</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent)">CC BY-SA 4.0</a>; le date di Theographic non sono usate. Nomi, riassunti, epoche e date sono scritti per questo portale.<br>Cronologia completa: eventi e collegamenti da Theographic (CC BY-SA 4.0), con le date di Ussher e F. N. Jones. Dizionario: <i>Easton’s Bible Dictionary</i> (1897, pubblico dominio) nella versione di Theographic, CC BY-SA 4.0. Libri: autori e datazioni scritti per questo portale.</footer>
@@ -426,7 +494,7 @@ const $=s=>document.querySelector(s),main=$('#main'),mqD=matchMedia('(min-width:
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let view='ev',PE=null,peState='',evMode='key',EA=null,BK=null,DI=null,dLet='A';const DC={};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const VP={ev:'Cerca evento, persona o anno',pe:'Cerca un personaggio',bk:'Cerca un libro, un autore o un secolo',di:'Cerca una voce del dizionario (in inglese)'};
+const VP={ev:'Cerca evento, persona o anno',pe:'Cerca un personaggio',bk:'Cerca libro, autore o secolo',di:'Cerca una voce del dizionario (in inglese)'};
 const msg=t=>{main.innerHTML=`<div class="none">${t}</div>`;};
 const skL=(...w)=>w.map(x=>`<span class="sk sk-l" style="width:${x}%"></span>`).join('');
 const skCard=()=>`<div class="skc"><span class="sk th"></span><div class="skb"><span class="sk sk-l" style="width:34%"></span><span class="sk sk-t" style="width:78%"></span>${skL(58)}</div></div>`;
@@ -453,7 +521,7 @@ function bkCard(b){const k=CL[b.c];
 const GR={ori:['#4c8a5a','#a6cf8a'],pat:['#f2b66b','#d9763b'],esodo:['#d9763b','#f2b66b'],reg:['#d6a93d','#f3dc8a'],div:['#8c7b66','#cdbfa5'],esi:['#27304a','#5a6aa0'],int:['#2f4bd1','#6a8bff'],ges:['#e0527f','#f49ab0'],chi:['#b8532f','#e9a07f'],at:['#27304a','#5a6aa0'],nt:['#b8532f','#e9a07f']};
 const SH={ori:['Origini','Gen 1'],pat:['Patriarchi','2100'],esodo:['Esodo','1446'],reg:['Regno','1050'],div:['Divisi','931'],esi:['Esilio','586'],int:['Tra i due','332'],ges:['Gesù','4'],chi:['Chiesa','33']};
 const thumb=(k,w,txt,chip)=>`<div class="th" style="background-image:linear-gradient(135deg,${(GR[k]||GR.div)[0]},${(GR[k]||GR.div)[1]})">${txt||''}${chip?`<span class="dchip">${chip}</span>`:''}</div>`;
-const cards=(l,fn,n,sc)=>{if(n||l.length<2)return l.map(x=>fn(x,false)).join('');const h=l.reduce((a,b)=>sc(b)>sc(a)?b:a);return fn(h,true)+l.filter(x=>x!==h).map(x=>fn(x,false)).join('');};
+const cards=(l,fn)=>l.map(x=>fn(x,false)).join('');
 const nums=a=>`<div class="nums">${a.map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join('')}</div>`;
 const wrap=(hero,th,bd,more)=>`${th}<div class="bd">${bd}${more}</div>`;
 function evCard(x,hero){const i=EV.indexOf(x),b=CL[x.c];
@@ -465,16 +533,16 @@ function peCard(p,hero){
   const by=Object.fromEntries(PE.map(x=>[x.id,x]));
   const fam=REL.filter(([k])=>p.f&&p.f[k]).map(([k,l])=>`<div class="row"><span>${l}</span>${p.f[k].map(t=>`<button class="rel" data-id="${t}">${by[t].n}</button>`).join('')}</div>`).join('');
   const links=(p.k||[]).concat(p.p?[p.p]:[]).map((r,i,a)=>`<a href="../index.html#${r[1]}">${p.p&&i===a.length-1?'Prima menzione ':'Leggi '}${r[0]}</a>`).join('');
-  const more=`<div class="more"><div class="pbig" style="background-image:url('${pUri(p.id)}'),${pBg(p.id)}"></div><p>${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam?`<div class="fam"><b>Parenti presenti in questa sezione</b>${fam}</div>`:''}<div class="acts">${links}</div><div class="cnt">Citato in ${p.c} versetti</div><div class="occs" data-id="${p.id}"></div></div>`;
+  const more=`<div class="more"><p>${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam?`<div class="fam"><b>Parenti presenti in questa sezione</b>${fam}</div>`:''}<div class="acts">${links}</div><div class="cnt">Citato in ${p.c} versetti</div><div class="occs" data-id="${p.id}"></div></div>`;
   const nf=Object.values(p.f||{}).reduce((a,v)=>a+v.length,0);
   const body=`<div class="meta">${p.d?`<span class="date">${p.d}</span>`:`<span class="date">${eraName(p.e)}</span>`}</div><h3>${p.n}</h3><div class="role">${p.r}</div>`+nums([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]));
   return `<article class="ev pe ${hero?'hero':'sp'}" id="p-${p.id}" data-id="${p.id}">${thumbP(p.e,p.id,hero?eraName(p.e):'')}<div class="bd">${body}${more}</div></article>`;}
 function bkCard(b,hero){const k=CL[b.c],ty=TY[b.id];
   const dt=bkMode==='tra'?'circa '+Math.abs(ty)+(ty<0?' a.C.':' d.C.'):b.d;
   const meta=`<div class="meta"><span class="date">${dt}</span>${bkMode==='tra'?'':`<span class="badge ${b.c=='p'?'p':k[1]}">${k[0]}</span>`}</div>`;
-  const more=`<div class="more"><div class="pbig sc" style="background-image:url('${bookUri(b.id)}')"></div>${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}<div class="acts"><a href="../index.html#${b.id.toLowerCase()}-1-1">Leggi ${b.n}</a></div><div class="cnt">${b.cap} capitoli · ${b.ver} versetti</div></div>`;
+  const more=`<div class="more">${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}<div class="acts"><a href="../index.html#${b.id.toLowerCase()}-1-1">Leggi ${b.n}</a></div><div class="cnt">${b.cap} capitoli · ${b.ver} versetti</div></div>`;
   const w=BW[b.id]||'';
-  return `<article class="ev ${hero?'hero':'sp'}" data-b="${b.id}"><div class="th sc" style="background-image:url('${bookUri(b.id)}')">${hero?`<span class="dchip">${b.t==1?'Antico Testamento':'Nuovo Testamento'}</span>`:''}</div><div class="bd">${meta}<h3>${b.n}</h3><div class="role">${b.a}</div>${nums([[b.cap,'capitoli'],[b.ver,'versetti']])}${more}</div></article>`;}
+  return `<article class="ev ${hero?'hero':'sp'}" data-b="${b.id}"><div class="th std std-bk" aria-hidden="true"></div><div class="bd">${meta}<h3>${b.n}</h3><div class="role">${b.a}</div>${nums([[b.cap,'capitoli'],[b.ver,'versetti']])}${more}</div></article>`;}
 function eaCard(x,j){
   const pe=(x.p||[]).map(([n,i])=>i?`<button class="rel" data-id="${i}">${esc(n)}</button>`:`<span class="rel plain">${esc(n)}</span>`).join('');
   const more=`<div class="more">${sbig(x.n,x.e)}${pe?`<div class="fam"><b>Persone</b><div class="row">${pe}</div></div>`:''}${plk(x)}<div class="acts">${x.r?`<a href="../index.html#${x.r[1]}">Leggi ${x.r[0]}</a>`:''}${mapLink(x)}</div></div>`;
@@ -483,7 +551,7 @@ function topBlock(){
   const st=a=>`<div class="stats">${a.map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
   const nE=l=>new Set(l.map(x=>x.e)).size,yr=y=>Math.abs(y)+(y<0?' a.C.':' d.C.');
   let k,t,p,s;
-  if(view==='pe'){k='PERSONAGGI';t='Chi c’è nella Bibbia';p='Divisi per epoca, dal più citato in evidenza';s=st([[PE.length,'personaggi'],[nE(PE),'epoche']]);}
+  if(view==='pe'){k='PERSONAGGI';t='Chi c’è nella Bibbia';p='Divisi per epoca';s=st([[PE.length,'personaggi'],[nE(PE),'epoche']]);}
   else if(view==='bk'){k='LIBRI';t='I libri della Bibbia';p='Tre modi di ordinarli: Bibbia, tradizione, storici';const a=BK.filter(b=>b.t===1).length;s=st([[BK.length,'libri'],[a,'Antico Test.'],[BK.length-a,'Nuovo Test.']]);}
   else if(view==='di'){k='DIZIONARIO';t='Voci bibliche';p='Scorri per lettera o cerca una voce';s=st([[DI.length,'voci'],[new Set(DI.map(x=>x[1])).size,'lettere']]);}
   else if(evMode==='all'){const ys=EA.map(x=>x.y).filter(Number.isFinite);k='CRONOLOGIA COMPLETA';t='Tutta la storia';p='Dal '+yr(Math.min(...ys))+' al '+yr(Math.max(...ys));s=st([[EA.length,'eventi'],[nE(EA),'epoche']]);}
@@ -535,7 +603,7 @@ function pUri(id){if(PUC[id])return PUC[id];const c=PT[id]||'mans',hs=[...id].re
   let ri=hs%10;for(let t=0;t<10&&RF[ri]===BF[bgi(id)];t++)ri=(ri+1)%10;
   const o=Object.assign({s:c[0],a:c[1],b:c[2],h:c[3],robe:rb[ri],skin:sk[hs%5],hc:hc[hs%3],cloth:cl[hs%4],band:bd[hs%4],v:hs>>>2,nobg:1},PX[id]||{});
   return PUC[id]='data:image/svg+xml;utf8,'+encodeURIComponent(portrait(o));}
-const thumbP=(k,id,chip)=>`<div class="th pt" style="background-image:url('${pUri(id)}'),${pBg(id)}">${chip?`<span class="dchip">${chip}</span>`:''}</div>`;
+const thumbP=()=>'<div class="th std std-pe" aria-hidden="true"></div>';
 /* ===== scene illustrate degli eventi: SVG generati dal codice, stesso stile dei ritratti (nessuna immagine esterna) ===== */
 const SKY={dawn:['#f2b66b','#fbe6bd'],day:['#6aa3d9','#d9ecf6'],dusk:['#c9553f','#f6b56b'],night:['#121838','#3d4d88'],storm:['#262a39','#6b7187'],gold:['#d6a93d','#f7e6a6'],blood:['#3f161b','#b0402f'],ash:['#8a7a66','#d9cdb2'],holy:['#2f4bd1','#b3c4ff'],green:['#5fa07c','#e1f1d2']};
 const SKYN={night:1,storm:1,blood:1,holy:0};
@@ -795,8 +863,8 @@ function sceneDraw(name,sk,land,mo,nf,key){
  return SCC[key]='data:image/svg+xml;utf8,'+encodeURIComponent(s);
 }
 
-const thumbS=(name,era,chip)=>`<div class="th sc" style="background-image:url('${sceneUri(name,era)}')">${chip?`<span class="dchip">${chip}</span>`:''}</div>`;
-const sbig=(name,era)=>`<div class="pbig sc" style="background-image:url('${sceneUri(name,era)}')"></div>`;
+const thumbS=()=>'<div class="th std std-ev" aria-hidden="true"></div>';
+const sbig=()=>'';
 const BW=Object.fromEntries(`GEN=Book of Genesis
 EXO=Book of Exodus
 LEV=Book of Leviticus
@@ -903,7 +971,6 @@ function draw(q){lastPid='';
   }
   main.innerHTML=(html&&!n?topBlock():'')+(html||'<div class="none">Nessun risultato.</div>');
   updTr();if(TR.on&&view==='ev'&&evMode==='all'&&EA)trTitles();
-  drawTl();
 }
 function drawChips(){
   let h='';const era=l=>ERAS.filter(e=>new Set(l.map(x=>x.e)).has(e[0])).map(e=>`<button class="chip" data-e="${e[0]}">${e[1]}</button>`).join('');
@@ -944,13 +1011,13 @@ async function showDict(c){
   catch(e){if(curCard===c)m.innerHTML='<p>Non riesco a caricare la voce. Controlla la connessione.</p>';return;}
   if(curCard!==c)return;
   const role=(on)=>{const ro=$('#pb .role');if(ro&&curCard===c)ro.textContent=on?'Voce del dizionario · traduzione automatica dall’inglese':'Voce del dizionario · testo originale in inglese';};
-  m.innerHTML=dmap(c)+html;role(false);
+  m.innerHTML=dbox(html)+dmap(c);role(false);
   if(!TR.on)return;
   m.insertAdjacentHTML('afterbegin','<div class="trnote tring">Traduzione in corso…</div>');
   try{const r=await trDict(c.dataset.l+':'+c.dataset.k,html);
     if(curCard!==c||!TR.on)return;
     const bad=r.tot&&r.fail>=r.tot,note=bad?'Traduzione non disponibile: mostro il testo originale. <button type="button" class="rel" id="trretry">Riprova</button>':r.fail?'Traduzione automatica dall’inglese: alcune parti sono rimaste in originale. <button type="button" class="rel" id="trretry">Riprova</button>':'Traduzione automatica dall’inglese';
-    m.innerHTML='<div class="trnote">'+note+'</div>'+dmap(c)+r.h;role(!bad&&!r.fail);
+    m.innerHTML='<div class="trnote">'+note+'</div>'+dbox(r.h)+dmap(c);role(!bad&&!r.fail);
     const rb=m.querySelector('#trretry');if(rb)rb.onclick=()=>showDict(c);}
   catch(e){if(curCard===c){const n=m.querySelector('.trnote');if(n){n.classList.remove('tring');n.innerHTML='Traduzione non disponibile: mostro il testo originale. <button type="button" class="rel" id="trretry">Riprova</button>';const rb=n.querySelector('#trretry');if(rb)rb.onclick=()=>showDict(c);}}}
 }
@@ -960,7 +1027,7 @@ async function loadPeople(){
   catch(e){peState='err';return false;}
 }
 async function setView(v){
-  closePanel();closeInfo();view=v;document.body.dataset.view=v;$('#q').value='';peState='';$('#q').placeholder=VP[v];
+  closePanel();closeInfo();if(mqD.matches){$('#pb').innerHTML='';$('#phl').textContent='';$('#ptr').hidden=true;document.querySelectorAll('.ev.sel').forEach(c=>c.classList.remove('sel'));}view=v;document.body.dataset.view=v;$('#q').value='';peState='';$('#q').placeholder=VP[v];
   document.querySelectorAll('#seg button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   try{history.replaceState(null,'',({pe:'#personaggi',bk:'#libri',di:'#dizionario'})[v]||(evMode==='all'?'#cronologia':location.pathname+location.search));}catch(e){}
   drawChips();draw();scrollTo(0,0);
@@ -1014,7 +1081,8 @@ const MAPU='../mappa/index.html?back=storia';
 const plk=x=>(x.l&&x.l.length)?`<p>Luoghi: ${x.l.map(n=>x.lm&&x.lm[n]?`<a class="plc" href="${MAPU}#p=${x.lm[n]}">${esc(n)}</a>`:esc(n)).join(', ')}</p>`:'';
 const mapLink=x=>{const i=x.lm&&x.l&&x.l.map(n=>x.lm[n]).find(Boolean);return `<a href="${MAPU}${i?'#p='+i:''}">Sulla mappa</a>`;};
 let DPL=null;async function loadDP(){if(DPL)return;try{const r=await fetch('data/dictplaces.json');DPL=r.ok?await r.json():{};}catch(e){DPL={};}}
-const dmap=c=>{const h=c.querySelector('h3'),i=DPL&&h&&DPL[h.textContent.trim()];return i?`<div class="acts" style="margin:0 0 10px"><a href="${MAPU}#p=${i}">Vedi sulla mappa</a></div>`:'';};
+const dmap=c=>{const h=c.querySelector('h3'),i=DPL&&h&&DPL[h.textContent.trim()];return i?`<div class="cta"><a href="${MAPU}#p=${i}">Sulla mappa</a></div>`:'';};
+const dbox=h=>`<div class="verse dtx"><small>La voce</small>${h}</div>`;
 /* approfondimenti: contesto, passo del testo e collegamenti incrociati */
 const ctxEra=id=>{const e=ERAS.find(x=>x[0]===id);return e?`<div class="ext"><b>Il periodo: ${e[1]}</b><p>${e[2]}. ${e[3]}</p></div>`:'';};
 async function passage(a,n){const m=/^(\w+)-(\d+)-(\d+)$/.exec(a||'');if(!m)return'';const k=m[1].toUpperCase(),c=+m[2],v=+m[3];
@@ -1057,10 +1125,10 @@ function panelHtml(c){
     const by=Object.fromEntries(PE.map(q=>[q.id,q])),nf=Object.values(p.f||{}).reduce((a,v)=>a+v.length,0);
     const fam=REL.filter(([k])=>p.f&&p.f[k]).map(([k,l])=>`<div class="fr"><span>${l}</span><div class="chs">${p.f[k].map(t=>by[t]?`<button class="rel" data-id="${t}">${by[t].n}</button>`:'').join('')}</div></div>`).join('');
     const links=(p.k||[]).concat(p.p?[p.p]:[]).map((r,i,a)=>['../index.html#'+r[1],(p.p&&i===a.length-1?'Prima menzione ':'Leggi ')+r[0]]);
-    return {t:'pe',h:ebH(eraName(p.e),'')+`<div class="hd"><div class="av" style="background-image:url('${pUri(p.id)}'),${pBg(p.id)}"></div><div><h3>${p.n}</h3><div class="role">${p.r}</div></div></div><div class="more">${statsH([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]))}<p class="pbody">${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam||p.d?`<div class="grp">${p.d?`<div class="fr"><span>Date</span><b>${esc(p.d)}</b></div>`:''}${fam}</div>`:''}<div id="s-top"></div><div id="s-ev">${EA?'':`<div class="ext"><div class="skb">${skL(44,100,86,92)}</div></div>`}</div>${secH('Dove è citato','<div class="occs" data-id="'+p.id+'"></div>')}${ctaH(links)}</div>`};}
+    return {t:'pe',h:ebH(eraName(p.e),'')+`<div class="hd"><div class="av std std-pe" aria-hidden="true"></div><div><h3>${p.n}</h3><div class="role">${p.r}</div></div></div><div class="more">${statsH([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]))}<p class="pbody">${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam||p.d?`<div class="grp">${p.d?`<div class="fr"><span>Date</span><b>${esc(p.d)}</b></div>`:''}${fam}</div>`:''}<div id="s-top"></div><div id="s-ev">${EA?'':`<div class="ext"><div class="skb">${skL(44,100,86,92)}</div></div>`}</div>${secH('Dove è citato','<div class="occs" data-id="'+p.id+'"></div>')}${ctaH(links)}</div>`};}
   if(d.b&&BK){const b=BK.find(q=>q.id===d.b);if(!b)return null;const ty=TY[b.id];
-    return {t:'bk',h:ebH(b.t==1?'Antico Testamento':'Nuovo Testamento',pillH(b.c))+`<h3>${b.n}</h3><div class="role">${b.a}</div><div class="more"><div class="pbig sc" style="background-image:url('${bookUri(b.id)}')"></div>${statsH([[b.cap,'capitoli'],[b.ver.toLocaleString('it-IT'),'versetti'],[(BK.indexOf(b)+1)+'°','libro']])}<div class="grp"><div class="fr"><span>Tradizione</span><b>circa ${Math.abs(ty)} ${ty<0?'a.C.':'d.C.'}</b></div><div class="fr"><span>Studiosi</span><b>${b.d}</b></div></div>${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}${ctaH([['../index.html#'+b.id.toLowerCase()+'-1-1','Leggi '+b.n]])}</div>`};}
-  if(d.k!==undefined){return {t:'dict',h:ebH('Lettera '+esc(d.l),'<span class="src">Easton, 1897</span>')+`<h3>${c.querySelector('h3').innerHTML}</h3><p class="role">Voce del dizionario · testo originale in inglese</p><div class="more"></div>`};}
+    return {t:'bk',h:ebH(b.t==1?'Antico Testamento':'Nuovo Testamento',pillH(b.c))+`<h3>${b.n}</h3><div class="role">${b.a}</div><div class="more">${statsH([[b.cap,'capitoli'],[b.ver.toLocaleString('it-IT'),'versetti'],[(BK.indexOf(b)+1)+'°','libro']])}<div class="grp"><div class="fr"><span>Tradizione</span><b>circa ${Math.abs(ty)} ${ty<0?'a.C.':'d.C.'}</b></div><div class="fr"><span>Studiosi</span><b>${b.d}</b></div></div>${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}${ctaH([['../index.html#'+b.id.toLowerCase()+'-1-1','Leggi '+b.n]])}</div>`};}
+  if(d.k!==undefined){return {t:'dict',h:ebH('Lettera '+esc(d.l),'<span class="pill n">Easton, 1897</span>')+`<h3>${c.querySelector('h3').innerHTML}</h3><p class="role">Voce del dizionario · testo originale in inglese</p><div class="more"></div>`};}
   return null;}
 /* pannello dettaglio */
 let curCard=null;
@@ -1238,33 +1306,16 @@ $('#infbd').onclick=closeInfo;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo();});
 addEventListener('scroll',()=>{if(document.body.classList.contains('i-open'))closeInfo();},{passive:true});
 let spyLock=0;
-const hdrH=()=>document.querySelector('header').getBoundingClientRect().height+(document.getElementById('tlbar')?document.getElementById('tlbar').offsetHeight:0);
+const hdrH=()=>document.querySelector('header').getBoundingClientRect().height;
 function markEra(cur){document.querySelectorAll('.chip[data-e]').forEach(c=>{const on=c.dataset.e===cur,was=c.classList.contains('on');c.classList.toggle('on',on);
   if(on&&!was){const sd=$('#side');
     if(mqD.matches&&sd&&sd.contains(c)){sd.scrollTo({top:c.offsetTop-sd.clientHeight/2,behavior:'smooth'});}
-    else{const ch=$('#chips');ch.scrollTo({left:c.offsetLeft-(ch.clientWidth-c.offsetWidth)/2,behavior:'smooth'});}}});tlMark(cur);}
-/* ===== computer e iPad: colonna sinistra e linea del tempo ===== */
+    else{const ch=$('#chips');ch.scrollTo({left:c.offsetLeft-(ch.clientWidth-c.offsetWidth)/2,behavior:'smooth'});}}});}
+/* ===== computer e iPad: filtri nell’isola sinistra ===== */
 function placeNav(){
-  const side=$('#side'),seg=$('#seg'),chips=$('#chips');
-  if(mqD.matches){if(!side.contains(seg)){side.append(seg,chips);}}
-  else if(side.contains(seg)){$('header').append(chips);document.body.insertBefore(seg,$('#bd'));}
-  drawTl();
-}
-function drawTl(){
-  const old=document.getElementById('tlbar');if(old)old.remove();
-  if(!mqD.matches||(view!=='ev'&&view!=='pe'))return;
-  const secs=[...document.querySelectorAll('main .era')].map(e=>e.id.slice(2)).filter(id=>SH[id]);
-  if(secs.length<2)return;
-  const n=secs.length,bar=document.createElement('div');bar.id='tlbar';
-  bar.innerHTML='<div class="trk"><div class="fill"></div>'+secs.map((id,i)=>`<button type="button" class="td" data-e="${id}" style="left:${i/(n-1)*100}%" title="${esc((ERAS.find(e=>e[0]===id)||[])[1]||'')}"><i></i><span>${SH[id][1]}</span></button>`).join('')+'</div>';
-  bar.addEventListener('click',e=>{const b=e.target.closest('.td');if(b)goEra(b.dataset.e);});
-  main.prepend(bar);tlMark(secs[0]);
-}
-function tlMark(cur){
-  const bar=document.getElementById('tlbar');if(!bar)return;
-  const ds=[...bar.querySelectorAll('.td')];let k=ds.findIndex(d=>d.dataset.e===cur);
-  ds.forEach((d,i)=>{d.classList.toggle('on',i===k);d.classList.toggle('pass',k>=0&&i<k);});
-  bar.querySelector('.fill').style.width=(k<0?0:k/(ds.length-1)*100)+'%';
+  const side=$('#side'),chips=$('#chips'),seg=$('#seg');
+  if(mqD.matches){side.append(chips);$('.top').append(seg);}
+  else if(side.contains(chips)){$('header').append(chips);document.body.insertBefore(seg,$('#bd'));}
 }
 mqD.addEventListener('change',placeNav);
 function goEra(id){const t=document.getElementById('e-'+id);if(!t)return;spyLock=Date.now()+900;markEra(id);
@@ -1277,5 +1328,6 @@ addEventListener('scroll',()=>{
   markEra(cur);},{passive:true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
+<script src="../segpill.js"></script>
 </body>
 </html>

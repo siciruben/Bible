@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bibbia</title>
-<meta name="theme-color" id="tc" content="#1f1e1d">
+<meta name="theme-color" id="tc" content="#1c1c1e">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
-if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='custom'&&s.cu&&s.cu.bg){d.style.setProperty('--bg',s.cu.bg);d.style.setProperty('--ink',s.cu.ink||'#1f1e1d');}})();</script>
+var p=s.pal;if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
+else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bibbia">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAC00lEQVR42u2Wu08UURTGzzn3MbOzD1kwrgFh1UQBQRNjlESNNkTjs7A0sTD2xn/DRhJ7K21MsLI2EgtjIkR8RQ0PIyiIOwq7wu7sPO6xQIgxuyOPUMkpZ4rfvfd85/sO5ttaYSOLYINrE/AfAGTMP0RAwJrfAYAZDPPaAQhQDSI/MoS/GYaZGRgYAAFYCXK04n8xZJ2zYyUIr/V0HN2VK3o+AjCAo6QSZBgKC5WJH/NDk4XByYIWhIgxANGwZUvN4xOiO+/N/CxfPrTnQHNjRy77Znr2+WTBD6PevS2nOnac78o3Je0n49NiDQAAEIhuuTrqFs92tSWUZIC+gdd3nr0fGJ368G2ut72lEkQ9+W2DnwtjbsmSglfbAwawJGkhJREhEmLG1ltTVlLridn5YsXP2DowpjmTDJlx8RFXK9O/dMLAzBBEkUDUQiACM4y7JUUU0+mVzgECeEFU8oKyH57ubM062lGyf3h8eOq7o2WMXuWKphGx7IfXT3RfObwn61j7cll3wbv/Yqxv4BUAIAhe26D98VYsBQ1/+f56+oetRHPGOdeVv9i982DL1lsDr15+cR2t6l1iZQAAS9Ljkan+l2ONjv2zGrz9OnvzQk8ulbh96djlu49mSmUlRc2hW2kPmCFlqaaknXWsXDrx9OPXqVK5VPW3pe3ju7eXg5Bw3WbHzMZwZAwAIGAYGUEUGdCC1uimix6wfO2QOTTMDCXPb3CsRscKIwPA72bmlKir1DizKwdhQhEtYVJaZWytpWjLpm6c3J91LES8NzgyNFmIUSrW3CoWze7qkfYzna3NDUlFhIjVIPTCKGJOW1oSjhSKD99+ejA8LggJsZ5Ssd7aYpjz2XTKUgt+gACIKAVJQklUDSN3wSvMe5UgTFuqvk3EPpFAHHWLhnk5DxbDgAEIUBBqQVZCR/8KnTizs5WomWjLvhQZXldkLuXX5tqyCYivX06LRWUWqiSuAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFPklEQVR42r2X22tcVRTGf3vvc5lMJplMW5s2aZIqvSaxUIopXrAv0eIdRKQURIr2VX0p9g/QhyJaFHxSESmIlipIQShajEVUtKXp1WrTiI1Nms40bSbJZC7nnO3D7JNMJjOTqYgbDnM5+6xvnW+vy7dEV2cHVZYAFOCZ36uAx4FHgC1AO9Bs7qWBa8BZ4Bvga+C6uWcBPqArglRxQAKB+d4NvAo8A7RS3xoHvgLeBS5WsDm3VEs8vug/s9EF3gA+AfqAmPk/MOxQ8hm+XQjQBGwD9gKNwA+GSVXOhKwA7gMbgBPAfsAxD2uzXxlgUXZc4ZFJs9czz+43tjYY26qaAyF4N/C9eeuCMWaVAS61hHlGGxt9xmZ3uROy5NMH1gHfmoDzAPsOgSs5Yhtbq4ztdQZLhsAhfS5wGFhtHrD475ZlbK42GG6Iq1ri8ZD6N4HnDGX2gtcQIIVAVLmkFMX7iMq5Ns9ywaSvbdJVia7ODgGsBy4Yr2Qp7QLIeT55P0CK+dMItEZr0GizS2MrSdSx0bqqG9pkigZ6gMthoOwroWkeXAhmCx4vbd/EA3e3MpnNGyiI2ha2kgQakjOzXJ2Y5tRIkpMjSRwlEUJUi4kwqPcBe1VLPH4X8D7QUJ5egiL1qeks41MZdm9bz5a2ZWxqTXB+7Ba/jiTJez79G9p5dNManuzpYnljhBPDYyghagWmANYCH6uWeHwXsMtQIxdVJSFIZXIMpSZ5vKeTBttCAwcHzvHRz5cYGBrl9xu36d/YzmzBZ3vXSk7+neRKKo1rqUoxIQxWFLhkATsNLbraobmWxFEWlpRIUQy45ojDiphLo+Nw9dY0k7N5miMOhSCgrbkRT2uEqGZ1Dm+nBHorVLaFu3Ux6BZaKAZhwfdRQuAohRDFvcOpNLaUVI/FObxeCXSU1fW6qku24JPOFsjkPXZu7iARdYjaFkcGhxkcvUnUsRY5XWYCoMMyjaNuB6QQZPIerzzcywv3rScRdeluTZCayfL56SscHDhrjKlaNSHEarrjaqe1xlKSwWs3OTc2QcRWtDVHeaKni6d717K1fQXvDJzlzLUUUceuxcJciZwyLOh6WAiD8rvLoxw5c4Vl0QhTuQIXrt/iwFPbaY018N6zD7L70HHG0xlsS1UqTCHWlARGynp6HSxAzLVZ3hghEXVpbWrgxz+vM5rOkM7lWdkU4aF7VpEpeEhR9T0ARiRwvlYa1jqKIND4QWAOVeD5AUpK/AAcJZciUgPnJXBsqTQMy2qph57WeEExFdPZPC1Rl2VRF88vlvrfxm9jq6qpGOIdk8BRYKJEySzaOVvw8IL5ZqSBmGPTHHFwLEVnIsZrO+4lEXVZEYtweHCYUyPJaqkYKqsJ4GgoSj8AXi7XAWEz2tO3kcc2d9DW0ogti40mV/DIej6+1jS5DpYUXE5OcvTCX3wxOIwyLboCASHGh8DeJdtxoDVdiSZirs1MvlDkTggsJbGkwJKSnOeTmsmSnM4yW/Bocm2qVOGK7VgCfwBvA6+XCxIlBEOpSQKtF+iBUAsU+RQoKXCUxG1w8ANdLaJDmXfAYM4JEmlo+QnYuvgoilFeO6w1S9Sc0OZp4H7zO5AlKZEDngfGSsTJgmZU66oTfMxg5EJcWTJQKGAI6DdjlVUiy//tCmW5ZWz2G4xw+FkgQEK9fhHYAfxSIsu9O3REl8g729jaYWyHIrjiaKbNhhRwyHjeV+JIvaOZNFceeAt4EbhRDl5tNgwLhQccB740DqwxTUvWGM3Ce+PAp8Ae4LOSQSSodzr+38bzfwDoFwjKWRD+vAAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAARE0lEQVR42u2da2wdx3XHz5mZfd0nKZF6kjJt60HBiiNX8Suw07iuG7togAItUqAtjMZtPxRNPzRGPzYf+kCCtA1qwDDQIECLNmjqtEGbJk0NJ5ZrWYkM27Iky7IkS9SbD5G64uM+d3dmTj8sSVEWJXGvGFt7eX4iJPGS94q4+9OZM7O7/8E7NvUDw7SL4LeAYYEYFohhgRgWiGFYIIYFYlgghgViGBaIYYEYFohhgRiGBWJYIIYFYlgghmGBGBaIYYEYFohhgRiGBWJYIIYFYlgghmGBGBaIYYEYFohhWCCGBWJYIIYFYhgWiGGBGBaIYYEYFohhWCCGBWJYIIYFYhgWiGGBGBaIYYEYhgViWCCGBWJYIIZhgZhlRGXGdMSP/WegBb8Ru5MhgSxRM9Yf0z+OCAAICIAAiIgICCgEyuQrCABAiVJExALdhvbkHLVz4+qP/tgggCXShrS1sbHaUmRsbExsbDM2jUgbIiIiAInoSKEESiEQgQhoZch0uwskEFvabO3Nf/O3ftF+HEeECOZ+gSEKYxNqExlTC+PpZnSpHl6sNi5M18dmGqMzjYlaqxpG2pCSwldSSSQC29EiZWMII4DI2I/rSOCCGUfOVXlPCUSBKAUKnG3NWtrUIz0+0zw7WT0+PvXWufHjE9NTzciRInCkADQdqlFmmmhrKREIEZLWAz8Ojy0R2AU9z1xXLRB9Je/qKQ6u7Xpye38j1qcr1deHRnefGD56cSoytuAqROy8apQNgRCxK3AtkSWwZGND2loisgRzSn1EQuFcRcL5wjT3pyEy2ja1AQIhcEtv+Z513b/7qS3vjlRePHjq1RPD2lLeVcZ2lEOyq1y+zQcvgRhqM3Rp+oOJ6Yu1Ri3URBS4yndUzlU5VzlSzNaGtjCWiOB6H3Ml5uaCJnO0ZHRDgNjYVmwQcWB16cnB/l39Pacr1dOXq76jsIMEwjs29WdiIlaPdHKEAkeWfbcr524o5fu68hvL+fWl3LY1Xb2FwBBh+oqS9xyBCIus7CARGSJLZCxpYzURpl+RSszOe04Ym2/+7Oi33jjqKikQOmM0y4ZAACAFJq3H7OG01ljSlpTEZqT/+JF7/uzxndOtSKY5uogQa/v6qbFmrIXADylEAEpgOXBLnrs67/Xkg6LnEFA90pYorUaGSCKWffc775z8q5f3O1JiRziUmSZ6YeugJCqpEAARpECidjqgZPGmGZuv/uTAyHTdVeLaw4mInhSukr6SG8v5u1YXH717/Wc3byh4Ti2MUzkkEYmg0gh/e9fmVmy+9sqBvOt0wIK2yuIPTTT/W/Jp+4cBEboCtxnrRQUCAEtARI1Yv39x8uBI5b+PnN2+tvsPHx58cvumahgvnOQv5d9SiJV6+HsPbD11eeZf95/sCtys99R8MhWMpRt8JHZKxMBRXYGbd51j41N/+p/7nnvtsK9kGxVEINYi/aVHdmztLbdigxnvqFmgFCtAxlJyXqXgOc/tOfzttz8o+k7aEoIIkbG9Bf+LD26LtEFAFmhlYYmIqCvwnn/9yLsjlZyr0q4gKIG1KH5s84Yta8otne0ixAK1WZCUwGoY//vBU8kqVFq0odUF/9E714exEVk2iAVqtw5Zyrvq1RMjQ5dmfCXTNvKIYCw9MLDGVSLT5zdYoPaLkCPERK355tlxT8m0cykEjI0dWFUs+66xhCzQSgQBAE5cmsK2nqstdQfe+lIuNhYzO4qxQLdQhAikEKcr1Uask4XyVO4ZawueUw68TC8FsUC3NIpJgVONKIwNIrZhASLkHJnplUQW6JYUQoBGrDW138T4jkpehwVaiSVIIDZiHWkjFj2dvwTqUQyAxAKt0DYawRJFbXXBCBhpO9OKBS8kruQ2SAAqgWmXcghACGhp3Yg1LySuaIOkQEcIAkp3UotICTHZCMerTUeK7N4CxALd0gBmiQqe41znUpAbYAlcKY9dnLrcaCkhuAdakf4AGEvdOc9XyqafiAmEQyMVbSyfTF25HbS2dkMpl0t/r4USONOK9p+fcJXM9IWtLNCtsqW3nLaCGEs5V71+auzI2GTgKD6ZukKxlnxHfmL9Km0p1TAkEGNjv3tgqAPeBBao3TcOMdTmzlWl7Wu7W2mm4sZS0Xd2nxh+69xE3nWyfq8qC9R+A9TS5nODfeXA1UtugIjIVXJ0pvGNVw9LgR1wZxgL1Gb5acXmrtWl39h5VyNaavkhAAIIHPm3uw+enaz6juyABBgWKDVSoCEbGfvlz97bm/cju6R5OAGQpe7A+9a+oz96/3xyHVkHvBuKhVjqmJXEkwHUI+0I8RdPfeqXt/VVw3gp98ImjU45cP/hZ+9/4//ezbuqY2I6WCCQApVAef3zWUmUi7Y2jDQADK7tevaxTz5617rpVrSUwctY8pQMHPnCT48899rhgutAp9wYzwIBEUw1oko9dJ1rTkcQAIKcy5JanfM395V+bccdT2ztCxw51YxufBUiAVhLQmA5cEem68+9dvgHR84WXAcAOikkaEULZIk8JX7/4cFaGC9agaTAgusErurJ+3f3lNYVA1fJehjXo+tew0oASWyiklgM3FCbH7539u/3HD4/WSv5LgdMdVRPQwSeI//g4UGBuFi6CwCBBUoiQSJjQ22b2iQJQNd7TUcKV0olcbIRfv/wme8dOrX//ISUohy4HRYtxRXoyhBGN8tImA9Bkzf8Rm1pvFYfujRzcLiy59ToiYlpJUTBd8lSR9rDAs2OU8sgIoASWKm3Xj5+4a1zE6crM41Iu1KE2k41Qk9JVwoh0HZc+C8LtGwDorHUWwieeXDwmQcHY2srtdbZydqRsctHxyaPXZwamWm0QuMr6St5K4F8LNDt2EovfbyDG2Z6GiIT6yRQsbcQbCznH717nTFUabSGLs3sPTX24+MXzlyuORKTSAZOKOuEypF3FSLSDS5JnY1lnV1ITBrqyFhrSVyt0pWtDwBiYyNjiAAR8q5z/6Y1Dw+sffr+ra+dHPnOgZPvjU4GjvKkyHp+9MoVKIm4q0fxV/737Uq9dYOQDVcKX8mi73YHbm8xWF/KDXQXN5TzgadCrVva4GIhrkmhSuQzRPUoJoKC53zhvrt/ZbD/B0fO/NObH1yYqpfSJwyxQLdN+UHQlt46Nz483XBvcl0zJevRROQpWfbdzb3lTw+sfWzLxi1rypE2rdjcoBmfNQzBEE01IyXw6fu3Pr6l76s/OfDSsfMlL8Nr07d7TvRNSa7L2dXf++k714U6XdZO8twfvX8+MjbnKldKT133w1fSd2TgKClEZMy5ydpPT1986dj5U5dmNveW1pXzrSUk/SQpwQTQiHTRd5/a3u9Kse/MRYFCZPO8Np+NB0u0lA9DV1ITJWLedboCN9L2e++efvrbr7509Fw5WOrVYQighIi0acbmS5/Z8eef26WtIcpk2B0L1Gb/lEQmCoTuwK1H+tn/2vfiO0OlNBdpCERAqNRbv7Nr85c/+8lGpLMY8sIC3apJ2pIjhe+ov3z5nd0fDKeK3UxKUaUefvHBbV+47+7pViSzdp8zC7Q8g6BERMSv7z5YqbfclKmJArER6T/5zI4tPaXMBf+yQMvmUM5RQ5dmXnxnKOcqm2Zmjgihsb15/5mHBiOTseBfFmjZMGQDR/3w/bMTtVba6NYk8/WJbX071q9qZipugQVavn6IwFPy3GTt7fPjgSPTnu0ylroC78nB/ihTNzuzQMtJEt6778w4LnqB0U06IQi1eWhgbcl3dHbWplmgZS5CSopjFydnL3FMJx9G2mzqLtzRXYy0ycqUngVaXoHIEWKs2phuhkqkLkKGqOg5m3tK2tqsHBgWaLnfUIGNyFxuhDJJnUpZwBCxr6tgCbIyFWOBlrUCAQiEyNipZiREe/njsL6c42n8iu6kjbWhMaJdBXOOTLY3ZIFWpD4Alkgbaid6HIEIHCkzdEKDBfp5OIQC29qIkwARYmMNT+NXcBtEAjFZiW6jjCBCKzYmZWIVC9RJM3lwpGg/OYog2cuXK9AKbYCIwJFY9Jw2clsRwRIMT9f4VMbKxRLlXNWd84wlaGc3e7owXUeeha3QCoQYW7uumCt4Ttp9CAlACjHTikamGk52osdZoOUVCLSxA6uKBS91D0REnpSnK9Wzk1VPZWbzAxZomTtoBNi5sQfShwARgaNw//mJeqQFrwOtTIy1XYF3X9/q2R3E0iAF1lrxKx8MO0Jk6B4xFmjZkIhNbe7duPrOVaUw5fUYSet9cLjy3uhkkKkERRZoeccw+PVPDDhK2Lae/R+HTsXWZOuQsEDLVH4EVsP4oYG1v7RlYzWMZJryYywVPef1odEfH79Q8JxsxS2wQMvxJiLGxuZd9exj98qUuxcmaYr1SD+/9wgBIPB9YSsMJTBJe/nKk7vuWb9q6cH187P3guf83auH3h2uZDE/mgUCxCSK5aqPmzwFIMn+RYCpZhQ48uuff/Dz9wxUU95amuxX949vHP+3lLdF30b/f7J97JMDiXgrl6BH2kbaiiRjKsmSmnu5RV83CVqItIm1zbnqqe39f/TIPVt7yzNpWp+k0qzK+//85vG/2X0o56qMxpWpjJWK5BAjEAERGaI41jNhFMa6PYME4sZyHgAISFsylpLUBDubxWGunU+5QgSu2ram8At9PY9v2bizr8cQzSxtz4P5wuMp4Uj5wt73nt/znu9IRMyoQHjHpv6s/KzaWm3JWGssKSFcJUqeu6YYlH33N3fe+cS2/vbu6YyMNdZaAm1sZEykbWhspE1kTHJpzoeGtILrrCkG64pBwXdiYxuRTkRcYuFBgKLvjlcbX3vl4P8cOVf0sr3zQTYqUJJe0JsPVue9/u5Cf1e+r6vQ31VYUwy6Arfku9rYVsp0qXl8JQHkfHTmbBbigk+v+WFAWxsbO9WIEFOoAwAFz7GWvn/4zAt7j5y9XC0HrrXZjtq83QVCxFCbgVWFv/7VB3oKflfgJcXfEmlrjSVtbS2MF00pXOqAkhxAmj99ddUBXTTAfjZ0/Gb98pVtDwQm5+f3nR77l7dPvHZy1JGi1BHZ9be9QACWKO86OzasCrUxluqRJtKwIMXyFqMI8MN/u6WXm5cGEBwhPEcpgdOtaM/J0RcPnNx7ekwbKngOAfB+YR8dhqgWxjS30DZ/hGn213LYc+1nCx7Aa2sSXalVBFe29lECHSGVFER0uREeGr70xtnxPUOjJyamjaW85/gKOmnLlWwIJBHL6be6oVnFFtj24Ueu8gCuGsCuGs9o7iYLnOuXUYBEIYVIoqIRgSw0Yz3Tikem62cuV/efnzgwXDk/WWtp40rhOyqpph22ZcbtLhABCMR6FO89NZZOIIRkWx0BgIgCEWcfSVZ3UCAIRJx7ZP5LH/p+JYQQKBGkEEkssNHWkI2NrYZxtRVPt8LxWmt0ujE20xivNS9M1SebYT2MCcBV0lPCd2Sy309H7raSjWm8JWppk3ZsSpYBxcIp1Zwf84+IBV9a5JtnVyln150B0JJNVom0oUasG5EOtSGgpJ9RAh0plBDJpM4SdKg2WRvCBGKy118bBQyu7pNmNzqZnXPRNcPZgmddGb+SsYxgbq6X9GEi6Xg8Z77xJpod7AzdWmvGAv08itAyzuxmLVi0h8Zr+2a8vplzNWZl6JJhgZa9tUrztZVqx1IGB34LGBaIYYEYFohhgRiGBWJYIIYFYlgghmGBGBaIYYEYFohhWCCGBWJYIIYFYhgWiGGBGBaIYYEYFohhWCCGBWJYIIYFYhgWiGGBGBaIYYEYhgViWCCGBWJYIIZhgRgWiGGBGBaIYYEYhgViWCCGBWJYIIZhgRgWiGGBGBaIYVgghgVibk/+H1RtuXjCCq0YAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
@@ -29,15 +30,15 @@ if(t!=='light'&&t!=='dark'&&t!=='pergamena'&&t!=='custom')t=matchMedia('(prefers
   --hl-yellow:rgba(255,204,0,.38); --hl-green:rgba(52,199,89,.30); --hl-blue:rgba(10,132,255,.26); --hl-pink:rgba(255,55,95,.24);
 }
 :root,:root[data-theme="light"]{
-  --bg:#faf9f5; --bg2:#f1efe8; --card:#ffffff; --ink:#1f1e1d; --ink2:#6a675f; --ink3:#9d998f;
-  --line:rgba(31,30,29,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09); --sel:rgba(217,119,87,.20);
-  --gfill:rgba(31,30,29,.04); --gline:rgba(31,30,29,.10); --glass:rgba(250,249,245,.72); --shadow:0 14px 44px rgba(31,30,29,.16); color-scheme:light;
+  --bg:#f7f7f8; --bg2:#eeeef0; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --ink3:#9a9a9f;
+  --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09); --sel:rgba(217,119,87,.20);
+  --gfill:rgba(0,0,0,.04); --gline:rgba(0,0,0,.10); --glass:rgba(247,247,248,.72); --shadow:0 14px 44px rgba(0,0,0,.16); color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#1f1e1d; --bg2:#262624; --card:#2d2c2a; --ink:#f3f0e8; --ink2:#aaa69c; --ink3:#77736b;
-  --line:rgba(243,240,232,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15); --sel:rgba(224,139,107,.24);
+  --bg:#1c1c1e; --bg2:#242426; --card:#2c2c2e; --ink:#f7f7f8; --ink2:#a1a1a6; --ink3:#737378;
+  --line:rgba(255,255,255,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15); --sel:rgba(224,139,107,.24);
   --hl-yellow:rgba(255,214,10,.30); --hl-green:rgba(48,209,88,.28); --hl-blue:rgba(10,132,255,.34); --hl-pink:rgba(255,69,58,.30);
-  --gfill:rgba(255,255,255,.055); --gline:rgba(255,255,255,.12); --glass:rgba(31,30,29,.66); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
+  --gfill:rgba(255,255,255,.055); --gline:rgba(255,255,255,.12); --glass:rgba(0,0,0,.66); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
 }
 :root[data-theme="pergamena"]{
   --bg:#f2e8d2; --bg2:#e9dcc0; --card:#f8f0dc; --ink:#3b2e1d; --ink2:#7b684a; --ink3:#a8956f;
@@ -52,6 +53,10 @@ input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable=""],[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Selezione libera: il testo biblico si seleziona trascinando, come su una pagina web */
+#chapter,#chapter .v,#chapter .vn{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#chapter .v{cursor:text}
+#chapter ::selection{background:var(--accent-soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -158,7 +163,7 @@ input,textarea,select,[contenteditable=""],[contenteditable="true"]{-webkit-user
 .word-layout .layout-label{font-size:12px;color:var(--ink2);font-weight:600}
 .word-layout .seg{width:auto;display:flex}
 .word-layout .seg button{font-size:12px;padding:5px 9px}
-@media(max-width:760px){#multiCopyToggle,#mapbtn{display:none}.words{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;direction:ltr!important;unicode-bidi:isolate;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.words .w{flex:0 0 auto;direction:ltr!important;unicode-bidi:isolate;scroll-snap-align:start}.word-layout{display:none!important}}
+@media(max-width:760px){#mapbtn,#stobtn{display:none}.words{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;direction:ltr!important;unicode-bidi:isolate;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.words .w{flex:0 0 auto;direction:ltr!important;unicode-bidi:isolate;scroll-snap-align:start}.word-layout{display:none!important}}
 
 .w{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px;max-width:140px;padding:10px 8px 8px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;text-align:center;transition:transform .12s,box-shadow .12s}
 .w:hover,.w.word-hover{box-shadow:0 0 0 2px var(--accent) inset}
@@ -204,14 +209,6 @@ input,textarea,select,[contenteditable=""],[contenteditable="true"]{-webkit-user
 .sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent)}
 .sw.none{background:var(--card);color:var(--ink2);font-size:16px}
 textarea.note{width:100%;min-height:120px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;line-height:1.5}
-.multi-search-wrap{padding:2px 0 10px}
-.multi-ref-search{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px 0 42px;font:500 14px var(--ui);outline:none;box-shadow:0 1px 3px rgba(0,0,0,.04);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;background-size:18px}
-.multi-ref-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.multi-result-card{margin-top:2px;padding:16px 18px}
-.multi-result-card>.rf{font-size:13px;font-weight:700;margin-bottom:12px}
-.multi-result-text p{margin:0 0 9px;font-family:var(--serif);font-size:16px;line-height:1.6}
-.multi-result-text p:last-child{margin-bottom:0}
-.multi-gap{display:block;margin:8px 0;color:var(--ink3);font-family:var(--ui);font-size:12px;font-style:italic}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{padding:8px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px}
 .btn:hover{background:var(--accent);color:var(--accent-ink)}
@@ -312,7 +309,7 @@ body{font-feature-settings:"kern","liga";overscroll-behavior:none}
 .pop .vgroup:first-of-type{margin-top:0}
 /* ===== v11: traduzione in italiano delle versioni straniere (italiano sopra, originale in grigio sotto) ===== */
 .ibtn[hidden]{display:none!important}
-#trbtn[aria-pressed="true"],#multiCopyToggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#trbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .v.tv{display:block;margin:0 0 .6em}
 .tv-it{display:inline}
 .tv-it.tv-wait{display:inline-block;vertical-align:middle;width:min(78%,26em);height:.85em;border-radius:6px;background:var(--gfill);animation:tvPulse 1.1s ease-in-out infinite alternate}
@@ -346,7 +343,7 @@ body.home-on #prev,body.home-on #next,body.home-on #titlebtn{visibility:hidden}
 .hrn{font-family:var(--serif);font-weight:600;font-size:18px}
 .ex{font-family:var(--serif);font-size:14px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tabbar{display:none}
-@media (min-width:761px){.hbtns #home-ver,.hbtns #home-off,.hbtns #home-set{display:none}}
+@media (min-width:761px){.hbtns #home-sto,.hbtns #home-ver,.hbtns #home-off,.hbtns #home-set{display:none}}
 /* Home: con un pannello aperto il velo lascia passare il tocco, cosi' un altro pulsante in alto si attiva al primo tocco */
 body.home-on.pop-open .scrim{pointer-events:none}
 @media (max-width:760px){
@@ -581,21 +578,8 @@ html{background:var(--bg)}
 .ctext{white-space:pre-line}
 .cmore{margin-top:10px}
 #pop{max-height:calc(100vh - 100px);overflow-y:auto}
-#ffseg{max-height:210px;overflow-y:auto}
 #ffseg button{text-align:left;font-size:15px;padding:7px 10px}
-#thseg{grid-auto-flow:row;grid-template-columns:1fr 1fr}
-#cuwrap[hidden]{display:none}
-#cuwrap>label:first-child{margin-top:12px}
 #instwrap>label:first-child{margin-top:18px}
-.curow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
-.curow input[type=color]{-webkit-appearance:none;appearance:none;width:42px;height:28px;padding:0;border:1px solid var(--line);border-radius:7px;background:none;overflow:hidden;cursor:pointer}
-.curow input[type=color]::-webkit-color-swatch-wrapper{padding:0}
-.curow input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
-.curow input[type=color]::-moz-color-swatch{border:0;border-radius:6px}
-.cusave{display:flex;gap:6px}
-.cusave input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:6px 10px;font-size:14px}
-.cuitem{display:flex;gap:4px;margin-top:6px}
-.cuitem .btn:first-child{flex:1;text-align:left}
 .cauth .btn:disabled{opacity:.38;cursor:default}
 
 /* Correzione finestra Cerca su PC: centrata e separata dalla barra superiore.
@@ -756,6 +740,7 @@ html{background:var(--bg)}
 .v.flash[data-hl]{animation-name:verseflashline;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 /* ===== Blocco note (beta, solo desktop) ===== */
 #notesbtn{position:relative}
+#stobtn .stl{display:none}
 #notesbtn i{position:absolute;top:1px;right:-3px;font:700 8px/1 var(--ui);font-style:normal;background:var(--accent);color:var(--accent-ink);padding:2px 4px;border-radius:99px}
 @media(max-width:760px){#notesbtn,#nbov{display:none!important}}
 /* In orizzontale su telefono nascondi il simbolo del Blocco note */
@@ -1428,9 +1413,9 @@ body.home-on #navpill{visibility:hidden}
 #bar .pillb:hover{background:var(--accent-soft);color:var(--accent)}
 #bar .pillb[hidden]{display:none!important}
 #bar #verbtn .vabbr{box-shadow:none;padding:0;border-radius:0;font-size:12.5px;font-weight:600;letter-spacing:.05em}
-#bar #notesbtn{display:inline-flex;padding:0 14px 0 11px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent);font-size:13.5px}
+#bar #notesbtn{display:inline-flex;padding:0 14px 0 11px}
 #bar #notesbtn i{display:none}
-#bar #trbtn[aria-pressed="true"],#bar #multiCopyToggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#bar #trbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 #morebtn[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
 /* menu ⋯ */
 .pop.mpop{width:300px;padding:8px;background:var(--card)}
@@ -1447,8 +1432,8 @@ body.home-on #navpill{visibility:hidden}
 .msep[hidden]{display:none}
 /* computer e tablet: gli strumenti meno usati stanno nel menu ⋯ (in barra solo mentre sono attivi) */
 @media (min-width:761px){
-  #bar #trbtn,#bar #multiCopyToggle,#bar #offtop,#bar #inkbtn{display:none!important}
-  #bar #trbtn[aria-pressed="true"]:not([hidden]),#bar #multiCopyToggle[aria-pressed="true"]{display:inline-flex!important}
+  #bar #trbtn,#bar #offtop,#bar #inkbtn{display:none!important}
+  #bar #trbtn[aria-pressed="true"]:not([hidden]){display:inline-flex!important}
   body.ink-on #bar #inkbtn{display:grid!important}
 }
 /* telefono: pillola compatta a sinistra, le altre pillole scorrono in orizzontale */
@@ -1464,9 +1449,11 @@ body.home-on #navpill{visibility:hidden}
   .baract::-webkit-scrollbar{display:none}
   #bar .pillb{height:36px;padding:0 14px}
   #bar #notesbtn{display:inline-flex!important}
-  #bar #multiCopyToggle{display:none!important}
-  #bar #setbtn{width:36px;height:36px;flex:none;background:var(--bg2)}
-  #bar #verbtn{order:1}#bar #notesbtn{order:2}#bar #trbtn{order:3}#bar #offtop{order:4}#bar #setbtn{order:5}
+  #bar #setbtn{width:36px;height:36px;flex:none}
+  #bar #stobtn{display:inline-flex!important;order:3}
+  #bar #stobtn .stl{display:inline}
+  #bar #stobtn:hover{background:var(--accent-soft);color:var(--accent)}
+  #bar #verbtn{order:1}#bar #notesbtn{order:2}#bar #trbtn{order:4}#bar #offtop{order:5}#bar #setbtn{order:6}
 }
 /* ===== v21: barra in basso a isola (telefono): solo icone, la voce attiva si allarga in pillola ===== */
 @media (max-width:760px){
@@ -1493,7 +1480,7 @@ body.home-on #navpill{visibility:hidden}
   #bar .pillb{height:37px;padding:0 14px;font-size:13.5px}
   #bar .pillb svg{width:19px;height:19px}
   #bar #verbtn .vabbr{font-size:13px}
-  #bar #notesbtn{font-size:14px;padding:0 15px 0 12px}
+  #bar #notesbtn{padding:0 15px 0 12px}
   #bar #navpill{height:37px}
   #bar #navpill .ibtn{width:32px;height:33px}
   #bar #navpill .ibtn svg{width:18px;height:18px}
@@ -1510,7 +1497,6 @@ body.home-on #navpill{visibility:hidden}
   #bar .pillb{height:40px;padding:0 15px;font-size:14px}
   #bar .pillb svg{width:20px;height:20px}
   #bar #verbtn .vabbr{font-size:13.5px}
-  #bar #notesbtn{font-size:14.5px}
   #bar #setbtn{width:40px;height:40px}
   #bar #setbtn svg{width:21px;height:21px}
   #tabbar{height:64px;padding:0 8px}
@@ -1545,14 +1531,348 @@ body.home-on #navpill{visibility:hidden}
   .hm-tools .hm-tt{align-self:end}
   .hm-tools .hm-td{align-self:start}
 }
+/* logo B: stessa misura dei pulsanti della barra (38px su computer e tablet, 40px nella Home su telefono) */
+@media (min-width:761px){#bar .blogo{width:38px;height:38px}}
+@media (max-width:760px){.hlogo{width:40px;height:40px}}
+/* Note beta: stessi pulsanti a cerchio della barra del lettore */
+.nbtop{--pb-h:38px;--pb-on:color-mix(in srgb,var(--accent) 12%,var(--bg));gap:6px}
+.nbtop .ibtn{width:var(--pb-h);height:var(--pb-h);border-radius:999px;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.nbtop .ibtn svg{width:20px;height:20px}
+.nbtop .ibtn:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.nbtop .ibtn.on,.nbtop .ibtn[aria-pressed="true"],.nbtop .ibtn[aria-expanded="true"]{background:var(--pb-on);color:var(--accent)}
+@media (max-width:760px){
+  .nbtop{--pb-h:40px;gap:4px}
+  .nbtop .ibtn{background:var(--bg2)}
+  .nbtop .ibtn:hover:not(:disabled){background:var(--accent-soft)}
+  .nbtop .ibtn.on,.nbtop .ibtn[aria-pressed="true"],.nbtop .ibtn[aria-expanded="true"]{background:var(--pb-on)}
+  .nbtop .nbst{max-width:60px}
+}
+@media (max-width:940px) and (max-height:520px) and (orientation:landscape) and (hover:none){.nbtop{--pb-h:38px}}
+/* bollino rosso: nuovo aggiornamento disponibile */
+.upd{position:relative}
+.upd::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+#bar .pillb.upd::after{top:3px;right:3px}
+#mi-off.upd::after{top:50%;right:14px;margin-top:-4px;box-shadow:none}
+#appupdatehint.new{color:#d23a3f;font-weight:600}
+#appupdatehint.new::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#e5484d}
+/* ===== Menu a comparsa: stesso stile del menu dei tre puntini (Aspetto del testo, Versione, Offline, menu Note) ===== */
+.pop:not(#_){padding:8px;border-radius:22px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pop:not(#_) label,.pop:not(#_) .vgroup{display:block;margin:12px 0 4px;padding:0 12px;font:600 11px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pop:not(#_) label:first-child,.pop:not(#_) .vgroup:first-of-type{margin-top:6px}
+.pop:not(#_) .hint{margin:2px 0 6px;padding:0 12px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.pop:not(#_) input[type=range]{width:calc(100% - 24px);margin:2px 12px 6px}
+/* ===== pannello Aspetto del testo: sezioni ordinate e allineate ===== */
+/* ogni sezione (Dimensione, Barra, Carattere, Tema) e' separata da una linea sottile; il testo resta sempre sulla stessa colonna */
+/* pulsanti d'azione = righe del menu */
+.pop:not(#_) .rowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;margin:0;padding:0 12px;border-radius:12px;background:transparent;color:var(--ink);font:500 14.5px/1.3 var(--ui);text-align:left}
+.pop:not(#_) .rowbtn:hover:not(:disabled){background:var(--gfill)}
+.pop:not(#_) .rowbtn:disabled{opacity:.5}
+.pop:not(#_) .rowbtn::before{content:"";flex:none;width:20px;height:20px;background:var(--ink2);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+#offall,#offbtn,#offtr,#offor{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E")}
+#bkexp{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E")}
+#bkimp{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19h14'/%3E%3C/svg%3E")}
+#instbtn{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+#appupdatebtn{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5'/%3E%3C/svg%3E")}
+/* scelte (versione, carattere, tema) = righe con la spunta sulla voce attiva */
+.pop:not(#_) .seg{display:grid;grid-auto-flow:row;grid-auto-columns:auto;gap:2px;padding:0;background:none;box-shadow:none;border-radius:0}
+.pop:not(#_) .seg button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 12px;border-radius:12px;background:transparent;box-shadow:none;color:var(--ink);font:500 14.5px/1.3 var(--ui);text-align:left;white-space:normal}
+.pop:not(#_) .seg button:hover{background:var(--gfill)}
+.pop:not(#_) .seg button[aria-selected="true"],.pop:not(#_) .seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600;box-shadow:none}
+.pop:not(#_) .seg button[aria-selected="true"]::after{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:760px){
+  .pop:not(#_){padding:0 8px calc(16px + env(safe-area-inset-bottom))}
+  .pop:not(#_)::before{margin:0 -8px}
+}
+/* menu delle Note */
+.nbmenu:not(#_){min-width:240px;padding:8px;border-radius:18px}
+.nbmenu:not(#_) button{display:flex;align-items:center;min-height:46px;padding:0 12px;border-radius:12px;font:500 14.5px/1.3 var(--ui)}
+.nbmenu:not(#_) button:hover:not(:disabled){background:var(--gfill);color:inherit}
+.nbmenu:not(#_) hr{margin:6px 8px}
+/* ===== angoli al massimo (pillola) anche sui controlli segmentati, come in Storia ===== */
+.seg{border-radius:999px}
+.seg button{border-radius:999px}
+.seg.vstack{border-radius:22px}
+.seg.vstack button{border-radius:18px}
+</style>
+<style id="home-v2">
+/* Home v2: tolte le tre pillole, card uniformi in stile app di lettura */
+#home .hm-pill,#home .hm-badges,#home .hm-stats{display:none!important}
+#home .hm-hero{padding:6px 0 0}
+#home .hm-title{margin:6px auto 8px}
+#home .hm-sub{margin-bottom:18px}
+#home .hm-sh{margin:30px 2px 12px}
+#home .hm-sh .heb{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#home .hm-sh h2{font-size:clamp(20px,5vw,24px);font-weight:700;letter-spacing:-.025em}
+#home .hm-bento{margin-top:20px;gap:12px}
+/* un solo stile per tutte le card */
+#home .hcont,#home .hword,#home .hsec,#home .hm-tool,#home .hrec,#home .pl-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:0;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .15s,box-shadow .2s,transform .2s}
+#home .hm-card::before{display:none}
+#home .hcont:hover,#home .hword:hover,#home .hsec:hover,#home .hm-tool:hover,#home .hrec:hover,#home .pl-card:hover{
+  border-color:var(--accent);background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.08);transform:none}
+#home .hcont:active,#home .hword:active,#home .hsec:active,#home .hm-tool:active,#home .hrec:active{transform:scale(.985)}
+#home .hm-bento .hcont{background:var(--card)}
+#home .hcont .hgo{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-weight:600;padding:10px 18px}
+#home .hct{font-size:clamp(21px,5vw,26px)}
+#home .hsecs{gap:10px}
+#home .hsec,#home .hm-tool{min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#home .hrec{padding:14px 40px 14px 18px}
+#home #hrecent:has(.hrec){gap:10px}
+/* piani di lettura */
+.pl-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:761px){.pl-grid{grid-template-columns:1fr 1fr}}
+#home .pl-card{display:flex;flex-direction:column;gap:6px;text-align:left}
+.pl-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.pl-ic{width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.pl-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pl-card>.pl-ic{margin-bottom:6px}
+.pl-t{font:650 16px/1.25 var(--ui);letter-spacing:-.012em;color:var(--ink)}
+.pl-t.big{font-size:20px;margin-bottom:4px}
+.pl-d{font-size:13px;line-height:1.5;color:var(--ink2)}
+.pl-meta{font-size:12px;color:var(--ink3)}
+.pl-today{font:600 clamp(19px,5vw,23px)/1.2 var(--ui);letter-spacing:-.02em;color:var(--ink);margin:2px 0 6px}
+.pl-bar{height:6px;border-radius:3px;background:var(--accent-soft);overflow:hidden;margin:4px 0 2px}
+.pl-bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+.pl-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pl-cta{padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 13.5px var(--ui);align-self:flex-start;margin-top:8px;min-height:40px}
+.pl-row .pl-cta{margin-top:0}
+.pl-cta.ghost{background:var(--accent-soft);color:var(--accent)}
+.pl-link{padding:10px 6px;font:500 13px var(--ui);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.pl-ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:761px){.pl-ov{align-items:center}}
+.pl-box{width:min(480px,100%);background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@media (min-width:761px){.pl-box{border-radius:24px}}
+.pl-box label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
+.pl-box select,.pl-box input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px var(--ui)}
+.pl-sum{margin-top:14px;font-size:13px;color:var(--ink2)}
+</style>
+
+<style id="home-v3">
+/* Home v3: sfondo grigio caldo + card bianche con ombra morbida, solo la barra di ricerca in alto */
+#home{--hbg:var(--bg);--hcard:var(--card);--hchip:var(--bg);background:var(--hbg)}
+:root[data-theme="dark"] #home,:root[data-theme="pergamena"] #home{--hchip:var(--bg2)}
+#home .hm-hero{padding:4px 0 0}
+#home .hm-hero::before{display:none}
+#home .hm-hero .hsearch{max-width:none;height:52px;border-radius:999px;background:var(--hcard);border:0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 6px 20px rgba(0,0,0,.05);margin:0 0 6px;color:var(--ink3)}
+#home .hm-hero .hsearch:hover{transform:none;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.08)}
+#home .hm-hero .hsearch:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+/* card bianche, senza bordo, ombra morbida */
+#home .hcont,#home .hword,#home .hsec,#home .hm-tool,#home #hrecent .hrec,#home .pl-card{
+  background:var(--hcard);border:0;border-radius:24px;padding:18px 20px;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 6px 20px rgba(0,0,0,.05)}
+#home .hcont:hover,#home .hword:hover,#home .hsec:hover,#home .hm-tool:hover,#home #hrecent .hrec:hover,#home .pl-card:hover{
+  background:var(--hcard);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.08)}
+#home .hcont:active,#home .hword:active,#home .hsec:active,#home .hm-tool:active,#home .hrec:active{transform:scale(.99)}
+#home .hm-bento{margin-top:16px;gap:12px}
+#home .hm-bento .hcont{background:var(--hcard)}
+#home .heb{color:var(--ink3);font-size:11px;font-weight:600;letter-spacing:.08em}
+#home .hm-sh{margin:34px 4px 12px}
+#home .hm-sh .heb{display:none}
+#home .hm-sh h2{font-size:clamp(19px,5vw,22px);font-weight:700;letter-spacing:-.022em}
+#home .hm-sh p{margin-top:2px;color:var(--ink3);font-size:13px}
+#home .hcont .hgo{background:var(--ink);color:var(--hcard);font-weight:600;padding:9px 18px}
+#home .hct{font-size:clamp(22px,5.6vw,26px)}
+#home .hword{padding:16px 16px 16px 20px}
+#home .hwgo{border:0;background:var(--hchip);color:var(--ink2)}
+#home .pl-card{gap:4px}
+#home .pl-ic{background:transparent;color:var(--ink2);width:auto;height:auto;border-radius:0;justify-content:start}
+#home .pl-t{font-size:16px}
+#home .pl-cta{background:var(--ink);color:var(--hcard);margin-top:10px}
+#home .pl-cta.ghost{background:var(--hchip);color:var(--ink)}
+#home .pl-bar{background:var(--hchip)}
+#home .hsecs{gap:12px}
+#home .hsec{padding:16px 18px;min-height:0;gap:2px;justify-content:flex-start;border-radius:22px}
+#home .hsn{font-size:16px}
+#home .hss{color:var(--ink3)}
+#home .hsc{display:none}
+#home .hm-tools{display:grid;grid-template-columns:1fr;gap:12px;padding:0;background:none;border:0;border-radius:0}
+@media (min-width:761px){#home .hm-tools{grid-template-columns:1fr 1fr 1fr}}
+#home .hm-tools .hm-tool{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;row-gap:1px;align-items:center;text-align:left;min-height:0;padding:14px 18px;border-radius:22px;background:var(--hcard)}
+#home .hm-tools .hm-tool:hover{background:var(--hcard)}
+#home .hm-tools .hm-ti{grid-row:1/3;width:36px;height:36px;margin:0;border-radius:999px;background:var(--hchip);color:var(--ink2);display:grid;place-items:center}
+#home .hm-tools .hm-ti svg{width:18px;height:18px}
+#home .hm-tools .hm-tt{align-self:end;text-align:left;font-size:15px}
+#home .hm-tools .hm-td{align-self:start;text-align:left;color:var(--ink3);font-size:12.5px;line-height:1.4}
+/* Card come nella proposta 2: Piano, Continua a leggere, Parola del giorno */
+#hplantop:not(:empty){margin-top:16px}
+#hplantop:not(:empty)+.hm-bento{margin-top:12px}
+.hm-sh[hidden]{display:none!important}
+#home .hcont,#home .hword,#home .plan2{display:flex;align-items:center;gap:14px;height:auto;min-height:0;padding:16px 18px;grid-template-columns:none;margin:0;text-align:left;width:100%;border-radius:24px}
+#home .hcb{flex:1;min-width:0}
+#home .hcb .heb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
+#home .hct{font-size:22px;font-weight:700;letter-spacing:-.025em;margin:3px 0 0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:auto}
+#home .hcx{display:block;margin:2px 0 0;height:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;line-height:19px;color:var(--ink2);grid-column:auto}
+#home .hcx .skel-line{display:none}
+#home .hcx:has(.skeleton){background:var(--bg2);border-radius:6px;width:70%}
+#home .hwt{font-size:13px;color:var(--ink2);margin-top:2px}
+#home .hword .hwl{font-size:44px;line-height:1;color:var(--ink);flex:none}
+#home .hword .hwl[lang="he"],#home .hword .hwl[lang="el"]{font-size:44px}
+#home .hplay{width:46px;height:46px;border-radius:50%;background:var(--bg2);color:var(--ink);display:grid;place-items:center;flex:none;padding:0;min-height:0;margin:0}
+#home .hplay svg{width:18px;height:18px;fill:currentColor}
+#home .hplay:hover{filter:none;opacity:.85}
+/* saluto e data in cima, pulsanti nascosti nella home */
+#home .hlogo,#home .hbrand,#home #home-sto,#home #home-ver,#home #home-off{display:none!important}
+#home .htop{display:flex;align-items:flex-start;gap:12px;min-height:0;margin:6px 4px 20px}
+#home .hid{display:block;flex:1;min-width:0}
+#home .hidt{display:flex;flex-direction:column;gap:0}
+#home .hdate{order:1;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);line-height:1.2}
+#home .hgreet{order:2;margin:8px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,10.4vw,40px);letter-spacing:-.025em;line-height:1.08;color:var(--ink)}
+/* card Continua a leggere: quadrato con icona + testo, pulsante a tutta larghezza */
+#home .hcont{display:block;padding:16px}
+.hcrow{display:flex;gap:16px;align-items:stretch}
+.hbib,.hwtile{width:100px;min-height:84px;align-self:stretch;border-radius:22px;background:var(--bg2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.hbib{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+.hbib svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#home .hcont .hct{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin-top:5px;white-space:normal}
+#home .hcont .hcx{font-family:var(--serif);font-size:14.5px;line-height:1.5;height:auto;min-height:44px;margin-top:6px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hresume{margin-top:14px;width:100%;height:46px;border-radius:999px;background:var(--bg2);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:650;padding:0}
+.hresume svg{width:15px;height:15px;fill:currentColor}
+.hresume:hover{opacity:.88}
+/* parola del giorno: parola originale dentro un quadrato */
+#home .hword{align-items:stretch;gap:16px;padding:16px}
+#home .hword .hcb{align-self:center}
+.hwtile{width:84px;padding:0 6px;box-sizing:border-box}
+#home .hword .hwl{line-height:1.1;color:var(--ink);max-width:100%;overflow:hidden;white-space:nowrap;text-align:center}
+#home .hm-bento{gap:12px}
+/* piano del giorno */
+#home .plan2{display:block}
+.pl2-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pl2-eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl2-chg{font-size:12px;font-weight:500;color:var(--ink3);padding:4px 0 4px 8px;flex:none;min-height:32px}
+.pl2-chg:hover{color:var(--ink2)}
+.pl2-t{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:2px;line-height:1.25}
+.pl2-d{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.pl2-new{margin-top:12px;height:40px;padding:0 18px;border-radius:999px;background:var(--bg2);color:var(--ink);font-size:14px;font-weight:600}
+.pl2-list{margin-top:8px;display:flex;flex-direction:column;gap:0}
+.pl2-row{display:flex;align-items:center;gap:10px;min-height:44px}
+.pl2-ck{width:44px;height:44px;margin:0 -11px 0 -11px;display:grid;place-items:center;flex:none;background:none}
+.pl2-ck::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink3);box-sizing:border-box;grid-area:1/1;transition:background .15s,border-color .15s}
+.pl2-ck svg{grid-area:1/1;width:13px;height:13px;stroke:var(--card);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pl2-row.on .pl2-ck::before{background:var(--ink2);border-color:var(--ink2)}
+.pl2-go{flex:1;min-width:0;text-align:left;font-size:14.5px;color:var(--ink);padding:10px 0;min-height:44px}
+.pl2-row.on .pl2-go{color:var(--ink2);text-decoration:line-through}
+/* piani: testo a sinistra, icona del piano dentro un quadrato a destra */
+.plo-row{display:flex;gap:16px;align-items:stretch}
+.plo-b{flex:1;min-width:0;align-self:center}
+.plo-tile{width:84px;min-height:84px;align-self:stretch;border-radius:22px;background:var(--bg2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.plo-tile svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.plo-tile.sm{width:64px;min-height:64px;border-radius:18px}
+.plo-tile.sm svg{width:30px;height:30px}
+#home .pl-card.plo{padding:16px}
+#home .plo .pl-t{font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:0}
+#home .plo .pl-d{font-size:13.5px;line-height:1.45;color:var(--ink2);margin-top:4px}
+.plo .hresume,.plan2 .hresume{margin-top:14px}
+.plan2 .pl2-chg{margin:6px 0 -4px -2px;padding:4px 2px}
+.plan2.isdone .pl2-t{color:var(--ink)}
+.plan2.isdone .pl2-list{margin-top:6px}
+.plan2 .pl2-d{margin-top:3px}
+#pager .plend{grid-column:1/-1}
+.pager button.plend{text-align:center;background:var(--accent-soft)}
+.pager .plend b{color:var(--accent)}
+/* ===== Rifinitura: tipografia omogenea, allineamenti, dialogo piano ===== */
+#home .heb,.pl2-eb,#home .hdate{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#home .hcb .heb{letter-spacing:.08em}
+#home .hct,#home .hcont .hct,.pl2-t,#home .plo .pl-t{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+#home .hcont .hct{font-weight:600}
+#home .hwt,#home .plo .pl-d,.pl2-d{font-size:13px;line-height:1.45}
+#home .hcont .hcx{font-size:14px;line-height:1.5}
+#home .hm-sh h2{font-size:21px;font-weight:700;letter-spacing:-.02em}
+#home .hm-sh p{font-size:13px}
+#home .hsn{font-size:16px;font-weight:650;font-family:var(--ui)}
+#home .hss{display:block;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl2-go{font-size:15px}
+.pl2-chg{font-size:13px}
+.hresume{font-size:15px}
+/* quadrati tutti della stessa misura */
+.hbib,.hwtile,.plo-tile{width:88px;min-height:88px;border-radius:22px}
+.plo-tile.sm{width:72px;min-height:72px;border-radius:20px}
+.plo-tile.sm svg{width:32px;height:32px}
+/* centrature */
+#home .hcont .hcb,#home .hword .hcb,.plo-b{align-self:center}
+.plan2 .pl2-chg{display:block;margin:8px auto -4px;padding:6px 10px;text-align:center}
+#home #hrecent .empty{text-align:center;padding:4px 0}
+#home .hsec{justify-content:center}
+/* dialogo "Piano personalizzato": stesso stile della home */
+.pl-ov{background:rgba(20,20,22,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pl-box{background:var(--card);border-radius:32px 32px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.14);max-height:92vh;overflow:auto}
+.pl-grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--bg2);margin:0 auto 16px}
+@media (min-width:761px){.pl-box{border-radius:32px;padding-top:24px}.pl-grab{display:none}}
+.pl-box .pl-t.big{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:0}
+.pl-box .pl-d{font-size:13px;line-height:1.45;color:var(--ink2);margin-top:4px}
+.pl-box label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:18px 4px 8px}
+.pl-box select,.pl-box input{height:50px;padding:0 18px;border-radius:999px;border:0;background:var(--bg2);color:var(--ink);font:500 15px var(--ui);appearance:none;-webkit-appearance:none;outline:none}
+.pl-box select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px;padding-right:44px}
+.pl-box select:focus-visible,.pl-box input:focus-visible{box-shadow:0 0 0 3px var(--accent-soft)}
+.pl-sum{margin-top:16px;padding:12px 16px;border-radius:18px;background:var(--bg2);text-align:center;font-size:13px;color:var(--ink2)}
+.pl-box .pl-row{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
+.pl-box .hresume{margin-top:0}
+.pl-box .hresume.pl-prime{background:var(--accent);color:var(--accent-ink)}
+#home #hrecent:has(.hrec){gap:12px}
+#home #hrecent .hrec{padding:14px 18px;border-radius:22px}
+#home #hrecent .empty{padding:2px 4px}
+</style>
+
+<style id="btn-v1">
+/* Pulsanti in alto: cerchi e pillole bianche (colore delle card) con ombra leggera, sullo sfondo grigio */
+#bar{border-bottom:0}
+#bar .ibtn,#bar #stobtn,#bar .pillb,#bar #navpill,.hbtns .ibtn,.nbtop .ibtn:not(.on){background:var(--card);color:var(--ink2);box-shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.05)}
+#bar .ibtn:hover,#bar #stobtn:hover,#bar .pillb:hover,.hbtns .ibtn:hover,.nbtop .ibtn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 9%,var(--card));color:var(--accent)}
+#bar .ibtn:active,#bar .pillb:active,.hbtns .ibtn:active{transform:scale(.96)}
+#bar .act,#bar .act:hover{background:color-mix(in srgb,var(--accent) 14%,var(--card))!important;color:var(--accent)!important}
+.nbtop .ibtn.on{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+/* dentro la pillola del titolo i pulsanti restano trasparenti */
+#bar #navpill .ibtn,#bar #navpill .titlebtn{background:transparent!important;box-shadow:none}
+</style>
+<style id="aa-v3">
+/* riquadri della home: quadrati veri */
+#home .hcont .hbib,#home .hword .hwtile{width:92px;height:92px;min-width:92px;min-height:92px;aspect-ratio:1;align-self:center;padding:0}
+.hwink{display:block;width:100%;height:100%;fill:var(--ink);overflow:visible;direction:ltr}
+/* barra in alto: stessa altezza per tutti, stessa larghezza per Versione, Note, Storia */
+#bar .ibtn,#bar .pillb,#bar #navpill,#bar #stobtn{height:40px;min-height:40px}
+#bar #verbtn,#bar #notesbtn,#bar #stobtn,#bar #offtop,#bar #trbtn{width:auto;min-width:88px;padding:0 18px;gap:7px;justify-content:center;flex:none}
+/* barra in basso: 6px uguali su tutti i lati, pillola attiva con icona e testo al centro */
+#tabbar#tabbar{height:64px;padding:0 6px}
+#tabbar#tabbar button{height:50px}
+#tabbar#tabbar button.on{padding:0 16px;justify-content:center}
+/* pannello Aa compatto */
+#pop.pop{width:min(340px,calc(100vw - 24px));padding:14px 16px 16px;border-radius:22px}
+#pop .aa-h{font:600 12.5px var(--ui);color:var(--ink2);margin:14px 0 8px}
+#pop .aa-size{display:flex;align-items:center;gap:12px;background:var(--gfill);border-radius:14px;padding:0 14px;height:44px;font-family:var(--serif)}
+#pop .aa-size span:first-child{font-size:14px}#pop .aa-size span:last-child{font-size:23px}
+#pop input[type=range]{flex:1;min-width:0;margin:0}
+#thseg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px}
+#thseg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;min-width:0;background:none}
+#thseg .aa-sw{position:relative;width:100%;aspect-ratio:1;border-radius:14px;background:var(--tb);color:var(--ti);border:1px solid var(--line);display:grid;place-items:center;font:600 16px var(--serif)}
+#thseg .aa-sw::after{content:"";position:absolute;bottom:7px;width:16px;height:3px;border-radius:2px;background:var(--ta)}
+#thseg .aa-n{font:500 10.5px var(--ui);color:var(--ink2);white-space:nowrap}
+#thseg button[aria-pressed="true"] .aa-sw{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
+#thseg button[aria-pressed="true"] .aa-n{color:var(--ink);font-weight:700}
+#acseg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center}
+#acseg button,#acseg .aa-free{width:30px;height:30px;border-radius:50%;padding:0;background:var(--c);position:relative;cursor:pointer}
+#acseg [data-ac=""]::after{content:"T";position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--ui);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.5)}
+#acseg .aa-free{display:block;margin:0!important;background:conic-gradient(#e5484d,#f5a524,#46a758,#12a594,#0090ff,#8e4ec6,#e5484d)}
+#acseg .aa-free.on{background:var(--c)}
+#acseg .aa-free input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#acseg [aria-pressed="true"],#acseg .aa-free.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+#acseg .aa-free:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+#pop #ffseg{display:flex;flex-wrap:wrap;gap:6px}
+#ffseg button{height:32px;padding:0 11px;border-radius:99px;background:var(--gfill);color:var(--ink);font-size:13.5px;border:1px solid transparent}
+#ffseg button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+#pop label.aa-top{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font:500 12.5px var(--ui);color:var(--ink2);text-transform:none;letter-spacing:0}
+#topxv{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  #pop.pop{width:auto;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+  #pop.pop::before{margin:0 -16px}
+}
 </style>
 </head>
 <body>
 <div id="sbscrim" aria-hidden="true"></div>
 <div id="app">
   <header id="bar">
+    <button class="ibtn" id="homebtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg></button>
     <button class="ibtn" id="navtoggle" aria-label="Libri e capitoli"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
-    <span class="brand" role="img" aria-label="Bibbia"><svg class="blogo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#1f1e1d"/><text x="15" y="21.7" text-anchor="middle" font-size="19" font-weight="700" fill="#e08b6b">B</text></svg></span>
     <div class="navpill" id="navpill">
       <button class="ibtn" id="prev" aria-label="Capitolo precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="titlebtn" id="titlebtn" aria-label="Scegli libro e capitolo"><span id="title" data-full="Giovanni 3">Giovanni 3</span><span id="titleab" aria-hidden="true"></span></button>
@@ -1561,31 +1881,28 @@ body.home-on #navpill{visibility:hidden}
     <span class="spacer"></span>
     <div class="baract" id="baract">
     <button class="ibtn" id="searchbtn" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
-    <button class="ibtn" id="mapbtn" aria-label="Mappa biblica" title="Mappa biblica"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg></button>
+    <button class="ibtn pillb" id="mapbtn" aria-label="Mappa biblica" title="Mappa biblica"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="plbl">Mappa</span></button>
+    <button class="ibtn pillb" id="stobtn" aria-label="Storia biblica" title="Storia biblica"><svg viewBox="0 0 24 24"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5"/><path d="M3 20.5h18"/><path d="M9 20.5v-5.5a3 3 0 0 1 6 0v5.5"/></svg><span class="stl">Storia</span></button>
     <button class="ibtn vbtn pillb" id="verbtn" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button>
     <button class="ibtn pillb" id="trbtn" type="button" hidden aria-pressed="false" aria-label="Traduci"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="plbl">Traduci</span></button>
-    <button class="ibtn pillb" id="multiCopyToggle" type="button" aria-label="Attiva selezione multipla" title="Selezione multipla"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="plbl">Seleziona</span></button>
     <button class="ibtn pillb" id="offtop" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="plbl">Offline</span></button>
-    <button class="ibtn" id="setbtn" data-pop="pop" aria-label="Aspetto del testo"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16.3 16.5h4.4"/></svg></button>
+    <button class="ibtn" id="setbtn" data-pop="pop" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button class="ibtn" id="morebtn" data-pop="mpop" aria-label="Altri strumenti" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="dots"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
     </div>
   <div id="prog"></div></header>
   <div id="body">
     <section id="home" aria-label="Home"><div class="hwrap">
-      <div class="htop"><div class="hid"><svg class="hlogo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#1f1e1d"/><text x="15" y="21.7" text-anchor="middle" font-size="19" font-weight="700" fill="#e08b6b">B</text></svg><div class="hidt"><span class="hbrand">Bibbia</span><span class="hdate" id="hdate"></span></div></div><div class="hbtns"><button class="ibtn vbtn" id="home-ver" type="button" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button><button class="ibtn" id="home-off" type="button" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></button><button class="ibtn" id="home-set" type="button" data-pop="pop" aria-label="Aspetto del testo"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16.3 16.5h4.4"/></svg></button></div></div>
+      <div class="htop"><div class="hid"><svg class="hlogo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="15" fill="#1c1c1e"/><text x="15" y="21.7" text-anchor="middle" font-size="19" font-weight="700" fill="#e08b6b">B</text></svg><div class="hidt"><span class="hbrand">Bibbia</span><span class="hdate" id="hdate"></span><h1 class="hgreet" id="hgreet"></h1></div></div><div class="hbtns"><button class="ibtn" id="home-sto" type="button" aria-label="Storia biblica" title="Storia biblica"><svg viewBox="0 0 24 24"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5"/><path d="M3 20.5h18"/><path d="M9 20.5v-5.5a3 3 0 0 1 6 0v5.5"/></svg></button><button class="ibtn vbtn" id="home-ver" type="button" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button><button class="ibtn" id="home-off" type="button" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></button><button class="ibtn" id="home-set" type="button" data-pop="pop" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
       <div class="hm-hero">
-        <div class="hm-pill rv"><i></i><span>Testo, lessico e studio in un solo posto</span></div>
-        <h1 class="hhead hm-title" aria-label="Cosa cerchi oggi?"><span class="hmw" style="--i:0">Cosa</span> <span class="hmw" style="--i:1">cerchi</span> <span class="hmw" style="--i:2">oggi?</span></h1>
-        <p class="hm-sub rv">Leggi la Bibbia, cerca parole e numeri Strong e approfondisci nel testo originale.</p>
         <button type="button" class="hsearch rv" id="hsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Parola, versetto o numero Strong</span></button>
-        <div class="hm-badges rv"><span>Interlineare</span><span>Strong</span><span>Mappe</span><span>Note</span><span id="hm-nver">6 versioni</span></div>
       </div>
       <div class="hm-stats rv" id="hstats"></div>
+      <div id="hplantop"></div>
       <div class="hm-bento"><div id="hcont" class="rv"></div><div id="hword" class="rv"></div></div>
+      <div class="hm-sh rv" id="hplans-h"><span class="heb">Piani</span><h2>Piani di lettura</h2><p>Leggi la Bibbia un po’ ogni giorno, a modo tuo.</p></div>
+      <div id="hplans" class="hm-stg"></div>
       <div class="hm-sh rv"><span class="heb">Libri</span><h2>Sfoglia per sezione</h2></div>
       <div class="hsecs hm-stg" id="hsecs"></div>
-      <div class="hm-sh rv"><span class="heb">Studio</span><h2>Strumenti per approfondire</h2><p>Tocca uno strumento per aprirlo sul tuo ultimo capitolo.</p></div>
-      <div class="hm-tools hm-stg" id="htools"></div>
       <div class="hm-sh rv"><span class="heb">Cronologia</span><h2>Recenti</h2></div>
       <div id="hrecent" class="hm-stg"></div>
     </div></section>
@@ -1635,47 +1952,34 @@ body.home-on #navpill{visibility:hidden}
     <p style="margin-top:14px"><button class="btn" id="aclose">Chiudi</button></p>
   </div>
 </div>
-<div class="pop" id="pop">
-  <label for="fs">Dimensione del testo</label><input type="range" id="fs" min="16" max="30" step="1">
-  <label for="topx">Abbassa la barra in alto: <span id="topxv"></span></label><input type="range" id="topx" min="0" max="80" step="2">
-  <label>Carattere</label><div class="seg vstack" id="ffseg"></div>
-  <label>Tema</label><div class="seg" id="thseg"><button data-th="light">Chiaro</button><button data-th="dark">Scuro</button><button data-th="pergamena">Pergamena</button><button data-th="custom">Personalizza</button></div>
-  <div id="cuwrap" hidden>
-    <label>Colori</label><div id="cugrid"></div>
-    <label for="culh">Interlinea</label><input type="range" id="culh" min="1.3" max="2.3" step="0.05">
-    <label for="cumw">Larghezza del testo</label><input type="range" id="cumw" min="30" max="64" step="1">
-    <div class="cugroup">Card orizzontali</div>
-    <label for="cuvc">Versione biblica: <span id="cuvcv"></span></label><input type="range" id="cuvc" min="0.8" max="1.8" step="0.05">
-    <label for="cufc">King James Version: <span id="cufcv"></span></label><input type="range" id="cufc" min="0.8" max="1.8" step="0.05">
-    <label for="cuhb">Testo ebraico: <span id="cuhbv"></span></label><input type="range" id="cuhb" min="0.8" max="1.8" step="0.05">
-    <label for="cugk">Testo greco: <span id="cugkv"></span></label><input type="range" id="cugk" min="0.8" max="1.8" step="0.05">
-    <label for="cuname">Salva questo tema</label><div class="cusave"><input id="cuname" maxlength="30" placeholder="Nome del tema" autocomplete="off"><button type="button" class="btn" id="cusave">Salva</button></div>
-    <div id="culist"></div>
-    <div style="margin-top:10px"><button type="button" class="btn" id="cureset">Ripristina i colori</button></div>
-  </div>
+<div class="pop" id="pop" role="dialog" aria-label="Aspetto">
+  <div class="aa-size"><span aria-hidden="true">A</span><input type="range" id="fs" min="16" max="30" step="1" aria-label="Dimensione del testo"><span aria-hidden="true">A</span></div>
+  <div class="aa-h">Tema</div><div id="thseg"></div>
+  <div class="aa-h">Colore dominante</div><div id="acseg"></div>
+  <div class="aa-h">Carattere</div><div id="ffseg"></div>
+  <label class="aa-top" for="topx"><span>Abbassa la barra</span><input type="range" id="topx" min="0" max="80" step="2"><span id="topxv"></span></label>
 </div>
 <div class="pop" id="vpop" role="dialog" aria-label="Versione della Bibbia">
-  <label>Versione</label>
   <div class="vgroup">Italiano</div><div class="seg vstack" id="viseg"><button data-vi="r20">Riveduta 2020</button><button data-vi="nr">Nuova Riveduta</button><button data-vi="lnd">Nuova Diodati</button></div>
   <div class="vgroup">English</div><div class="seg vstack" id="viseg-en"><button data-vi="kjv">King James Version</button><button data-vi="nkjv">New King James Version</button></div>
   <div class="vgroup">Español</div><div class="seg vstack" id="viseg-es"><button data-vi="rvr">Reina-Valera 1960</button></div>
 </div>
 <div class="pop mpop" id="mpop" role="menu" aria-label="Altri strumenti">
   <button type="button" role="menuitemcheckbox" class="mitem" id="mi-tr" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span>Traduci in italiano</span><i class="msw"></i></button>
-  <button type="button" role="menuitemcheckbox" class="mitem" id="mi-multi" aria-checked="false"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Selezione multipla</span><i class="msw"></i></button>
   <button type="button" role="menuitemcheckbox" class="mitem" id="mi-ink" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Penna</span><i class="msw"></i></button>
   <div class="msep" role="separator"></div>
+  <button type="button" role="menuitem" class="mitem" id="mi-sto"><svg viewBox="0 0 24 24"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5"/><path d="M3 20.5h18"/><path d="M9 20.5v-5.5a3 3 0 0 1 6 0v5.5"/></svg><span>Storia biblica</span></button>
   <button type="button" role="menuitem" class="mitem" id="mi-off"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span>Scarica per uso offline</span></button>
 </div>
 <div class="pop" id="opop" role="dialog" aria-label="Uso offline">
-  <label>Uso offline</label><button type="button" class="btn rowbtn" id="offbtn">Scarica tutto (circa 60 MB)</button><div class="hint" id="offhint">Dopo il download la Bibbia funziona anche senza connessione.</div>
+  <label>Uso offline</label><button type="button" class="btn rowbtn" id="offall">Scarica tutto (circa 60 MB)</button><button type="button" class="btn rowbtn" id="offbtn">Base e mappe (circa 6 MB)</button><button type="button" class="btn rowbtn" id="offtr">Altre versioni (circa 21 MB)</button><button type="button" class="btn rowbtn" id="offor">Originali e dizionari (circa 35 MB)</button><div class="hint" id="offhint">Base: la versione che stai leggendo e i dati delle mappe (senza il rilievo). Il resto è facoltativo.</div>
   <label>Preferenze e dati</label>
   <button type="button" class="btn rowbtn" id="bkexp">Scarica preferenze</button>
   <button type="button" class="btn rowbtn" id="bkimp">Ricarica da file</button>
   <input type="file" id="bkfile" accept=".json,application/json" hidden>
   <div class="hint" id="bkhint">Temi, evidenziazioni, note, segnalibri, versione, recenti e impostazioni in un unico file. Il file si chiamerà bibbia-preferenze-AAAA-MM-GG.json (formato JSON, con la data del giorno).</div>
   <div id="instwrap" hidden><label>App</label><button type="button" class="btn rowbtn" id="instbtn">Installa come app</button><div class="hint" id="insthint" hidden></div></div>
-  <label>Aggiornamenti</label><button type="button" class="btn rowbtn" id="appupdatebtn">Aggiorna</button><div class="hint">Se è disponibile un nuovo aggiornamento, tocca Aggiorna, poi chiudi l'app e riaprila.</div><div class="hint" id="appupdatehint" aria-live="polite"></div>
+  <label>Aggiornamenti</label><button type="button" class="btn rowbtn" id="appupdatebtn">Aggiorna</button><div class="hint">Se è disponibile un nuovo aggiornamento, tocca Aggiorna: l'app si riavvia da sola con la nuova versione.</div><div class="hint" id="appupdatehint" aria-live="polite"></div>
   
 </div>
 
@@ -1800,10 +2104,14 @@ const sdisp=s=>s?s[0]+String(parseInt(s.slice(1,5),10)):'';
 const sclass=s=>s?s.slice(0,5):'';
 
 /* ---------- app state ---------- */
-const S={bi:0,c:1,v:null,tab:'int',word:null,navView:'books',tok:0,loaded:null,multiMode:false,multiVerses:[]};
+const S={bi:0,c:1,v:null,tab:'int',word:null,navView:'books',tok:0,loaded:null};
 let lexItalianMode=false;
 const body=document.body;
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
+/* telefono in verticale, lettura: il capitolo scorre con la pagina intera (la selezione nativa di iOS funziona bene solo cosi') */
+const docMode=()=>isPhone()&&!document.body.classList.contains('home-on');
+const scrEl=()=>docMode()?(document.scrollingElement||document.documentElement):document.getElementById('reader');
+const viewTop=()=>docMode()?document.getElementById('bar').getBoundingClientRect().bottom:document.getElementById('reader').getBoundingClientRect().top;
 /* telefono in orizzontale (schermo basso, tocco): Studio e' un pannello laterale a scomparsa */
 const LAND_Q='(orientation:landscape) and (max-height:520px) and (hover:none)';
 const isLand=()=>matchMedia(LAND_Q).matches;
@@ -1839,42 +2147,85 @@ const FONTS=[
 ['vollkorn','Vollkorn','Vollkorn,Georgia,serif','Vollkorn:ital,wght@0,400..700;1,400..700'],
 ['playfair','Playfair Display','"Playfair Display",Georgia,serif','Playfair+Display:ital,wght@0,400..700;1,400..700'],
 ['inter','Inter','Inter,var(--ui)','Inter:wght@400..700']];
-const fontLoaded={};
-function loadFont(f){if(!f[3]||fontLoaded[f[0]])return;fontLoaded[f[0]]=1;document.head.append(h('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family='+f[3]+'&display=swap'}));}
+/* un carattere web si usa solo quando è già scaricato: così il testo non viene disegnato due volte */
+const fontLoaded={},fontReady={};
+function loadFont(f){
+  if(!f[3])return Promise.resolve();
+  if(!fontLoaded[f[0]])fontLoaded[f[0]]=new Promise((ok,ko)=>{document.head.append(h('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family='+f[3]+'&display=swap',on:{load:ok,error:e=>{e.target.remove();ko();}}}));})
+    .then(()=>{const fam=f[2].split(',')[0];return Promise.all(['400','700','italic 400'].map(st=>document.fonts.load(st+' 20px '+fam,'Aaàèéìòù '+f[1])));})
+    .then(()=>{fontReady[f[0]]=1;},()=>{delete fontLoaded[f[0]];});
+  return fontLoaded[f[0]];
+}
+function useFont(f){
+  const set=()=>{if((FONTS.find(x=>x[0]===store.set.ff)||FONTS[0])===f)document.documentElement.style.setProperty('--read',f[2]);};
+  if(!f[3]||fontReady[f[0]])set();else loadFont(f).then(set);
+}
+/* le anteprime nel pannello della rotella: scaricate in anticipo, a pagina già pronta */
+addEventListener('load',()=>setTimeout(()=>FONTS.forEach(loadFont),1500));
 (function(){const g=$('#ffseg');FONTS.forEach(f=>{const b=h('button',{type:'button','data-f':f[0],text:f[1],style:'font-family:'+f[2]});g.append(b);});
 })();
-/* tema personalizzato */
-const CU_DEF={bg:'#faf9f5',bg2:'#f1efe8',card:'#ffffff',ink:'#1f1e1d',ink2:'#6a675f',accent:'#b8532f',lh:1.72,mw:44,gk:1,hb:1,vc:1,fc:1};
-const CU_ROWS=[['bg','Sfondo'],['bg2','Barre e pannelli'],['card','Schede'],['ink','Testo'],['ink2','Testo secondario'],['accent','Accento: numeri, link, selezione']];
-const CU_KEYS=['--bg','--bg2','--card','--ink','--ink2','--ink3','--line','--accent','--accent-ink','--accent-soft','--sel','--gfill','--gline','--glass','--shadow','--lh','--mw','--gk','--hb','--vc','--fc','color-scheme'];
+/* temi prestabiliti: [id, nome, base, sfondo, barre, schede, testo, testo secondario, colore dominante] */
+const THEMES=[
+['light','Chiaro','light','#f7f7f8','#eeeef0','#ffffff','#1c1c1e','#6c6c70','#b8532f'],
+['pergamena','Pergamena','pergamena','#f2e8d2','#e9dcc0','#f8f0dc','#3b2e1d','#7b684a','#a24d29'],
+['salvia','Salvia','light','#eef2ea','#e2e9dc','#f9fbf6','#1f2a20','#5d6b5c','#44704c'],
+['cielo','Cielo','light','#eef3f8','#e1e9f2','#fbfdff','#172331','#566578','#2f6aa8'],
+['rosa','Rosa','light','#f9eff0','#f1e1e4','#fffafa','#2f1d22','#74595f','#a8446a'],
+['dark','Scuro','dark','#1c1c1e','#242426','#2c2c2e','#f7f7f8','#a1a1a6','#e08b6b'],
+['nero','Nero','dark','#000000','#0c0c0d','#161618','#f2f2f4','#98989e','#e08b6b'],
+['notte','Notte','dark','#0f1726','#151f32','#1c2940','#e8eef8','#96a4bd','#7ea8e8'],
+['bosco','Bosco','dark','#111a15','#18241d','#1f2f26','#e7efe8','#94a89a','#82bd8e'],
+['prugna','Prugna','dark','#1b141f','#251b2b','#30243a','#f1eaf4','#ab9cb2','#c493d6']];
+const ACCENTS=[['#c75a0a','Arancione'],['#c23b3b','Rosso'],['#a06d00','Oro'],['#3d7a4a','Verde'],['#13807a','Ottanio'],['#2f6fc0','Blu'],['#7a54b8','Viola'],['#b8436f','Lampone']];
 const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const rgba=(c,a)=>{const v=hx(c);return 'rgba('+v[0]+','+v[1]+','+v[2]+','+a+')';};
 const mixc=(a,b,t)=>{const A=hx(a),B=hx(b);return '#'+A.map((x,i)=>Math.round(x+(B[i]-x)*t).toString(16).padStart(2,'0')).join('');};
 const lumi=c=>{const v=hx(c).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);});return .2126*v[0]+.7152*v[1]+.0722*v[2];};
-function cuVars(c){const dk=lumi(c.bg)<.4;return {'--bg':c.bg,'--bg2':c.bg2,'--card':c.card,'--ink':c.ink,'--ink2':c.ink2,'--ink3':mixc(c.ink2,c.bg,.45),'--line':rgba(c.ink,.12),'--accent':c.accent,'--accent-ink':lumi(c.accent)>.45?'#1f1e1d':'#ffffff','--accent-soft':rgba(c.accent,.13),'--sel':rgba(c.accent,.22),'--gfill':rgba(c.ink,.05),'--gline':rgba(c.ink,.12),'--glass':rgba(c.bg,.72),'--shadow':'0 14px 44px '+(dk?'rgba(0,0,0,.55)':rgba(c.ink,.16)),'--lh':c.lh,'--mw':c.mw+'rem','--gk':c.gk,'--hb':c.hb,'--vc':c.vc,'--fc':c.fc,'color-scheme':dk?'dark':'light'};}
-const cuGet=()=>store.set.cu||(store.set.cu={...CU_DEF});
-(function(){const g=$('#cugrid');CU_ROWS.forEach(([k,n])=>{const i=h('input',{id:'cu-'+k,'aria-label':n});i.type='color';i.oninput=()=>{cuGet()[k]=i.value;save();applySettings();};g.append(h('div',{class:'curow'},h('span',{text:n}),i));});
-  $('#culh').oninput=e=>{cuGet().lh=+e.target.value;save();applySettings();};
-  $('#cumw').oninput=e=>{cuGet().mw=+e.target.value;save();applySettings();};
-  $('#cuvc').oninput=e=>{cuGet().vc=+e.target.value;save();applySettings();};
-  $('#cufc').oninput=e=>{cuGet().fc=+e.target.value;save();applySettings();};
-  $('#cugk').oninput=e=>{cuGet().gk=+e.target.value;save();applySettings();};
-  $('#cuhb').oninput=e=>{cuGet().hb=+e.target.value;save();applySettings();};
-  $('#cureset').onclick=()=>{store.set.cu={...CU_DEF};save();applySettings();};
-  $('#cusave').onclick=()=>{const n=$('#cuname').value.trim()||'Il mio tema';const l=store.set.cus=store.set.cus||[];const t={n,c:{...CU_DEF,...cuGet()}},ix=l.findIndex(x=>x.n===n);if(ix>=0)l[ix]=t;else l.push(t);save();$('#cuname').value='';renderCuList();const b=$('#cusave');b.textContent='Salvato';setTimeout(()=>b.textContent='Salva',1400);};})();
-function renderCuList(){const l=$('#culist');l.replaceChildren();(store.set.cus||[]).forEach((t,i)=>{l.append(h('div',{class:'cuitem'},h('button',{type:'button',class:'btn',text:t.n,on:{click:()=>{store.set.cu={...CU_DEF,...t.c};store.set.th='custom';save();applySettings();}}}),h('button',{type:'button',class:'btn','aria-label':'Elimina '+t.n,text:'×',on:{click:()=>{store.set.cus.splice(i,1);save();renderCuList();}}})));});}
+const contrast=(a,b)=>{const x=lumi(a),y=lumi(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const themeOf=id=>THEMES.find(t=>t[0]===id)||THEMES[0];
+/* il colore scelto viene schiarito o scurito quanto basta per restare leggibile sul tema */
+function fitAccent(c,t){const dk=t[2]==='dark',ref=dk?t[5]:t[3];for(let i=0;i<12&&contrast(c,ref)<4;i++)c=mixc(c,dk?'#ffffff':'#000000',.09);return c;}
+function themeVars(t,ac){
+  const [id,,base,bg,bg2,card,ink,ink2,def]=t,dk=base==='dark',a=ac?fitAccent(ac,t):def;
+  const acc={'--accent':a,'--accent-ink':contrast(a,'#ffffff')>=contrast(a,'#161616')?'#ffffff':'#161616','--accent-soft':rgba(a,dk?.16:.11),'--sel':rgba(a,dk?.26:.2)};
+  if(id===base)return ac?acc:null; /* Chiaro, Scuro e Pergamena sono gia' nel foglio di stile */
+  const sea=mixc(bg,dk?'#0b1620':'#5d8aa3',dk?.5:.3);
+  return Object.assign(acc,{'--bg':bg,'--bg2':bg2,'--card':card,'--ink':ink,'--ink2':ink2,'--ink3':mixc(ink2,bg,.4),'--line':rgba(ink,.12),'--gfill':rgba(ink,.05),'--gline':rgba(ink,.11),'--glass':rgba(bg,.74),'--panel':rgba(bg,.92),'--shadow':'0 14px 44px '+(dk?'rgba(0,0,0,.55)':rgba(ink,.16)),
+    '--m-sea':sea,'--m-sea2':mixc(sea,ink,.08),'--m-land':bg,'--m-coast':mixc(sea,ink,.35),'--m-lake':mixc(sea,bg,.25),'--m-river':mixc('#5d8aa3',bg,dk?.45:.1),'--m-border':mixc(bg,ink,.3),'--m-ink':ink,'--m-ink2':ink2,'--m-water':mixc('#4f7f94',bg,dk?.2:0),'--m-halo':bg,'--m-mount':mixc('#8a5a3a',ink,dk?.1:0)});
+}
+/* chi aveva un tema personalizzato passa a Chiaro o Scuro e conserva il suo colore dominante */
+function migrateTheme(){const s=store.set;if(s.th!=='custom')return;const c=s.cu||{};s.th=c.bg&&lumi(c.bg)<.4?'dark':'light';if(c.accent&&c.accent.toLowerCase()!=='#b8532f')s.ac=c.accent;delete s.cu;delete s.cus;save();}
+let themeKeys=[];
+function applyTheme(){
+  migrateTheme();
+  const r=document.documentElement,id=effTheme(),t=themeOf(id),ac=store.set.ac||'',vars=themeVars(t,ac);
+  themeKeys.concat(Object.keys((store.set.pal||{}).vars||{})).forEach(k=>r.style.removeProperty(k));
+  themeKeys=Object.keys(vars||{});themeKeys.forEach(k=>r.style.setProperty(k,vars[k]));
+  r.setAttribute('data-theme',t[2]);
+  /* "pal" e' letta anche da Mappa e Storia; senza scelta esplicita si segue il tema del dispositivo */
+  const pal=vars&&store.set.th?{base:t[2],vars}:null;
+  if(JSON.stringify(pal)!==JSON.stringify(store.set.pal||null)){if(pal)store.set.pal=pal;else delete store.set.pal;save();}
+  $$('#thseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===id));
+  $$('#acseg [data-ac]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ac===ac));
+  const free=$('#acfree');if(free){const custom=!!ac&&!ACCENTS.some(x=>x[0]===ac);free.parentNode.classList.toggle('on',custom);free.parentNode.style.setProperty('--c',custom?ac:'');free.value=ac||t[8];}
+  const auto=$('#acseg [data-ac=""]');if(auto)auto.style.setProperty('--c',t[8]);
+}
+(function(){
+  $('#thseg').append(...THEMES.map(t=>h('button',{type:'button','data-th':t[0],style:'--tb:'+t[3]+';--tc:'+t[5]+';--ti:'+t[6]+';--ta:'+t[8]},h('span',{class:'aa-sw','aria-hidden':'true'},'Aa'),h('span',{class:'aa-n',text:t[1]}))));
+  const pick=c=>{if(c)store.set.ac=c;else delete store.set.ac;if(!store.set.th)store.set.th=effTheme();save();applySettings();};
+  const dot=(c,n)=>h('button',{type:'button','data-ac':c,'aria-label':n,title:n,style:'--c:'+c,on:{click:()=>pick(c)}});
+  const free=h('input',{id:'acfree','aria-label':'Scegli un altro colore'});free.type='color';free.oninput=()=>pick(free.value);
+  $('#acseg').append(dot('','Colore del tema'),...ACCENTS.map(x=>dot(x[0],x[1])),h('label',{class:'aa-free',title:'Altro colore'},free));
+})();
 function applySettings(){
   localizeBooks();
   const r=document.documentElement;r.style.setProperty('--fs',store.set.fs+'px');
-  const ff=FONTS.find(x=>x[0]===store.set.ff)||FONTS[0];loadFont(ff);r.style.setProperty('--read',ff[2]);
-  CU_KEYS.forEach(k=>r.style.removeProperty(k));
-  const th=effTheme();r.setAttribute('data-theme',th);
-  if(th==='custom'){const v=cuVars({...CU_DEF,...(store.set.cu||{})});Object.keys(v).forEach(k=>r.style.setProperty(k,v[k]));}
-  const cw=$('#cuwrap');if(cw){cw.hidden=th!=='custom';if(th==='custom'){const c={...CU_DEF,...(store.set.cu||{})};CU_ROWS.forEach(([k])=>{$('#cu-'+k).value=c[k];});$('#culh').value=c.lh;$('#cumw').value=c.mw;$('#cuvc').value=c.vc;$('#cufc').value=c.fc;$('#cuvcv').textContent=Math.round(c.vc*100)+'%';$('#cufcv').textContent=Math.round(c.fc*100)+'%';$('#cugk').value=c.gk;$('#cuhb').value=c.hb;$('#cugkv').textContent=Math.round(c.gk*100)+'%';$('#cuhbv').textContent=Math.round(c.hb*100)+'%';renderCuList();}}const tc=$('#tc');if(tc)tc.content=getComputedStyle(r).getPropertyValue('--bg').trim();
+  const ff=FONTS.find(x=>x[0]===store.set.ff)||FONTS[0];useFont(ff);
+  applyTheme();
+  const tc=$('#tc');if(tc)tc.content=getComputedStyle(r).getPropertyValue('--bg').trim();
   $('#fs').value=store.set.fs;
   r.style.setProperty('--topx',store.set.top+'px');$('#topx').value=store.set.top;$('#topxv').textContent=store.set.top+'px';
   $$('#ffseg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===store.set.ff));
-  $$('#thseg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.th===th));
   $$('#vpop [data-vi]').forEach(b=>b.setAttribute('aria-selected',b.dataset.vi===curVi()));
   $$('.vbtn .vabbr').forEach(x=>{x.textContent=VERSIONS[curVi()].abbr;});
   const trb=$('#trbtn');if(trb){trb.hidden=VERSIONS[curVi()].lang==='it';trb.setAttribute('aria-pressed',trActive()?'true':'false');trb.setAttribute('aria-label',trActive()?'Mostra solo il testo originale':'Traduci');}
@@ -1885,7 +2236,7 @@ function applySettings(){
 /* Pannelli in alto: Aspetto (pop), Versione (vpop), Download (opop). Uno solo aperto per volta. */
 const POPS=['pop','vpop','opop','mpop'];
 function closePops(){POPS.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});document.body.classList.remove('pop-open');if(S.scrimFor==='pop')$('#scrim').classList.remove('on');}
-function togglePop(id,e){if(e)e.stopPropagation();const el=document.getElementById(id);const on=!el.classList.contains('on');closePops();
+function togglePop(id,e){if(e)e.stopPropagation();setBarB();const el=document.getElementById(id);const on=!el.classList.contains('on');closePops();
   if(on){el.classList.add('on');document.body.classList.add('pop-open');if(isPhone()){$('#scrim').classList.add('on');S.scrimFor='pop';}}}
 function setVersion(code){
   closePops();
@@ -1972,7 +2323,9 @@ async function go(bi,c,v,opt={}){
   hideHome();const tok=++S.tok;
   /* salto a un versetto (ricerca, salvati, elenco versetti): il versetto lampeggia e poi l'evidenziazione sparisce */
   const flashV=(v&&!opt.quiet)?v:0;
-  const prevBook=S.bi;S.bi=bi;S.c=c;S.v=(flashV&&sheetMode())?null:(v||null);S.multiMode=false;S.multiVerses=[];updateMultiToolbar();
+  if(S.pl){const it=S.pl.items,j=it.findIndex(x=>x.bi===bi&&x.c===c);
+    if(j<0)S.pl=null;else{if(S.pl.cur>=0&&j===S.pl.cur+1)planMark(it.slice(0,j),S.pl.d);S.pl.cur=j;}}
+  const prevBook=S.bi;S.bi=bi;S.c=c;S.v=(flashV&&sheetMode())?null:(v||null);
   $('#title').textContent=B[bi].n+' '+c;$('#titleab').textContent=abbrOf(bi)+' '+c;document.title=B[bi].n+' '+c+' · Bibbia';
   S.navPick=null;if(prevBook!==bi){S.navOpenBook=null;S.word=null;}
   if(S.tab==='lex'&&!S.word?.standalone)S.word=null;
@@ -1988,7 +2341,8 @@ async function go(bi,c,v,opt={}){
   renderPager();
   const rd=$('#reader');rd.style.scrollBehavior='auto';
   const tv=S.v||fv;
-  if(tv){const el=$('#v'+tv);if(el)rd.scrollTop=Math.max(0,el.offsetTop-120);}else rd.scrollTop=0;
+  const se=scrEl();
+  if(tv){const el=$('#v'+tv);if(el){if(docMode())se.scrollTop=Math.max(0,el.getBoundingClientRect().top+se.scrollTop-viewTop()-120);else rd.scrollTop=Math.max(0,el.offsetTop-120);}}else se.scrollTop=0;
   rd.style.scrollBehavior='';
   if(fv){const fe=$('#v'+fv);if(fe){
     const end=()=>{fe.classList.remove('flash','sel');};
@@ -2085,10 +2439,10 @@ function fillTranslations(bi,c,lines){
 /* Ridisegna il capitolo mantenendo in vista il versetto che si stava leggendo */
 function renderChapterKeep(){
   const rd=$('#reader');if(!S.loaded)return;
-  const top=rd.getBoundingClientRect().top+8;let anchor=null;
+  const top=viewTop()+8;let anchor=null;
   for(const el of $$('#chapter .v')){if(el.getBoundingClientRect().bottom>top){anchor=+el.dataset.v;break;}}
   renderChapter(S.loaded,S.bi,S.c);
-  if(anchor){const el=$('#v'+anchor);if(el){rd.style.scrollBehavior='auto';rd.scrollTop+=el.getBoundingClientRect().top-top;rd.style.scrollBehavior='';}}
+  if(anchor){const el=$('#v'+anchor);if(el){rd.style.scrollBehavior='auto';scrEl().scrollTop+=el.getBoundingClientRect().top-top;rd.style.scrollBehavior='';}}
 }
 function renderChapter(d,bi,c){
   const art=$('#chapter');art.replaceChildren();art.lang=VERSIONS[curVi()].lang;art.classList.remove('enter');void art.offsetWidth;art.classList.add('enter');
@@ -2117,7 +2471,7 @@ function parseRefText(s){const m=s.match(/^((?:I{1,3}\s+)?[1-3]?\s*[A-Za-zÀ-ù 
 function richInto(parent,t){let it=false;for(const tok of verseStr(t).split(/(\u0001|\u0002|\n)/)){if(tok==='\u0001')it=true;else if(tok==='\u0002')it=false;else if(tok==='\n')parent.append(document.createElement('br'));else if(tok){if(it)parent.append(h('i',{text:tok}));else parent.append(tok);}}}
 function verseNode(t,v,id,c){
   const k=id+'.'+c+'.'+v;const tr=trActive();const poem=!tr&&t.includes('\n');
-  const sp=h(poem||tr?'div':'span',{class:'v'+(poem?' poem':'')+(tr?' tv':'')+((S.multiMode&&S.multiVerses.includes(v))||(!S.multiMode&&S.v===v)?' sel':''),id:'v'+v,'data-v':v,tabindex:0,role:'button','aria-label':'Versetto '+v,on:{click:()=>selectVerse(v),keydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectVerse(v);}}}});
+  const sp=h(poem||tr?'div':'span',{class:'v'+(poem?' poem':'')+(tr?' tv':'')+(S.v===v?' sel':''),id:'v'+v,'data-v':v,tabindex:0,role:'button','aria-label':'Versetto '+v,on:{click:()=>{if(!getSelection().isCollapsed)return;selectVerse(v);},keydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectVerse(v);}}}});
   if(store.hl[k])sp.dataset.hl=store.hl[k];
   const vn=h('sup',{class:'vn',text:v,hidden:tr});
   if(tr){
@@ -2135,72 +2489,40 @@ function renderPager(){
   const p=$('#pager');p.replaceChildren();
   const pv=prevCh(),nx=nextCh();
   p.append(pv?h('button',{type:'button',on:{click:()=>go(pv.bi,pv.c,null)}},h('small',{text:'Precedente'}),h('b',{text:B[pv.bi].n+' '+pv.c})):h('span'),
-           nx?h('button',{type:'button',class:'next',on:{click:()=>go(nx.bi,nx.c,null)}},h('small',{text:'Successivo'}),h('b',{text:B[nx.bi].n+' '+nx.c})):h('span'));
+           nx?h('button',{type:'button',class:'next',on:{click:()=>go(nx.bi,nx.c,null)}},h('small',{text:'Successivo'}),h('b',{text:B[nx.bi].n+' '+nx.c})):(S.pl?h('button',{type:'button',class:'next plend',on:{click:planFinishDay}},h('small',{text:'Piano di lettura'}),h('b',{text:'Giornata completata · Torna alla home'})):h('span')));
 }
-function prevCh(){if(S.c>1)return{bi:S.bi,c:S.c-1};if(S.bi>0)return{bi:S.bi-1,c:B[S.bi-1].v.length};return null;}
-function nextCh(){if(S.c<B[S.bi].v.length)return{bi:S.bi,c:S.c+1};if(S.bi<B.length-1)return{bi:S.bi+1,c:1};return null;}
+function planMark(list,d){const p=store.plan;if(!p||p.d!==d)return;if(p.chkd!==d){p.chkd=d;p.chk=[];}
+  list.forEach(x=>{const k=x.bi+':'+x.c;if(!p.chk.includes(k))p.chk.push(k);});save();}
+function planFinishDay(){const p=store.plan;
+  if(p&&S.pl&&p.d===S.pl.d){planMark(S.pl.items,S.pl.d);p.dd=p.d;p.don=dayNum();save();}
+  showHome();requestAnimationFrame(()=>{const el=$('#hplans');if(el)el.scrollIntoView({block:'center'});});}
+function prevCh(){if(S.pl){const i=S.pl.items.findIndex(x=>x.bi===S.bi&&x.c===S.c);return i>0?S.pl.items[i-1]:null;}
+  if(S.c>1)return{bi:S.bi,c:S.c-1};if(S.bi>0)return{bi:S.bi-1,c:B[S.bi-1].v.length};return null;}
+function nextCh(){if(S.pl){const i=S.pl.items.findIndex(x=>x.bi===S.bi&&x.c===S.c);return i>=0&&i<S.pl.items.length-1?S.pl.items[i+1]:null;}
+  if(S.c<B[S.bi].v.length)return{bi:S.bi,c:S.c+1};if(S.bi<B.length-1)return{bi:S.bi+1,c:1};return null;}
+function clearVerseSel(){S.v=null;S.word=null;$$('#chapter .v.sel').forEach(e=>e.classList.remove('sel'));setHash();renderInspector();}
 function selectVerse(v){
-  if(S.multiMode){
-    S.multiRefText='';
-    const i=S.multiVerses.indexOf(v);if(i>=0)S.multiVerses.splice(i,1);else S.multiVerses.push(v);
-    S.multiVerses.sort((a,b)=>a-b);
-    $$('#chapter .v').forEach(e=>e.classList.toggle('sel',S.multiVerses.includes(+e.dataset.v)));
-    if(S.multiVerses.length)S.v=S.multiVerses[0];else{S.multiMode=false;S.v=null;S.word=null;}
-    updateMultiToolbar();setHash();renderInspector();
-    if(sheetMode()){closeSheet();}
-    return;
-  }
-  if(S.v===v){if(sheetMode()&&!$('#insp').classList.contains('open')){openSheet();return;}S.v=null;S.word=null;$$('#chapter .v.sel').forEach(e=>e.classList.remove('sel'));setHash();renderInspector();closeSheet();return;}
-  if(sheetMode()&&S.v&&S.v!==v){
-    S.multiMode=true;S.multiVerses=[S.v,v].sort((a,b)=>a-b);S.word=null;
-    $$('#chapter .v').forEach(e=>e.classList.toggle('sel',S.multiVerses.includes(+e.dataset.v)));
-    S.v=S.multiVerses[0];updateMultiToolbar();setHash();renderInspector();
-    closeSheet();return;
-  }
+  if(S.v===v){if(sheetMode()&&!$('#insp').classList.contains('open')){openSheet();return;}closeSheet();if(S.v)clearVerseSel();return;}
   S.v=v;S.word=null;if(S.tab==='lex')S.tab='int';
   $$('#chapter .v.sel').forEach(e=>e.classList.remove('sel'));const el=$('#v'+v);if(el)el.classList.add('sel');
   setHash();renderInspector();if(sheetMode())openSheet();
-}
-function updateMultiToolbar(){
-  const b=$('#multiCopyToggle'),off=$('#offtop');
-  if(b){b.classList.toggle('on',S.multiMode);b.setAttribute('aria-pressed',String(S.multiMode));b.setAttribute('aria-label',S.multiMode?'Disattiva selezione multipla':'Attiva selezione multipla');}
-  if(off){if(sheetMode()&&S.multiMode){off.removeAttribute('data-pop');off.setAttribute('aria-label','Copia versetti');off.innerHTML='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="plbl">Copia</span>';}
-    else{off.setAttribute('data-pop','opop');off.setAttribute('aria-label','Scarica per uso offline');off.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="plbl">Offline</span>';}}
-}
-function multiCopyText(){
-  const verses=(S.loaded?.c?.[S.c-1]||[]),nums=S.multiVerses.slice().sort((a,b)=>a-b);
-  const chunks=[];let prev=null;
-  nums.forEach(v=>{if(prev!==null&&v>prev+1)chunks.push('[...]');chunks.push(v+' '+plain(verses[v-1]||''));prev=v;});
-  const refs=B[S.bi].n+' '+S.c+':'+formatVerseRanges(nums);
-  return chunks.join(' ')+' — '+refs+' ('+VERSIONS[curVi()].name+')';
-}
-async function copyMultiVerses(btn){
-  if(!S.multiVerses.length)return;
-  try{await navigator.clipboard.writeText(multiCopyText());}
-  catch(e){if(btn){btn.textContent='Copia non consentita';return;}}
-  if(sheetMode()){
-    S.multiMode=false;S.multiVerses=[];S.multiRefText='';S.v=null;
-    $$('#chapter .v.sel').forEach(e=>e.classList.remove('sel'));
-    updateMultiToolbar();closeSheet();
-  }
 }
 
 function refreshVerse(v){const old=$('#v'+v);if(!old)return;const d=S.loaded;const t=(d.c[S.c-1]||[])[v-1];if(t==null)return;const n=verseNode(t,v,B[S.bi].id,S.c);old.replaceWith(n);}
 
 /* ---------- inspector ---------- */
 function openSheet(){setBarB();$('#insp').classList.add('open');document.body.classList.add('sheet-open');revealVerse();}
-function closeSheet(){const i=$('#insp');i.style.transform='';i.classList.remove('open','tall');document.body.classList.remove('sheet-open');}
+function closeSheet(){const i=$('#insp');i.style.transform='';i.classList.remove('open','tall');document.body.classList.remove('sheet-open');if(S.v&&sheetMode())clearVerseSel();}
 function revealVerse(){
   if(!isPhone()||!S.v)return; /* in orizzontale il pannello e' laterale: il versetto resta visibile */
   setTimeout(()=>{const el=$('#v'+S.v),rd=$('#reader');if(!el)return;
-    const r=el.getBoundingClientRect(),rr=rd.getBoundingClientRect(),top=innerHeight-$('#insp').offsetHeight;
-    if(r.top<rr.top+8||r.bottom>top-16)rd.scrollTop+=r.top-rr.top-24;},80);
+    const r=el.getBoundingClientRect(),rr={top:viewTop()},top=innerHeight-$('#insp').offsetHeight;
+    if(r.top<rr.top+8||r.bottom>top-16)scrEl().scrollTop+=r.top-rr.top-24;},80);
 }
 function curKey(){return B[S.bi].id+'.'+S.c+'.'+S.v;}
 async function renderInspector(){
   const pane=$('#pane');
   $('#tabs').parentElement.hidden=false;
-  if(S.multiMode&&!sheetMode())return renderMultiStudio();
   const translateHeader=$('#lexTranslateHeader');
   translateHeader.disabled=false;
   const onCom=S.tab==='com';
@@ -2911,172 +3233,13 @@ function richDef(parent,t){
     }
   });
 }
-const GOSPEL_MAPS=[
-  {label:'Topografica',url:'https://upload.wikimedia.org/wikipedia/commons/8/87/Herodian_Kingdom_topographic_map.svg'},
-  {label:'Politica',url:'https://upload.wikimedia.org/wikipedia/commons/4/4a/Herodian_Kingdom_political_map.svg'},
-  {label:'Tetrarchia',url:'https://upload.wikimedia.org/wikipedia/commons/9/93/Herodian_Tetrarchy_political_map.svg'},
-  {label:'Archelao',url:'https://upload.wikimedia.org/wikipedia/commons/a/aa/Archelaus_Ethnarchy.svg'},
-  {label:'Provincia Romana',url:'https://upload.wikimedia.org/wikipedia/commons/e/e1/Judaea_Roman_Province.svg'},
-  {label:'Visitazione',url:'https://upload.wikimedia.org/wikipedia/commons/2/27/Visitation_Journey.svg'},
-  {label:'Ministero',url:'https://upload.wikimedia.org/wikipedia/commons/5/59/The_Ministry_of_Jesus.svg'},
-  {label:'Levante Sud',url:'https://upload.wikimedia.org/wikipedia/commons/5/54/Southern_Levant_blank_topographic_map.svg'}
-];
-let activeMapIndex=0;
 function paneMaps(){
   const pane=$('#pane');
   pane.replaceChildren(verseCard());
   pane.append(h('div',{class:'card'},h('h4',{text:'Mappa biblica'}),h('p',{class:'hint',text:'Esplora sulla mappa i luoghi di questo capitolo: ubicazione, ipotesi alternative, versetti e itinerari (Abramo, Esodo, Gesù, Paolo…).'}),h('button',{type:'button',class:'btn rowbtn',text:'Apri la mappa biblica',on:{click:openMap}})));
-  const gospelIds=['MAT','MRK','LUK','JHN'];
-  if(!gospelIds.includes(B[S.bi].id)){
-    pane.append(h('div',{class:'card map-unavailable'},
-      h('h4',{text:'Mappe'}),
-      h('div',{class:'hint',text:'Le mappe non sono disponibili per questa sezione.'})
-    ));
-    return;
-  }
-  const card=h('div',{class:'card map-card'});
-  card.append(h('h4',{text:'Mappe storiche — Vita di Gesù'}));
-  card.append(h('p',{class:'hint',text:'Mappe della Palestina al tempo di Gesù. Seleziona una mappa per esplorarla.'}));
-  const selector=h('div',{class:'map-selector','aria-label':'Seleziona una mappa'});
-  const stage=h('div',{class:'map-stage',tabindex:'0','aria-label':'Mappa. Attiva Esplora per spostarti e ingrandire'});
-  const img=h('img',{class:'map-image',alt:'Mappa storica della Palestina al tempo di Gesù',draggable:'false'});
-  const status=h('div',{class:'map-status'},h('span',{text:'Caricamento mappa…'}));
-  stage.append(img,status);
-  const controls=h('div',{class:'map-controls'});
-  const exploreState=h('span',{class:'st',text:'Off'});
-  const explore=h('button',{type:'button',class:'btn map-explore','aria-pressed':'false','aria-label':'Esplora: attiva o disattiva lo spostamento e lo zoom della mappa'});
-  explore.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
-  explore.append(h('span',{text:'Esplora'}),exploreState);
-  const zoomOut=h('button',{type:'button',class:'btn map-control',text:'−','aria-label':'Riduci zoom',disabled:true});
-  const zoomIn=h('button',{type:'button',class:'btn map-control',text:'+','aria-label':'Aumenta zoom',disabled:true});
-  const reset=h('button',{type:'button',class:'btn map-control',text:'Adatta','aria-label':'Reimposta la mappa'});
-  controls.append(explore,h('span',{class:'map-sep','aria-hidden':'true'}),zoomOut,zoomIn,reset);
-  card.append(selector,stage,controls);
-  pane.append(card);
+}
 
-  let scale=1,tx=0,ty=0,drag=null,pinch=null,exploring=false;
-  const pointers=new Map();
-  /* Interruttore Esplora: OFF = mappa passiva (la pagina scorre sopra la mappa); ON = trascinamento, pinch e zoom */
-  const setExplore=on=>{
-    exploring=on;
-    stage.classList.toggle('exploring',on);
-    explore.setAttribute('aria-pressed',on?'true':'false');
-    exploreState.textContent=on?'On':'Off';
-    zoomIn.disabled=!on;zoomOut.disabled=!on;
-    stage.setAttribute('aria-label',on?'Mappa interattiva: trascina per spostarti, pizzica o usa i controlli per ingrandire':'Mappa. Attiva Esplora per spostarti e ingrandire');
-    if(!on){
-      pointers.forEach((_,id)=>{try{if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);}catch(e){}});
-      pointers.clear();drag=null;pinch=null;
-    }
-  };
-  explore.addEventListener('click',()=>setExplore(!exploring));
-  const clampPan=()=>{
-    if(scale<=1){tx=0;ty=0;return;}
-    const sw=stage.clientWidth,sh=stage.clientHeight;
-    const nw=img.naturalWidth||sw,nh=img.naturalHeight||sh;
-    const fit=Math.min(sw/nw,sh/nh);
-    const cw=nw*fit,ch=nh*fit,ox=(sw-cw)/2,oy=(sh-ch)/2;
-    const minX=sw-(ox+cw)*scale,maxX=-ox*scale;
-    const minY=sh-(oy+ch)*scale,maxY=-oy*scale;
-    tx=Math.min(maxX,Math.max(minX,tx));ty=Math.min(maxY,Math.max(minY,ty));
-  };
-  const paint=()=>{clampPan();img.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;};
-  const resetView=()=>{scale=1;tx=0;ty=0;paint();};
-  const zoom=(factor,cx=stage.clientWidth/2,cy=stage.clientHeight/2)=>{
-    const old=scale,next=Math.min(7,Math.max(1,scale*factor));
-    const ratio=next/old;
-    tx=cx-(cx-tx)*ratio;ty=cy-(cy-ty)*ratio;scale=next;paint();
-  };
-  function choose(i){
-    activeMapIndex=i;
-    [...selector.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
-    status.hidden=false;status.replaceChildren(h('span',{text:'Caricamento mappa…'}));
-    img.onload=()=>{if(img.naturalWidth&&img.naturalHeight)stage.style.aspectRatio=img.naturalWidth+' / '+img.naturalHeight;status.hidden=true;resetView();};
-    img.onerror=()=>{status.hidden=false;status.replaceChildren(h('span',{text:'Impossibile caricare questa mappa. Controlla la connessione.'}));};
-    img.src=GOSPEL_MAPS[i].url;
-    img.alt='Mappa: '+GOSPEL_MAPS[i].label;
-    resetView();
-  }
-  GOSPEL_MAPS.forEach((m,i)=>{
-    const b=h('button',{type:'button',class:'map-choice'+(i===activeMapIndex?' on':''),text:m.label,'aria-pressed':i===activeMapIndex?'true':'false'});
-    b.addEventListener('click',()=>choose(i));selector.append(b);
-  });
-  zoomIn.addEventListener('click',()=>zoom(1.35));
-  zoomOut.addEventListener('click',()=>zoom(1/1.35));
-  reset.addEventListener('click',resetView);
-  stage.addEventListener('wheel',e=>{if(!exploring)return;e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.offsetX,e.offsetY);},{passive:false});
-  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  stage.addEventListener('pointerdown',e=>{
-    if(!exploring)return;
-    if(e.button!==0&&e.pointerType==='mouse')return;
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    try{stage.setPointerCapture(e.pointerId);}catch(err){}
-    if(pointers.size===1)drag={x:e.clientX,y:e.clientY,tx,ty};
-    else if(pointers.size===2){
-      const pts=[...pointers.values()],r=stage.getBoundingClientRect();
-      pinch={distance:Math.max(1,distance(pts[0],pts[1])),scale,cx:(pts[0].x+pts[1].x)/2-r.left,cy:(pts[0].y+pts[1].y)/2-r.top,tx,ty};
-      drag=null;
-    }
-  });
-  stage.addEventListener('pointermove',e=>{
-    if(!exploring||!pointers.has(e.pointerId))return;
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pointers.size>=2&&pinch){
-      const pts=[...pointers.values()],r=stage.getBoundingClientRect(),midX=(pts[0].x+pts[1].x)/2-r.left,midY=(pts[0].y+pts[1].y)/2-r.top;
-      const next=Math.min(7,Math.max(1,pinch.scale*distance(pts[0],pts[1])/pinch.distance));
-      const ratio=next/pinch.scale;
-      tx=midX-(pinch.cx-pinch.tx)*ratio;ty=midY-(pinch.cy-pinch.ty)*ratio;scale=next;paint();
-    }else if(drag){
-      tx=drag.tx+(e.clientX-drag.x);ty=drag.ty+(e.clientY-drag.y);paint();}
-  });
-  const stop=e=>{
-    pointers.delete(e.pointerId);pinch=null;drag=null;
-    if(pointers.size===1){const p=[...pointers.values()][0];drag={x:p.x,y:p.y,tx,ty};}
-  };
-  stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
-  stage.addEventListener('dblclick',e=>{if(!exploring)return;const r=stage.getBoundingClientRect();zoom(scale>1?1/scale:2,e.clientX-r.left,e.clientY-r.top);});
-  choose(activeMapIndex);
-}
-function renderMultiStudio(){
-  const pane=$('#pane');
-  $('#irf').textContent='Copia versetti';$('#isb').textContent='Seleziona i versetti o inserisci un riferimento';
-  $('#lexTranslateHeader').hidden=true;$('#tabs').parentElement.hidden=true;
-  pane.replaceChildren();
-  const search=h('input',{type:'search',class:'multi-ref-search',id:'multiRefInput',placeholder:'Cerca un riferimento · Gen 3:4-7,8-9','aria-label':'Riferimento dei versetti'});
-  search.value=S.multiRefText||'';
-  search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyMultiReference(search.value);}});
-  search.addEventListener('change',()=>applyMultiReference(search.value));
-  pane.append(h('div',{class:'multi-search-wrap'},search));
-  const nums=S.multiVerses.slice().sort((a,b)=>a-b);
-  const ref=nums.length?B[S.bi].n+' '+S.c+':'+formatVerseRanges(nums):'Nessun versetto selezionato';
-  $('#isb').textContent=ref;
-  const copy=h('button',{type:'button',class:'btn',text:'Copia versetti',on:{click:()=>copyMultiVerses(null)}});
-  pane.append(h('div',{class:'actions',style:'margin:12px 0'},copy));
-  if(nums.length){
-    const card=h('div',{class:'card verse-quote multi-result-card'});
-    card.append(h('div',{class:'rf',text:ref}));
-    const body=h('div',{class:'multi-result-text'});let prev=null;
-    nums.forEach(v=>{if(prev!==null&&v>prev+1)body.append(h('span',{class:'multi-gap',text:'[...]'}));body.append(h('p',{text:v+' '+plain((S.loaded?.c?.[S.c-1]||[])[v-1]||'')}));prev=v;});
-    card.append(body);pane.append(card);
-  }
-}
-function formatVerseRanges(nums){
-  const out=[];let a=null,b=null;
-  nums.forEach(v=>{if(a===null){a=b=v;}else if(v===b+1)b=v;else{out.push(a===b?String(a):a+'-'+b);a=b=v;}});
-  if(a!==null)out.push(a===b?String(a):a+'-'+b);return out.join(', ');
-}
-async function applyMultiReference(value){
-  const m=value.trim().match(/^(.+?)\s+(\d+)\s*:\s*(.+)$/);
-  if(!m)return;
-  const parsed=parseRef(m[1]+' '+m[2]);if(!parsed||!parsed.exact||parsed.c<1||parsed.c>B[parsed.bi].v.length)return;
-  if(parsed.bi!==S.bi||parsed.c!==S.c)await go(parsed.bi,parsed.c,null);
-  const max=(S.loaded?.c?.[S.c-1]||[]).length,nums=new Set();
-  for(const part of m[3].split(',')){const r=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!r)return;let a=+r[1],b=+(r[2]||r[1]);if(a<1||b<a||b>max)return;for(let v=a;v<=b;v++)nums.add(v);}
-  S.multiMode=true;S.multiVerses=[...nums].sort((a,b)=>a-b);S.multiRefText=value;S.v=S.multiVerses[0]||null;
-  updateMultiToolbar();
-  $$('#chapter .v').forEach(e=>e.classList.toggle('sel',nums.has(+e.dataset.v)));
-  renderMultiStudio();
-}
+
 function paneNotesLibrary(){
   const pane=$('#pane');pane.replaceChildren();
   const cats=['Studio','Predica','Diario','Osservazioni','Preghiera','Applicazione','Domande'];
@@ -3094,15 +3257,15 @@ function paneNotes(){
   const pane=$('#pane'),k=curKey(),meta=store.ntm[k]||{};pane.replaceChildren();
   const cats=['Studio','Predica','Diario','Osservazioni','Preghiera','Applicazione','Domande'];
   const ref=B[S.bi].n+' '+S.c+':'+S.v;
-  const runs=(()=>{const vs=(S.multiMode&&S.multiVerses.length?[...S.multiVerses]:[S.v]).sort((x,y)=>x-y),o=[];vs.forEach(v=>{const l=o[o.length-1];if(l&&v===l.v2+1)l.v2=v;else o.push({bi:S.bi,c:S.c,v1:v,v2:v});});return o;})();
+  const runs=(()=>{const vs=[S.v].sort((x,y)=>x-y),o=[];vs.forEach(v=>{const l=o[o.length-1];if(l&&v===l.v2+1)l.v2=v;else o.push({bi:S.bi,c:S.c,v1:v,v2:v});});return o;})();
   const COPY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',OK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>';
-  const head=h('div',{class:'note-sheet-head'},h('b',{text:S.multiMode&&S.multiVerses.length>1?(S.multiRefText||ref):ref}));
+  const head=h('div',{class:'note-sheet-head'},h('b',{text:ref}));
   const tl=h('div',{class:'tools'});
   const bmk=h('button',{type:'button',class:'note-ibtn'+(store.bm[k]?' on':''),title:store.bm[k]?'Rimuovi segnalibro':'Aggiungi segnalibro','aria-label':store.bm[k]?'Rimuovi segnalibro':'Aggiungi segnalibro','aria-pressed':String(!!store.bm[k]),on:{click:()=>{if(store.bm[k])delete store.bm[k];else store.bm[k]=1;save();refreshVerse(S.v);paneNotes();if(S.navView==='saved')buildNav();}}});
   bmk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
-  const cpLabel=S.multiMode?'Copia versetti':'Copia versetto';
+  const cpLabel='Copia versetto';
   const cp=h('button',{type:'button',class:'note-ibtn',title:cpLabel,'aria-label':cpLabel});cp.innerHTML=COPY_SVG;
-  cp.addEventListener('click',async()=>{let ok=true;if(S.multiMode){await copyMultiVerses(null);}else{const t=plain((S.loaded.c[S.c-1]||[])[S.v-1]||'');const x='«'+S.v+' '+t+'» — '+B[S.bi].n+' '+S.c+':'+S.v+' ('+VERSIONS[curVi()].name+')';try{await navigator.clipboard.writeText(x);}catch(e){ok=false;}}
+  cp.addEventListener('click',async()=>{let ok=true;{const t=plain((S.loaded.c[S.c-1]||[])[S.v-1]||'');const x='«'+S.v+' '+t+'» — '+B[S.bi].n+' '+S.c+':'+S.v+' ('+VERSIONS[curVi()].name+')';try{await navigator.clipboard.writeText(x);}catch(e){ok=false;}}
     cp.innerHTML=ok?OK_SVG:COPY_SVG;cp.setAttribute('aria-label',ok?'Copiato':'Copia non consentita');cp.title=ok?'Copiato':'Copia non consentita';
     setTimeout(()=>{cp.innerHTML=COPY_SVG;cp.setAttribute('aria-label',cpLabel);cp.title=cpLabel;},1600);});
   tl.append(bmk,cp);head.append(tl);pane.append(head);
@@ -3272,18 +3435,14 @@ function bindUI(){
     if(S.scrimFor==='pop'&&e&&e.clientX!=null){const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.matches&&x.matches('[data-pop]'));if(b){e.stopPropagation();b.click();return;}}
     closeNav();closeSearch();$('#amodal').classList.remove('on');closePops();$('#scrim').classList.remove('on');};
   $('#aclose').onclick=()=>{$('#amodal').classList.remove('on');$('#scrim').classList.remove('on');};
-  $$('[data-pop]').forEach(b=>b.onclick=e=>{if(b.id==='offtop'&&sheetMode()&&S.multiMode){e.preventDefault();copyMultiVerses(null);return;}togglePop(b.dataset.pop,e);});
-  $('#multiCopyToggle').onclick=()=>{S.multiMode=!S.multiMode;S.multiVerses=S.multiMode?(S.v?[S.v]:[]):[];S.multiRefText='';if(!S.multiMode){S.multiVerses=[];S.v=null;$$('#chapter .v.sel').forEach(e=>e.classList.remove('sel'));}updateMultiToolbar();renderInspector();};
-  updateMultiToolbar();
+  $$('[data-pop]').forEach(b=>b.onclick=e=>{togglePop(b.dataset.pop,e);});
   document.addEventListener('click',e=>{if(!e.target.closest('.pop')&&!e.target.closest('[data-pop]'))closePops();});
   /* Home: un tocco fuori dal pannello lo chiude senza attivare quello che c'e' sotto */
   document.addEventListener('click',e=>{const b=document.body;if(!b.classList.contains('home-on')||!b.classList.contains('pop-open'))return;if(e.target.closest('.pop')||e.target.closest('[data-pop]'))return;e.stopPropagation();e.preventDefault();closePops();},true);
   $('#fs').oninput=e=>{store.set.fs=+e.target.value;applySettings();save();};
   $('#topx').oninput=e=>{store.set.top=+e.target.value;applySettings();save();};
   $$('#ffseg button').forEach(b=>b.onclick=()=>{store.set.ff=b.dataset.f;applySettings();save();});
-  $$('#thseg button').forEach(b=>b.onclick=()=>{
-    if(b.dataset.th==='custom'&&!store.set.cu){const r=document.documentElement,g=n=>getComputedStyle(r).getPropertyValue(n).trim(),c={...CU_DEF};['bg','bg2','card','ink','ink2','accent'].forEach(k=>{const x=g('--'+k);if(/^#[0-9a-f]{6}$/i.test(x))c[k]=x;});store.set.cu=c;}
-    store.set.th=b.dataset.th;applySettings();save();});
+  $$('#thseg button').forEach(b=>b.onclick=()=>{store.set.th=b.dataset.th;delete store.set.ac;applySettings();save();});
   $$('#vpop [data-vi]').forEach(b=>b.onclick=()=>setVersion(b.dataset.vi));
   $('#trbtn').onclick=()=>{store.set.tr=!store.set.tr;save();applySettings();if(!S.home){renderChapterKeep();if(S.v)renderInspector();}};
   $$('#navseg button').forEach(b=>b.onclick=()=>{S.navView=b.dataset.v;$$('#navseg button').forEach(x=>x.setAttribute('aria-selected',x===b));buildNav();});
@@ -3299,10 +3458,10 @@ function bindUI(){
   });
 }
 
-function effTheme(){const t=store.set.th;return(t==='light'||t==='dark'||t==='pergamena'||t==='custom')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+function effTheme(){const t=store.set.th;return THEMES.some(x=>x[0]===t)?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
 function updateTabs(){const a=$('#tb-home'),b=$('#tb-books');if(a)a.classList.toggle('on',!!S.home);if(b)b.classList.toggle('on',!S.home);}
 function hideHome(){lockPortrait(false);S.home=false;document.body.classList.remove('home-on');updateTabs();}
-function showHome(){S.home=true;document.body.classList.add('home-on');renderHome();$('#home').scrollTop=0;updateTabs();}
+function showHome(){S.pl=null;S.home=true;document.body.classList.add('home-on');renderHome();$('#home').scrollTop=0;updateTabs();}
 /* Sigle classiche italiane dei libri (titolo su telefono) */
 const ABBR={GEN:'Gn',EXO:'Es',LEV:'Lv',NUM:'Nm',DEU:'Dt',JOS:'Gs',JDG:'Gdc',RUT:'Rt','1SA':'1Sam','2SA':'2Sam','1KI':'1Re','2KI':'2Re','1CH':'1Cr','2CH':'2Cr',EZR:'Esd',NEH:'Ne',EST:'Est',JOB:'Gb',PSA:'Sal',PRO:'Pr',ECC:'Qo',SNG:'Ct',ISA:'Is',JER:'Ger',LAM:'Lam',EZK:'Ez',DAN:'Dn',HOS:'Os',JOL:'Gl',AMO:'Am',OBA:'Abd',JON:'Gio',MIC:'Mi',NAM:'Na',HAB:'Ab',ZEP:'Sof',HAG:'Ag',ZEC:'Zc',MAL:'Ml',MAT:'Mt',MRK:'Mc',LUK:'Lc',JHN:'Gv',ACT:'At',ROM:'Rm','1CO':'1Cor','2CO':'2Cor',GAL:'Gal',EPH:'Ef',PHP:'Fil',COL:'Col','1TH':'1Ts','2TH':'2Ts','1TI':'1Tm','2TI':'2Tm',TIT:'Tt',PHM:'Fm',HEB:'Eb',JAS:'Gc','1PE':'1Pt','2PE':'2Pt','1JN':'1Gv','2JN':'2Gv','3JN':'3Gv',JUD:'Gd',REV:'Ap'};
 /* Titoli e sigle dei libri nella lingua della versione (inglese, spagnolo); per l'italiano restano i nomi del file e ABBR */
@@ -3311,6 +3470,20 @@ const BK_ABBR={en:{GEN:'Gen',EXO:'Exod',LEV:'Lev',NUM:'Num',DEU:'Deut',JOS:'Josh
 function localizeBooks(){if(!B.length)return;const nm=BK_NAMES[VERSIONS[curVi()].lang];B.forEach(b=>{if(b.n0===undefined)b.n0=b.n;b.n=(nm&&nm[b.id])||b.n0;});}
 function abbrOf(bi){const b=B[bi],ab=BK_ABBR[VERSIONS[curVi()].lang];return (ab&&ab[b.id])||ABBR[b.id]||b.ab||b.n;}
 /* ---------- Home ---------- */
+/* Centra le lettere in base all'inchiostro (accenti e code compresi), non alle metriche del font */
+function inkWord(text,he,size){
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),el=document.createElementNS(NS,'text');
+  svg.setAttribute('viewBox','0 0 92 92');svg.setAttribute('class','hwink');el.setAttribute('lang',he?'he':'el');el.textContent=text;svg.append(el);
+  const fam=getComputedStyle(document.documentElement).getPropertyValue(he?'--hebrew':'--greek').trim();
+  const place=()=>{const g=document.createElement('canvas').getContext('2d');let fs=size,m;
+    const measure=()=>{g.font=fs+'px '+fam;m=g.measureText(text);return m.actualBoundingBoxLeft+m.actualBoundingBoxRight;};
+    const w=measure();if(w>68){fs=fs*68/w;measure();}
+    el.style.font=fs+'px '+fam;
+    el.setAttribute('x',46+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2);
+    el.setAttribute('y',46+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);};
+  place();if(document.fonts)document.fonts.load(size+'px '+fam,text).then(place,()=>{});
+  return svg;
+}
 const HSECT=[['Pentateuco','GEN','DEU'],['Storici','JOS','EST'],['Poetici','JOB','SNG'],['Profeti','ISA','MAL'],['Vangeli','MAT','JHN'],['Lettere','ROM','JUD']];
 /* Parola del giorno: [Strong, originale, traslitterazione, significato]. Una al giorno, alternando greco ed ebraico. */
 const WG=[['G0026','ἀγάπη','agapē','amore'],['G0225','ἀλήθεια','alētheia','verità'],['G0932','βασιλεία','basileia','regno'],['G5485','χάρις','charis','grazia'],['G4102','πίστις','pistis','fede, fiducia'],['G1680','ἐλπίς','elpis','speranza'],['G1515','εἰρήνη','eirēnē','pace'],['G3056','λόγος','logos','parola'],['G2222','ζωή','zōē','vita'],['G5457','φῶς','phōs','luce'],['G4151','πνεῦμα','pneuma','spirito, soffio'],['G1343','δικαιοσύνη','dikaiosynē','giustizia'],['G4991','σωτηρία','sōtēria','salvezza'],['G3341','μετάνοια','metanoia','conversione'],['G5479','χαρά','chara','gioia'],['G0040','ἅγιος','hagios','santo'],['G0746','ἀρχή','archē','principio'],['G0266','ἁμαρτία','hamartia','peccato'],['G0859','ἄφεσις','aphesis','perdono'],['G3875','παράκλητος','paraklētos','consolatore, avvocato'],['G1577','ἐκκλησία','ekklēsia','assemblea, chiesa'],['G4561','σάρξ','sarx','carne'],['G1785','ἐντολή','entolē','comandamento'],['G2588','καρδία','kardia','cuore'],['G5590','ψυχή','psychē','anima, vita'],['G1391','δόξα','doxa','gloria'],['G2842','κοινωνία','koinōnia','comunione'],['G1656','ἔλεος','eleos','misericordia'],['G4678','σοφία','sophia','sapienza'],['G0386','ἀνάστασις','anastasis','risurrezione']];
@@ -3366,23 +3539,98 @@ function hmStart(){
   if(!hmBound){hmBound=true;
     home.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.hm-card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});}
 }
+/* ===== Piani di lettura ===== */
+const PLAN_IC={year:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',custom:'<path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>'};
+const planSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+PLAN_IC[k]+'</svg>';
+function planList(p){const a=Math.min(p.from,p.to),z=Math.max(p.from,p.to),list=[];for(let bi=a;bi<=z;bi++)for(let c=1;c<=B[bi].v.length;c++)list.push({bi,c});return list;}
+function planDay(list,d,days){const n=list.length,a=Math.floor((d-1)*n/days),z=Math.max(a+1,Math.floor(d*n/days));return list.slice(a,z);}
+function planLabel(items){const out=[];let cur=null;for(const it of items){if(cur&&cur.bi===it.bi&&it.c===cur.z+1)cur.z=it.c;else{cur={bi:it.bi,a:it.c,z:it.c};out.push(cur);}}return out.map(r=>B[r.bi].n+' '+(r.a===r.z?r.a:r.a+'–'+r.z)).join(', ');}
+function planSet(p){store.plan={...p,d:1,t0:dayNum()};save();renderPlans();}
+function planDialog(){
+  const opts=B.map((b,i)=>'<option value="'+i+'">'+b.n+'</option>').join('');
+  const ov=document.createElement('div');ov.className='pl-ov';
+  ov.innerHTML='<div class="pl-box" role="dialog" aria-modal="true" aria-label="Piano personalizzato"><span class="pl-grab" aria-hidden="true"></span><div class="plo-row"><div class="plo-b"><div class="pl-t big">Piano personalizzato</div><div class="pl-d">Scegli da quale libro a quale libro leggere e in quanti giorni.</div></div><div class="plo-tile sm" aria-hidden="true">'+planSvg('custom')+'</div></div><label for="plf">Dal libro</label><select id="plf">'+opts+'</select><label for="plt">Al libro</label><select id="plt">'+opts+'</select><label for="pld">In quanti giorni</label><input id="pld" type="number" inputmode="numeric" min="1" max="730" value="30"><div class="pl-sum" id="pls"></div><div class="pl-row"><button type="button" class="hresume pl-prime" id="plok">Inizia il piano</button><button type="button" class="hresume" id="plno">Annulla</button></div></div>';
+  document.body.appendChild(ov);
+  const f=$('#plf',ov),t=$('#plt',ov),d=$('#pld',ov),s=$('#pls',ov);
+  f.value=String(Math.max(0,idIdx('MAT')));t.value=String(Math.max(0,idIdx('JHN')));
+  const calc=()=>{const a=+f.value,z=+t.value,n=planList({from:a,to:z}).length,dd=Math.max(1,Math.min(Math.round(+d.value)||1,n));s.textContent=n+' capitoli in '+dd+(dd===1?' giorno':' giorni')+' · circa '+(n/dd).toFixed(1).replace('.',',')+' al giorno';return{a,z,dd};};
+  [f,t,d].forEach(x=>x.addEventListener('input',calc));calc();
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  $('#plno',ov).onclick=close;
+  $('#plok',ov).onclick=()=>{const{a,z,dd}=calc();close();planSet({t:'custom',from:Math.min(a,z),to:Math.max(a,z),days:dd});};
+}
+function renderPlans(){
+  const box=$('#hplans'),top=$('#hplantop'),hd=$('#hplans-h');if(!box||!B.length)return;
+  const p=store.plan;
+  if(top)top.innerHTML='';if(hd)hd.hidden=false;
+  /* calendario: un giorno completato resta tale fino a domani; poi il piano propone il successivo */
+  if(p&&p.dd===p.d&&p.don!=null&&p.don<dayNum()){p.d++;p.chk=[];p.chkd=p.d;p.dd=null;p.don=null;save();}
+  if(!p){
+    const n=B.reduce((t,b)=>t+b.v.length,0),pd=(n/365).toFixed(1).replace('.',',');
+    box.innerHTML='<div class="pl-grid">'
+      +'<div class="pl-card hm-card plo"><div class="plo-row"><div class="plo-b"><div class="pl-t">Bibbia in un anno</div><div class="pl-d">Da Genesi ad Apocalisse in 365 giorni, circa '+pd+' capitoli al giorno.</div></div><div class="plo-tile" aria-hidden="true">'+planSvg('year')+'</div></div><button type="button" class="hresume" data-pl="year">Inizia il piano</button></div>'
+      +'<div class="pl-card hm-card plo"><div class="plo-row"><div class="plo-b"><div class="pl-t">Piano personalizzato</div><div class="pl-d">Scegli da quale libro a quale libro leggere e in quanti giorni.</div></div><div class="plo-tile" aria-hidden="true">'+planSvg('custom')+'</div></div><button type="button" class="hresume" data-pl="custom">Crea il tuo piano</button></div>'
+      +'</div>';
+  }else{
+    const list=planList(p),days=Math.max(1,Math.min(p.days,list.length));
+    const done=p.dd===p.d,fin=p.d>days||(done&&p.d>=days);
+    const title=p.t==='year'?'Bibbia in un anno':'Piano personalizzato';
+    const tl='<div class="plo-tile sm" aria-hidden="true">'+planSvg(p.t==='year'?'year':'custom')+'</div>';
+    const eb='<div class="pl2-eb">Piano · '+title+'</div>';
+    const chg='<button type="button" class="pl2-chg" data-pl="change">Cambia piano</button>';
+    if(fin){
+      box.innerHTML='<div class="pl-card plan2"><div class="plo-row"><div class="plo-b">'+eb+'<div class="pl2-t">Piano completato</div><div class="pl2-d">Hai letto tutti i '+list.length+' capitoli in programma.</div></div>'+tl+'</div><button type="button" class="hresume" data-pl="change">Scegli un nuovo piano</button></div>';
+    }else{
+      const items=planDay(list,p.d,days),chk=(p.chkd===p.d&&p.chk)||[];
+      const rows=items.map(it=>{const k=it.bi+':'+it.c,on=chk.includes(k),nm=B[it.bi].n+' '+it.c;
+        return '<div class="pl2-row'+(on?' on':'')+'"><button type="button" class="pl2-ck" data-pl="chk" data-k="'+k+'" role="checkbox" aria-checked="'+on+'" aria-label="Segna come letto: '+nm+'">'+(on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</button><button type="button" class="pl2-go" data-pl="open" data-bi="'+it.bi+'" data-c="'+it.c+'">'+nm+'</button></div>';}).join('');
+      const head=done?'<div class="pl2-t">Giorno '+p.d+' completato</div><div class="pl2-d">Il giorno '+(p.d+1)+' ti aspetta domani.</div>':'<div class="pl2-t">Giorno '+p.d+' di '+days+'</div>';
+      const nxt=done?'<button type="button" class="hresume" data-pl="nextday">Continua con il giorno '+(p.d+1)+'</button>':'';
+      box.innerHTML='<div class="pl-card plan2'+(done?' isdone':'')+'"><div class="plo-row"><div class="plo-b">'+eb+head+'</div>'+tl+'</div><div class="pl2-list">'+rows+'</div>'+nxt+chg+'</div>';
+    }
+  }
+  const onPl=e=>{const b=e.target.closest('[data-pl]');if(!b)return;const a=b.dataset.pl,pp=store.plan;
+    if(a==='year')planSet({t:'year',from:0,to:B.length-1,days:365});
+    else if(a==='custom')planDialog();
+    else if(a==='read'&&pp){const l=planList(pp),dd=Math.max(1,Math.min(pp.days,l.length)),it=planDay(l,pp.d,dd);if(it.length)go(it[0].bi,it[0].c,null);}
+    else if(a==='done'&&pp){pp.d++;save();renderPlans();}
+    else if(a==='open'&&pp){const l=planList(pp),dd=Math.max(1,Math.min(pp.days,l.length)),it=planDay(l,pp.d,dd);
+      S.pl={items:it,d:pp.d,cur:-1};go(+b.dataset.bi,+b.dataset.c,null);}
+    else if(a==='nextday'&&pp){pp.d++;pp.chk=[];pp.chkd=pp.d;pp.dd=null;pp.don=null;save();renderPlans();}
+    else if(a==='chk'&&pp){const l=planList(pp),dd=Math.max(1,Math.min(pp.days,l.length)),it=planDay(l,pp.d,dd),k=b.dataset.k;
+      if(pp.chkd!==pp.d){pp.chkd=pp.d;pp.chk=[];}
+      const i=pp.chk.indexOf(k);if(i>=0)pp.chk.splice(i,1);else pp.chk.push(k);
+      if(it.length&&it.every(x=>pp.chk.includes(x.bi+':'+x.c))){pp.dd=pp.d;pp.don=dayNum();}
+      else if(pp.dd===pp.d){pp.dd=null;pp.don=null;}
+      save();renderPlans();}
+    else if(a==='change'){if(!pp||pp.d>Math.min(pp.days,planList(pp).length)||confirm('Vuoi cambiare piano? I progressi di questo piano andranno persi.')){store.plan=null;save();renderPlans();}}
+  };
+  [box,top].forEach(el=>{if(el)el.onclick=onPl;});
+}
 function renderHome(){
   homeDay=dayNum();lockPortrait(true);
-  $('#hdate').textContent=homeDateText();
+  $('#hdate').textContent=homeDateText();$('#hgreet').textContent=greetText();requestAnimationFrame(fitGreet);
   hmStats();
+  renderPlans();
   /* Continua a leggere */
   const hadLast=!!lastPos(),last=lastPos()||{bi:idIdx('JHN'),c:1};
   const cont=$('#hcont');cont.replaceChildren();
   const ex=h('div',{class:'hcx'},h('div',{class:'skeleton skel-line long'}),h('div',{class:'skeleton skel-line mid'}));
   getIt(B[last.bi].id).then(d=>{ex.textContent=plain((d.c[last.c-1]||[''])[0]);}).catch(()=>ex.replaceChildren());
   const resume=()=>go(last.bi,last.c,null);
-  cont.append(h('div',{class:'hcont hm-card',on:{click:resume}},h('div',{class:'heb',text:hadLast?'Continua a leggere':'Inizia a leggere'}),h('div',{class:'hct',text:B[last.bi].n+' '+last.c}),ex,
-    h('button',{type:'button',class:'hgo',text:hadLast?'Riprendi la lettura':'Comincia',on:{click:e=>{e.stopPropagation();resume();}}})));
+  const tile=h('div',{class:'hbib','aria-hidden':'true'});
+  tile.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>';
+  const cta=h('button',{type:'button',class:'hresume','aria-label':(hadLast?'Riprendi la lettura: ':'Comincia: ')+B[last.bi].n+' '+last.c,on:{click:e=>{e.stopPropagation();resume();}}});
+  cta.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>'+(hadLast?'Riprendi la lettura':'Inizia a leggere')+'</span>';
+  cont.append(h('div',{class:'hcont hm-card',on:{click:resume}},h('div',{class:'hcrow'},tile,h('div',{class:'hcb'},h('div',{class:'heb',text:hadLast?'Continua a leggere':'Inizia a leggere'}),h('div',{class:'hct',text:B[last.bi].n+' '+last.c}),ex)),cta));
   /* Parola del giorno */
   const w=wordOfDay(),he=w[0][0]==='H';
   const arrow=h('span',{class:'hwgo','aria-hidden':'true'});arrow.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+  const wl=(w[1].normalize('NFC').match(/\P{M}\p{M}*/gu)||[w[1]]),wShow=wl.length<=4?{t:w[1],fs:Math.min(he?40:36,Math.floor(72/(wl.length*.6)))}:{t:wl.slice(0,2).join(''),fs:he?40:36};
   $('#hword').replaceChildren(h('button',{type:'button',class:'hword hm-card','aria-label':'Parola del giorno: '+w[2]+', '+w[3]+'. Apri il lessico',on:{click:()=>openStrong(w[0])}},
-    h('div',{class:'hwb'},h('div',{class:'heb',text:'Parola del giorno'}),h('div',{class:'hwlw'},h('span',{class:'hwl',lang:he?'he':'el',dir:he?'rtl':'ltr',text:w[1]})),h('div',{class:'hwt'},h('i',{text:w[2]}),' · '+sdisp(w[0])),h('div',{class:'hwg',text:w[3]})),arrow));
+    h('div',{class:'hcb'},h('div',{class:'heb',text:'Parola del giorno'}),h('div',{class:'hct',text:w[3]}),h('div',{class:'hwt'},h('i',{text:w[2]}),' · '+sdisp(w[0]))),
+    h('div',{class:'hwtile','aria-hidden':'true'},inkWord(wShow.t,he,wShow.fs))));
   /* Sezioni */
   $('#hsecs').replaceChildren(...HSECT.filter(([n,a,z])=>idIdx(a)>=0&&idIdx(z)>=0).map(([n,a,z],i)=>{const cnt=idIdx(z)-idIdx(a)+1;
     return h('button',{type:'button',class:'hsec hm-card',style:'--i:'+i,on:{click:()=>openSection(a)}},h('span',{class:'hsn',text:n}),h('span',{class:'hss',text:B[idIdx(a)].n+' – '+B[idIdx(z)].n}),h('span',{class:'hsc',text:cnt+(cnt===1?' libro':' libri')}));}));
@@ -3393,7 +3641,7 @@ function renderHome(){
     /* su telefono la tendina si alza subito sul versetto 1 del capitolo, come per il Lessico */
     await go(last.bi,last.c,1,{open:true,quiet:sheetMode()});
     if(sheetMode())openSheet();};
-  $('#htools').replaceChildren(...HM_TOOLS.map(([t,n,d,p],i)=>{const ic=h('span',{class:'hm-ti','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';
+  $('#htools')&&$('#htools').replaceChildren(...HM_TOOLS.map(([t,n,d,p],i)=>{const ic=h('span',{class:'hm-ti','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';
     return h('button',{type:'button',class:'hm-tool hm-card',style:'--i:'+i,on:{click:()=>openTool(t)}},ic,h('span',{class:'hm-tt',text:n}),h('span',{class:'hm-td',text:d}));}));
   /* Recenti (escluso il capitolo gia' nella card Continua) */
   const rl=$('#hrecent');rl.replaceChildren();
@@ -3406,37 +3654,79 @@ function renderHome(){
   hmStart();
 }
 /* la home si aggiorna da sola al cambio di giorno */
-function homeTick(){if(S.home&&homeDay!==dayNum())renderHome();}
+/* telefono, lettura: altezza della barra fissa + blocco della pagina mentre Cerca, Libri o le tendine sono aperti */
+(function(){
+  const b=document.body,bar=document.getElementById('bar');if(!bar)return;
+  const root=document.documentElement;
+  const barH=()=>{root.style.setProperty('--barh',(bar.offsetHeight||0)+'px');};
+  barH();addEventListener('resize',barH);addEventListener('orientationchange',barH);
+  if('ResizeObserver' in window)new ResizeObserver(()=>{barH();if(typeof setBarB==='function')setBarB();}).observe(bar);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(barH);
+  const LOCK=['search-open','nav-open','pop-open','saved-open'];
+  let y=null;
+  function sync(){
+    const want=docMode()&&LOCK.some(c=>b.classList.contains(c));
+    if(want&&y===null){
+      y=window.scrollY;
+      b.style.cssText+=';position:fixed;left:0;right:0;width:100%;top:-'+y+'px';
+    }else if(!want&&y!==null){
+      const t=y;y=null;
+      b.style.position='';b.style.left='';b.style.right='';b.style.width='';b.style.top='';
+      window.scrollTo(0,t);
+    }
+  }
+  new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']});
+})();
+
+/* il saluto resta su una riga: se non ci sta, si rimpicciolisce un po' */
+function fitGreet(){const g=document.getElementById('hgreet');if(!g||!g.clientWidth)return;
+  g.style.fontSize='';g.style.whiteSpace='';
+  let fs=parseFloat(getComputedStyle(g).fontSize);const lh=1.08;
+  while(g.scrollHeight>fs*lh*1.5&&fs>22){fs-=1;g.style.fontSize=fs+'px';}}
+addEventListener('resize',()=>fitGreet());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitGreet());
+function greetText(){const h=new Date().getHours();return h>=5&&h<14?'Buongiorno':h>=14&&h<18?'Buon pomeriggio':'Buonasera';}
+function homeTick(){const g=$('#hgreet');if(g&&g.textContent!==greetText()){g.textContent=greetText();fitGreet();}if(S.home&&homeDay!==dayNum())renderHome();}
 setInterval(homeTick,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)homeTick();});
 addEventListener('focus',homeTick);
 function lastPos(){const l=store.last;if(!l)return null;const bi=idIdx(l.id);return bi<0?null:{bi,c:Math.min(l.c,B[bi].v.length),v:null};}
+function openStoria(){location.href='storia/index.html';}
 function openMap(){const id=B[S.bi].id.toLowerCase(),c=S.c;location.href='mappa/index.html?from='+encodeURIComponent(id+'-'+c+(S.v?'-'+S.v:''))+'#ch='+id+'-'+c;}
 function setNavView(v){S.navView=v;$$('#navseg button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));buildNav();syncNavFlags();}
 function bindExtra(){setTimeout(bindMobile,0);setTimeout(bindDiag,0);setTimeout(bindHeal,0);
   $('#tb-books').onclick=()=>{setNavView('books');openNav();};
   $('#tb-saved').onclick=()=>{setNavView('saved');openNav();};
   $('#tb-search').onclick=openSearch;
-  $('#tb-map').onclick=openMap;$('#mapbtn').onclick=openMap;
-  $('#tb-home').onclick=showHome;$('.brand').onclick=showHome;$('.hbrand').onclick=showHome;
+  $('#tb-map').onclick=openMap;$('#mapbtn').onclick=openMap;$('#stobtn').onclick=openStoria;$('#home-sto').onclick=openStoria;
+  $('#tb-home').onclick=showHome;$('#homebtn').onclick=showHome;$('.hbrand').onclick=showHome;
   $('#hsearch').onclick=openSearch;
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!['light','dark','pergamena','custom'].includes(store.set.th))applySettings();});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!store.set.th)applySettings();});
   const rd=$('#reader'),pg=$('#prog');
-  rd.addEventListener('scroll',()=>{const m=rd.scrollHeight-rd.clientHeight;pg.style.transform='scaleX('+(m>0?rd.scrollTop/m:0)+')';},{passive:true});
+  const updProg=()=>{const e=scrEl(),m=docMode()?e.scrollHeight-innerHeight:e.scrollHeight-e.clientHeight;pg.style.transform='scaleX('+(m>0?Math.min(1,e.scrollTop/m):0)+')';};
+  rd.addEventListener('scroll',updProg,{passive:true});addEventListener('scroll',updProg,{passive:true});
   let sx=null,sy=0,st=0;
   rd.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();}else sx=null;},{passive:true});
   rd.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
     if(!document.body.classList.contains('ink-on')&&Date.now()-st<600&&Math.abs(dx)>85&&Math.abs(dy)<45&&!String(getSelection()).length){ /* con la penna attiva lo swipe tra capitoli è bloccato */const p=dx<0?nextCh():prevCh();p&&go(p.bi,p.c,null);}},{passive:true});
   let gy=null;const insp=$('#insp');
-  const ob=$('#offbtn');
-  ob.onclick=async()=>{
-    if(!('caches' in window)){$('#offhint').textContent='Questo browser non supporta l\'uso offline.';return;}
-    ob.disabled=true;const files=['mappa/data/places.json','mappa/data/geo.json','mappa/data/journeys.json','mappa/data/base.json','data/meta.json','data/conc.json','data/lex_g.json','data/lex_h.json',...B.flatMap(b=>['data/it/'+b.id+'.json','data/or/'+b.id+'.json',...['nr','lnd','kjv','nkjv','rvr'].map(k=>VERSIONS[k].path+b.id+'.json')])];
-    const c=await caches.open('godeep-data-v1');let n=0;const q=[...files];
-    async function w(){while(q.length){const f=q.shift();try{if(!(await c.match(f)))await c.add(f);}catch(e){}n++;ob.textContent='Scarico… '+Math.round(n/files.length*100)+'%';}}
-    await Promise.all([w(),w(),w(),w()]);
-    ob.textContent='Disponibile offline ✓';$('#offhint').textContent='Fatto. Puoi usare l\'app anche senza connessione.';
+  const books=p=>B.map(b=>p+b.id+'.json');
+  const packs={
+    offbtn:()=>['data/meta.json',...['places','geo','journeys','base','periods','territories'].map(k=>'mappa/data/'+k+'.json'),...books(VERSIONS[curVi()].path)],
+    offtr:()=>Object.keys(VERSIONS).filter(k=>k!==curVi()).flatMap(k=>books(VERSIONS[k].path)),
+    offor:()=>['data/conc.json','data/lex_g.json','data/lex_h.json',...books('data/or/')]
   };
+  packs.offall=()=>[...packs.offbtn(),...packs.offtr(),...packs.offor()];
+  Object.entries(packs).forEach(([id,list])=>{const ob=$('#'+id);ob.onclick=async()=>{
+    const hint=$('#offhint');
+    if(!('caches' in window)){hint.textContent='Questo browser non supporta l\'uso offline.';return;}
+    ob.disabled=true;const label=ob.dataset.label||(ob.dataset.label=ob.textContent);
+    const files=list(),c=await caches.open('godeep-data-v1');let n=0,ko=0;const q=[...files];
+    async function w(){while(q.length){const f=q.shift();try{if(!(await c.match(f)))await c.add(f);}catch(e){ko++;}n++;ob.textContent='Scarico… '+Math.round(n/files.length*100)+'%';}}
+    await Promise.all([w(),w(),w(),w()]);
+    if(ko){ob.disabled=false;ob.textContent=label;hint.textContent='Download incompleto: '+ko+' file non scaricati. Controlla la connessione e riprova.';return;}
+    ob.textContent=label.replace(/ \(.*\)$/,'')+' ✓';hint.textContent='Fatto. Questi contenuti funzionano anche senza connessione.';
+  };});
 }
 function bindMobile(){
   const pop=$('#pop'),scrim=$('#scrim'),insp=$('#insp'),q=$('#q'),root=document.documentElement.style;
@@ -3478,10 +3768,10 @@ function bindHeal(){
   document.body.append(veil);
   function stuck(){return stand()&&isPhone()&&!document.body.classList.contains('kb')&&(maxVH-innerHeight>4||screen.height-innerHeight>4);}
   function heal(){
-    if(busy||!stuck())return;busy=true;
-    const app=$('#app'),rd=$('#reader'),st=rd?rd.scrollTop:0;
+    if(busy||!stuck())return;const sl=getSelection();if(sl&&!sl.isCollapsed)return;busy=true;
+    const app=$('#app'),se=scrEl(),st=se?se.scrollTop:0;
     veil.style.opacity='1';
-    setTimeout(()=>{app.style.display='none';void app.offsetHeight;app.style.display='';if(rd)rd.scrollTop=st;
+    setTimeout(()=>{app.style.display='none';void app.offsetHeight;app.style.display='';if(se)se.scrollTop=st;
       setTimeout(()=>{veil.style.opacity='0';busy=false;},120);},150);
   }
   const later=ms=>setTimeout(heal,ms);
@@ -3670,26 +3960,83 @@ if(SW_OK){
    toglie la copia dell'app salvata sul dispositivo e la riscarica, cosi' alla riapertura parte la versione nuova.
    I dati scaricati per l'uso offline (cache "data") restano. */
 (function(){
-  const APP_BUILD='2026-11-27T10:20:00+01:00';
+  const APP_BUILD='2026-12-04T20:00:00+01:00';
   const btn=document.getElementById('appupdatebtn'),hint=document.getElementById('appupdatehint');if(!btn)return;
-  const say=t=>{hint.textContent=t;};
+  const say=(t,n)=>{hint.textContent=t;hint.classList.toggle('new',!!n);};
+  /* bollino rosso sui pulsanti (download, menu \u22ef) e avviso nel pannello */
+  const mark=on=>{
+    ['offtop','home-off','morebtn','mi-off'].forEach(id=>{const e=document.getElementById(id);if(e){e.classList.toggle('upd',on);if(id!=='mi-off'){if(on)e.dataset.t0=e.title||'';e.title=on?'Nuovo aggiornamento disponibile':(e.dataset.t0||'');}}});
+    if(on)say('Nuovo aggiornamento disponibile. Tocca Aggiorna per installarlo.',true);
+    else if(hint.classList.contains('new'))say('');
+  };
+  /* impronta (ETag o data di modifica) della pagina online: letta all'apertura e riletta al tocco su Aggiorna.
+     Se cambia, c'e' una nuova versione anche quando APP_BUILD non e' stato aggiornato. */
+  const pageTag=async()=>{try{const x=new URL(location.href);x.hash='';x.search='';const r=await fetch(x.toString(),{method:'HEAD',cache:'no-store'});return r.ok?(r.headers.get('etag')||r.headers.get('last-modified')||''):'';}catch(e){return '';}};
+  let baseTag='',netOk=false;
+  if(SW_OK)addEventListener('load',()=>{pageTag().then(t=>{baseTag=t;});},{once:true});
   async function remoteIsNewer(){
+    netOk=false;
     try{
-      const u=new URL(location.href);u.hash='';u.searchParams.set('chk',String(Date.now()));
-      const r=await fetch(u.toString(),{cache:'no-store'});if(!r.ok)return false;
-      const m=(await r.text()).match(/APP_BUILD\s*=\s*'([^']+)'/);if(!m)return false;
-      const remote=new Date(m[1]).getTime(),local=new Date(APP_BUILD).getTime();
-      return !Number.isNaN(remote)&&remote>local;
-    }catch(e){return false;}
+      const u=new URL(location.href);u.hash='';u.searchParams.set('chk','1');
+      const r=await fetch(u.toString(),{cache:'no-store'});
+      if(r.ok){
+        netOk=true;
+        const m=(await r.text()).match(/APP_BUILD\s*=\s*'([^']+)'/);
+        if(m){const remote=new Date(m[1]).getTime(),local=new Date(APP_BUILD).getTime();if(!Number.isNaN(remote)&&remote>local)return true;}
+      }
+    }catch(e){}
+    const t=await pageTag();
+    if(!(baseTag&&t&&t!==baseTag))return false;
+    await new Promise(r=>setTimeout(r,1500));
+    return (await pageTag())===t;
   }
   async function applyUpdate(){
     try{const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}catch(e){}
     try{const keys=await caches.keys();await Promise.all(keys.filter(k=>!/data/i.test(k)).map(k=>caches.delete(k)));}catch(e){}
-    try{const u=new URL(location.href);u.hash='';u.search='';await fetch(u.toString(),{cache:'reload'});}catch(e){}
+    try{const u=new URL(location.href);u.hash='';await fetch(u.toString(),{cache:'reload'});u.search='';await fetch(u.toString(),{cache:'reload'});}catch(e){}
+  }
+  /* controllo automatico: all'apertura, al ritorno sull'app e ogni tanto mentre e' aperta.
+     Nell'app aggiunta alla Home (iOS) l'app resta "congelata" in memoria e al ritorno visibilitychange puo' non arrivare,
+     oppure arriva quando la rete non e' ancora pronta: per questo si ascoltano piu' eventi, non ci si fida di navigator.onLine
+     e il blocco anti-ripetizione scatta solo se il controllo ha davvero raggiunto il server (altrimenti si riprova a breve). */
+  let lastCheck=0,running=false,retries=0,marked=false;
+  async function checkNow(force){
+    if(!SW_OK||running||btn.disabled||marked||document.visibilityState==='hidden')return;
+    if(!force&&Date.now()-lastCheck<2*60*1000)return;
+    running=true;
+    let pending=false,newer=false;
+    try{
+      try{
+        const reg=await navigator.serviceWorker.getRegistration();
+        if(reg){
+          await reg.update();
+          const w=reg.installing;
+          if(w&&w.state!=='installed'&&w.state!=='activated'&&w.state!=='redundant'){
+            await new Promise(res=>{const t=setTimeout(res,20000);w.addEventListener('statechange',()=>{if(w.state==='installed'||w.state==='activated'||w.state==='redundant'){clearTimeout(t);res();}});});
+          }
+        }
+      }catch(e){}
+      /* un service worker "in attesa" non basta: puo' esserci anche quando la pagina e' gia' l'ultima. Conta solo la pagina online. */
+      newer=await remoteIsNewer();
+      if(newer){marked=true;mark(true);}
+      if(netOk||newer){lastCheck=Date.now();retries=0;}
+      else if(retries<4){retries++;setTimeout(()=>checkNow(true),12000);}
+    }finally{running=false;}
+  }
+  if(SW_OK){
+    addEventListener('load',()=>setTimeout(()=>checkNow(true),2500),{once:true});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(checkNow,400);});
+    document.addEventListener('resume',()=>setTimeout(checkNow,400));
+    addEventListener('pageshow',()=>setTimeout(checkNow,400));
+    addEventListener('focus',()=>setTimeout(checkNow,400));
+    addEventListener('online',()=>setTimeout(()=>checkNow(true),800));
+    /* rete di sicurezza: se l'app non riceve alcun evento al ritorno, il primo tocco o il timer avviano comunque il controllo (limitato a uno ogni 2 minuti) */
+    addEventListener('pointerdown',()=>checkNow(),{passive:true});
+    setInterval(()=>checkNow(),60*1000);
   }
   btn.onclick=async()=>{
     if(!SW_OK){say('L\u2019aggiornamento funziona solo quando l\u2019app \u00e8 aperta da un indirizzo web (https).');return;}
-    btn.disabled=true;say('Controllo aggiornamenti\u2026');
+    btn.disabled=true;say('Controllo aggiornamenti\u2026');let reloading=false;
     try{
       let pending=false;
       try{
@@ -3702,11 +4049,13 @@ if(SW_OK){
         pending=!!((w&&w.state!=='redundant'||reg.waiting)&&navigator.serviceWorker.controller);
       }catch(e){}
       if(pending||await remoteIsNewer()){
+        say('Aggiornamento in corso\u2026');
         await applyUpdate();
-        say('Nuova versione pronta: chiudi l\u2019app e riaprila per usarla.');
-      }else say('L\u2019app \u00e8 gi\u00e0 aggiornata.');
+        reloading=true;mark(false);marked=false;say('Nuova versione pronta: l\u2019app si riavvia\u2026');
+        setTimeout(()=>{try{const u=new URL(location.href);u.searchParams.set('u',Date.now());location.replace(u.toString());}catch(e){location.reload();}},700);
+      }else{mark(false);marked=false;say('L\u2019app \u00e8 gi\u00e0 aggiornata.');}
     }catch(e){say('Controllo non riuscito. Verifica la connessione e riprova.');}
-    finally{btn.disabled=false;}
+    finally{if(!reloading)btn.disabled=false;}
   };
 })();
 </script>
@@ -3717,6 +4066,105 @@ if(SW_OK){
 #a2hs p{margin:0 0 12px;font-size:14px;color:var(--ink2)}
 #a2hs .actions{justify-content:flex-end}
 body.nav-open #a2hs,body.sheet-open #a2hs,body.search-open #a2hs,body.kb #a2hs{display:none}
+
+/* ===== Telefono, lettura: scorre la pagina intera (selezione nativa iOS) ===== */
+@media (max-width:760px){
+  html{height:auto}
+  body:not(.home-on){height:auto;min-height:100%;overflow-x:hidden;overflow-y:visible}
+  /* #app e' un contesto di sovrapposizione (come quando era fixed): barra sotto Cerca, tendine e Libri */
+  body:not(.home-on) #app{position:relative;z-index:0;display:block;height:auto;min-height:100vh;min-height:100dvh;padding-top:var(--barh,0px)}
+  body:not(.home-on) #bar{position:fixed;top:0;left:0;right:0}
+  body:not(.home-on) #body{display:block;position:static}
+  body:not(.home-on) #reader{overflow:visible;height:auto;min-height:0;scroll-behavior:auto}
+  .scrim{touch-action:none}
+  /* le tendine in alto (Aa, versione, offline) finiscono sotto la barra, come Libri */
+  .pop,#pop{max-height:calc(100vh - var(--barb,12dvh) - 6px);max-height:calc(100dvh - var(--barb,12dvh) - 6px)}
+}
+
+@media (max-width:760px){#bar #mapbtn,#bar #inkbtn{display:none!important}}
+/* ===== Tablet e computer: stesse pillole dell'iPhone, niente menu ⋯ ===== */
+@media (min-width:761px){
+  #morebtn,#mpop{display:none!important}
+  #app{grid-template-columns:minmax(0,1fr)}
+  #bar{min-width:0!important;width:auto!important;justify-self:stretch!important}
+  #bar #mapbtn,#bar #offtop,#bar #inkbtn,#bar #trbtn:not([hidden]){display:inline-flex!important}
+  body.ink-on #bar #inkbtn{display:inline-flex!important}
+  #bar #searchbtn{order:0}#bar #verbtn{order:1}#bar #notesbtn{order:2}#bar #stobtn{order:3}#bar #mapbtn{order:4}#bar #inkbtn{order:5}#bar #offtop{order:6}#bar #trbtn{order:7}#bar #setbtn{order:8}
+  body.home-on #bar #inkbtn{display:none!important}
+  #bar #stobtn .stl{display:inline}
+  #bar .pillb,#bar #verbtn,#bar #notesbtn,#bar #stobtn,#bar #offtop,#bar #trbtn,#bar #mapbtn,#bar #inkbtn{width:auto;min-width:0;padding:0 16px 0 14px;gap:7px;justify-content:center;flex:none;align-items:center}
+  #bar #verbtn{padding:0 16px}
+  #bar #inkbtn.on{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+  #bar .baract{flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:5px 6px;margin:-5px 0;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
+  #bar .baract::-webkit-scrollbar{display:none}
+  #bar #setbtn,#bar #searchbtn,#bar #navtoggle,#bar .brand,#bar #navpill{flex:none}
+  #bar .spacer{flex:1 1 0;min-width:0}
+}
+
+/* ===== Tablet e computer: Libri e Studio come due isole fluttuanti ===== */
+@media (min-width:761px) and (min-height:521px){
+  body:not(.home-on) #body{padding:2px 12px 12px;gap:12px}
+  #nav,#insp{border:0;border-radius:28px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05),0 12px 36px rgba(0,0,0,.10)}
+  #nav{background:var(--card);overflow-y:auto}
+  #nav .navhead{background:var(--card)}
+  #insp,#insp .ihead,#insp #pane{background:var(--card)}
+  #reader{border-radius:0}
+  /* le ombre delle isole stanno sopra il testo: niente bordo netto dove il lettore le copriva */
+  #nav,#insp{z-index:2}
+  #body{position:relative}
+  #reader{position:relative;z-index:1}
+  #nav,#insp{box-shadow:0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07)}
+  /* tendina impostazioni e altre: ombra leggera, come le isole */
+  .pop{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 26px rgba(0,0,0,.12)}
+}
+@media (min-width:761px) and (max-width:1180px) and (min-height:521px){
+  /* Libri: isola che compare dal bordo, con margini su tutti i lati */
+  #nav{left:12px;top:calc(var(--barb,60px) + 2px);bottom:12px;width:min(340px,calc(100vw - 24px));padding-top:0;transform:translateX(calc(-100% - 24px))}
+  #nav.open{transform:none}
+  #nav{z-index:65}
+}
+
+/* ===== Barra in alto: niente fondo grigio, e' trasparente come lo sfondo ===== */
+#bar{border-bottom:0!important;box-shadow:none!important}
+@media (min-width:761px){
+  #bar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media (max-width:760px){
+  /* sul telefono il testo scorre sotto la barra: fondo del colore della pagina, quasi trasparente */
+  body:not(.home-on) #bar{background:color-mix(in srgb,var(--bg) 93%,transparent)!important}
+  body.nav-open #bar,body.pop-open #bar,body.search-open #bar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+/* pulsante Home in alto a sinistra: solo tablet e computer (sul telefono c'è già nella barra in basso) */
+#bar #homebtn{display:none}
+@media (min-width:761px){
+  #bar #homebtn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07);color:var(--ink2)}
+  #bar #homebtn svg{width:20px;height:20px}
+}
+/* Home sul computer: l'isola Libri con gli stessi margini della lettura */
+@media (min-width:1181px) and (min-height:521px){
+  body.home-on #body{padding:2px 12px 12px;gap:12px}
+  #home{left:312px}
+}
+/* ===== tablet e computer: home con schede compatte, non stirate su tutta la larghezza ===== */
+@media (min-width:761px) and (min-height:521px){
+#home#home .hwrap{max-width:700px!important}
+#home#home .hgreet{font-size:30px!important}
+#home#home .hsearch{height:44px!important;min-height:44px!important}
+#home#home .hm-card{border-radius:20px!important}
+#home#home#home#home#home .hbib,#home#home#home#home#home .hwtile,#home#home#home#home#home .plo-tile{width:52px!important;height:52px!important;min-height:52px!important;max-height:52px!important;align-self:flex-start!important}
+#home#home .hcont{padding:12px!important}
+#home#home .hcrow{gap:12px!important}
+#home#home .hcrow>:first-child:not(.hcb),#home#home .hword>:not(.hcb),#home#home .plo-row>:not(.plo-b){width:52px!important;height:52px!important;min-width:52px!important;border-radius:14px!important;flex:none!important;font-size:19px!important;max-height:52px!important;max-width:52px!important;aspect-ratio:1!important;align-self:flex-start!important;padding:0!important}
+#home#home .plo-row svg,#home#home .hcrow svg{width:24px!important;height:24px!important}
+#home#home .hword{padding:12px 14px!important;height:auto!important;align-self:start}
+#home#home .hresume{width:auto!important;height:34px!important;min-height:34px!important;padding:0 16px!important;margin:8px 0 0 64px!important;font-size:13px!important;align-self:flex-start!important;flex:none!important}
+#home#home .pl-card{padding:12px!important}
+#home#home .plo-row{gap:12px!important;align-items:flex-start!important}
+#home#home .plo-row>:not(.plo-b){order:-1}
+#home#home .plo-row b,#home#home .plo-row h3{font-size:16px!important}
+#home#home .hsec{min-height:0!important;padding:10px 14px!important;border-radius:16px!important}
+}
 </style>
 <script>
 (function(){
@@ -4406,7 +4854,7 @@ const chapter=document.getElementById('chapter');
 const wrap=document.createElement('div');wrap.id='inkw';rd.prepend(wrap);
 const TH=1024,tiles=new Map();let W=0,Hc=0,D=1,rafL=0,needMig=false;
 function measure(){wrap.style.display='none';Hc=rd.scrollHeight;W=rd.clientWidth;wrap.style.display='';D=window.devicePixelRatio||1;}
-const inkColor=c=>c==='ink'?(getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#1f1e1d'):c;
+const inkColor=c=>c==='ink'?(getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#1c1c1e'):c;
 const vEl=n=>chapter.querySelector('.v[data-v="'+n+'"]');
 /* posizione (contenuto, centro) del carattere o del versetto v */
 function charRect(v,o){
@@ -4452,7 +4900,7 @@ function drawTile(i){
   if(cur&&cur.b[1]>=t0&&cur.b[0]<=t1)stroke(g,cur,W/2,top);
 }
 function ensureTiles(){
-  const st=rd.scrollTop,vh=rd.clientHeight,a=Math.max(0,Math.floor((st-TH)/TH)),z=Math.min(Math.ceil(Hc/TH)-1,Math.floor((st+vh+TH)/TH));
+  const dm=docMode(),st=dm?Math.max(0,-rd.getBoundingClientRect().top):rd.scrollTop,vh=dm?innerHeight:rd.clientHeight,a=Math.max(0,Math.floor((st-TH)/TH)),z=Math.min(Math.ceil(Hc/TH)-1,Math.floor((st+vh+TH)/TH));
   for(const[i,c]of tiles)if(i<a||i>z){c.remove();tiles.delete(i);}
   for(let i=a;i<=z;i++){if(tiles.has(i))continue;const h=Math.min(TH,Hc-i*TH);if(h<=0)continue;
     const c=document.createElement('canvas');c._h=h;c.width=Math.max(1,Math.round(W*D));c.height=Math.max(1,Math.round(h*D));
@@ -4474,7 +4922,7 @@ new ResizeObserver(fit).observe(rd);new ResizeObserver(fit).observe(chapter);
 let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(fit,120);}).observe(chapter,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',fit);
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fit);
-let st0=0;rd.addEventListener('scroll',()=>{ensureTiles();clearTimeout(st0);st0=setTimeout(fit,220);},{passive:true}); /* a scroll fermo si ricontrolla la posizione dei tratti */
+let st0=0;const onScr=()=>{ensureTiles();clearTimeout(st0);st0=setTimeout(fit,220);};rd.addEventListener('scroll',onScr,{passive:true});addEventListener('scroll',onScr,{passive:true}); /* a scroll fermo si ricontrolla la posizione dei tratti */
 /* tratti scritti con una versione precedente (coordinate assolute): si agganciano al versetto più vicino */
 function migrate(){
   if(!strokes.some(s=>!s.a))return;
@@ -4514,7 +4962,7 @@ wrap.addEventListener('pointerdown',e=>{
   cur={t:P.tool==='hl'?'h':'p',c:P.color,w:P.size,p:[x,y,pr],b:[y,y],_an:anchorAt(e.clientX,e.clientY)};sched(cur.b);
 });
 wrap.addEventListener('pointermove',e=>{
-  if(drag&&e.pointerId===drag.id){rd.scrollTo({top:rd.scrollTop-(e.clientY-drag.y),behavior:'instant'});drag.y=e.clientY;return;}
+  if(drag&&e.pointerId===drag.id){if(docMode())scrollTo({top:scrollY-(e.clientY-drag.y),behavior:'instant'});else rd.scrollTo({top:rd.scrollTop-(e.clientY-drag.y),behavior:'instant'});drag.y=e.clientY;return;}
   if(ers){const[x,y]=pos(e);erase(x,y);return;}
   if(!cur)return;
   const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
@@ -4581,8 +5029,8 @@ document.addEventListener('keydown',e=>{
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();}
 });
 /* pulsante nella barra in alto (tablet e PC) */
-const ib=document.createElement('button');ib.className='ibtn';ib.id='inkbtn';ib.type='button';ib.title='Scrivi a penna sulla Bibbia';ib.setAttribute('aria-label','Scrivi a penna sulla Bibbia');ib.setAttribute('aria-pressed','false');
-ib.innerHTML=ic('<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>');ib.onclick=()=>setOn(!on);
+const ib=document.createElement('button');ib.className='ibtn pillb';ib.id='inkbtn';ib.type='button';ib.title='Scrivi a penna sulla Bibbia';ib.setAttribute('aria-label','Scrivi a penna sulla Bibbia');ib.setAttribute('aria-pressed','false');
+ib.innerHTML=ic('<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>')+'<span class="plbl">Penna</span>';ib.onclick=()=>setOn(!on);
 const nb=document.getElementById('notesbtn')||document.getElementById('setbtn');nb.parentNode.insertBefore(ib,nb);
 /* nella home la penna non c'e': se era attiva, si spegne */
 new MutationObserver(()=>{if(document.body.classList.contains('home-on')&&on)setOn(false);}).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -4598,21 +5046,47 @@ const nb=g('notesbtn');
 if(nb&&!nb.querySelector('.plbl')){nb.classList.add('pillb');nb.insertAdjacentHTML('beforeend','<span class="plbl">Note</span>');}
 const on=b=>!!b&&b.getAttribute('aria-pressed')==='true';
 function sync(){
-  const tr=g('trbtn'),mc=g('multiCopyToggle'),ib=g('inkbtn'),home=document.body.classList.contains('home-on');
+  const tr=g('trbtn'),ib=g('inkbtn'),home=document.body.classList.contains('home-on');
   const it=g('mi-tr');it.hidden=!tr||tr.hidden;it.setAttribute('aria-checked',String(on(tr)));
-  const im=g('mi-multi');im.hidden=!mc||home;im.setAttribute('aria-checked',String(on(mc)));
   const ii=g('mi-ink');ii.hidden=!ib||home;ii.setAttribute('aria-checked',String(on(ib)));
-  const sp=document.querySelector('#mpop .msep');if(sp)sp.hidden=it.hidden&&im.hidden&&ii.hidden;
+  const sp=document.querySelector('#mpop .msep');if(sp)sp.hidden=it.hidden&&ii.hidden;
   mb.setAttribute('aria-expanded',String(mp.classList.contains('on')));
 }
 const mo=new MutationObserver(sync);
 mo.observe(mp,{attributes:true,attributeFilter:['class']});
-['trbtn','multiCopyToggle','inkbtn'].forEach(id=>{const b=g(id);if(b)mo.observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']});});
+['trbtn','inkbtn'].forEach(id=>{const b=g(id);if(b)mo.observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']});});
 mo.observe(document.body,{attributes:true,attributeFilter:['class']});
 /* le voci azionano i pulsanti originali (stessa logica di prima), poi il menu si chiude */
 const proxy=(mi,id)=>{const el=g(mi);if(el)el.addEventListener('click',()=>{const b=g(id);if(b)b.click();if(typeof closePops==='function')closePops();sync();});};
-proxy('mi-tr','trbtn');proxy('mi-multi','multiCopyToggle');proxy('mi-ink','inkbtn');
+proxy('mi-tr','trbtn');proxy('mi-ink','inkbtn');
+/* Selezione libera: copia con numeri dei versetti a dimensione normale */
+(function(){
+  function fragText(frag){
+    frag.querySelectorAll('[hidden],[aria-hidden="true"],.mark').forEach(e=>e.remove());
+    frag.querySelectorAll('sup.vn').forEach(e=>e.replaceWith(document.createTextNode(e.textContent.trim()+' ')));
+    let o='';const nl=()=>{if(o&&!o.endsWith('\n'))o+='\n';};
+    (function w(n){
+      if(n.nodeType===3){o+=n.nodeValue;return;}
+      if(n.nodeType===1){
+        if(n.tagName==='BR'){o+='\n';return;}
+        const blk=/^(DIV|H1|H2|P)$/.test(n.tagName)||n.classList.contains('ln');
+        if(blk)nl();n.childNodes.forEach(w);if(blk)nl();return;
+      }
+      n.childNodes.forEach(w);
+    })(frag);
+    return o.split('\n').map(x=>x.replace(/[ \t\u00a0]+/g,' ').trim()).join('\n').replace(/\n{2,}/g,'\n').trim();
+  }
+  document.addEventListener('copy',e=>{
+    const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;
+    const ch=document.getElementById('chapter');
+    if(!ch||!ch.contains(sel.anchorNode)||!ch.contains(sel.focusNode))return;
+    const t=fragText(sel.getRangeAt(0).cloneContents());
+    if(!t)return;
+    e.clipboardData.setData('text/plain',t);e.preventDefault();
+  });
+})();
 /* "Scarica per uso offline" apre il suo pannello al posto del menu */
+g('mi-sto').addEventListener('click',e=>{e.stopPropagation();openStoria();});
 g('mi-off').addEventListener('click',e=>{e.stopPropagation();if(typeof togglePop==='function')togglePop('opop',e);});
 /* v22: il pulsante del pannello aperto (Aa, versione, offline, menu) si colora tutto */
 const popBtns=()=>document.querySelectorAll('#bar [data-pop]');
@@ -4626,5 +5100,18 @@ placeNav();if(mq.addEventListener)mq.addEventListener('change',placeNav);else mq
 sync();
 })();
 </script>
+<style>
+/* ===== v23: barra in alto piena (colore dello sfondo), un po' piu' di aria sopra, nessun velo con le tendine ===== */
+body:not(.home-on) #bar,body.nav-open:not(.home-on) #bar,body.pop-open:not(.home-on) #bar,body.search-open:not(.home-on) #bar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (min-width:761px){
+  #bar{padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))!important}
+  .pop{top:calc(env(safe-area-inset-top) + 64px + var(--topx,0px))}
+}
+@media (max-width:760px){
+  #bar{padding-top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px))!important}
+}
+</style>
+<script src="segpill.js"></script>
 </body>
 </html>
