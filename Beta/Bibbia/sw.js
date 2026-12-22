@@ -7,7 +7,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'bibbia-shell-v73';
+const CACHE_NAME = 'bibbia-shell-v76';
 const RUNTIME_CACHE = 'bibbia-runtime-v1';
 
 const FILES_TO_CACHE = [
@@ -94,6 +94,13 @@ self.addEventListener('fetch', event => {
     // La mappa e' una pagina a se': ha una voce di cache propria,
     // altrimenti sostituirebbe la pagina principale.
     const key = url.pathname.includes('/mappa/') ? './mappa/index.html' : url.pathname.includes('/storia/') ? './storia/index.html' : './index.html';
+    // Passaggi interni (verso Storia e Mappa, e ritorno): si mostra subito la copia
+    // salvata e la si aggiorna in secondo piano. L'avvio dell'app resta "prima la rete".
+    if (key !== './index.html' || /\/(storia|mappa)\//.test(request.referrer)) {
+      event.respondWith(cachedFirst(event, key, request.url));
+      return;
+    }
+
     event.respondWith(
       (async () => {
         try {
@@ -123,6 +130,13 @@ self.addEventListener('fetch', event => {
       })()
     );
 
+    return;
+  }
+
+  /* DATI DI STORIA E MAPPA: anche questi subito dalla copia salvata */
+
+  if (/\/(storia|mappa)\/data\//.test(url.pathname)) {
+    event.respondWith(cachedFirst(event, request, request.url));
     return;
   }
 
@@ -173,3 +187,16 @@ self.addEventListener('fetch', event => {
     })()
   );
 });
+
+/* Risponde dalla cache principale, se c'e', e intanto scarica la versione nuova. */
+function cachedFirst(event, key, url) {
+  const shell = caches.open(CACHE_NAME);
+  const saved = shell.then(cache => cache.match(key));
+  const fresh = saved.then(async () => {
+    const response = await fetch(url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response.ok) await (await shell).put(key, response.clone());
+    return response;
+  });
+  event.waitUntil(fresh.catch(() => {}));
+  return saved.then(copy => copy || fresh);
+}

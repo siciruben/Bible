@@ -1346,6 +1346,14 @@ addEventListener('scroll',()=>{
   markEra(cur);},{passive:true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
+<script>
+/* se si arriva dalla Bibbia, la freccia torna indietro nella cronologia: la pagina non va ricaricata */
+document.querySelector('a.back').addEventListener('click',e=>{
+  const home=new URL('../',location.href).pathname;let from='';
+  try{from=new URL(document.referrer).pathname;}catch(_){}
+  if(history.length>1&&(from===home||from===home+'index.html')){e.preventDefault();history.back();}
+});
+</script>
 <script src="../segpill.js"></script>
 <script>
 /* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
