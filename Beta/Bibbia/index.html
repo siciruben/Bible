@@ -20,9 +20,14 @@ else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-sc
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 /* Layout idea: three-pane split view (books | reading | study inspector); the inspector becomes a bottom sheet on phones. */
 :root{
-  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","InterApp","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:"Literata",Charter,Georgia,"Times New Roman",serif;
   --greek:"Gentium Plus","Palatino Linotype","Times New Roman",serif;
   --hebrew:"Noto Serif Hebrew","Ezra SIL","Times New Roman",serif;
@@ -31,18 +36,18 @@ else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-sc
 }
 :root,:root[data-theme="light"]{
   --bg:#f7f7f8; --bg2:#eeeef0; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --ink3:#9a9a9f;
-  --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09); --sel:rgba(217,119,87,.20);
+  --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09); --accent-tint:rgba(184,83,47,.17); --sel:rgba(217,119,87,.20);
   --gfill:rgba(0,0,0,.04); --gline:rgba(0,0,0,.10); --glass:rgba(247,247,248,.72); --shadow:0 14px 44px rgba(0,0,0,.16); color-scheme:light;
 }
 :root[data-theme="dark"]{
   --bg:#1c1c1e; --bg2:#242426; --card:#2c2c2e; --ink:#f7f7f8; --ink2:#a1a1a6; --ink3:#737378;
-  --line:rgba(255,255,255,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15); --sel:rgba(224,139,107,.24);
+  --line:rgba(255,255,255,.11); --accent:#e08b6b; --accent-ink:#2b1409; --accent-soft:rgba(224,139,107,.15); --accent-tint:rgba(224,139,107,.24); --sel:rgba(224,139,107,.24);
   --hl-yellow:rgba(255,214,10,.30); --hl-green:rgba(48,209,88,.28); --hl-blue:rgba(10,132,255,.34); --hl-pink:rgba(255,69,58,.30);
   --gfill:rgba(255,255,255,.055); --gline:rgba(255,255,255,.12); --glass:rgba(0,0,0,.66); --shadow:0 14px 50px rgba(0,0,0,.55); color-scheme:dark;
 }
 :root[data-theme="pergamena"]{
   --bg:#f2e8d2; --bg2:#e9dcc0; --card:#f8f0dc; --ink:#3b2e1d; --ink2:#7b684a; --ink3:#a8956f;
-  --line:rgba(90,64,28,.17); --accent:#a24d29; --accent-ink:#fcf4e2; --accent-soft:rgba(162,77,41,.11); --sel:rgba(162,77,41,.18);
+  --line:rgba(90,64,28,.17); --accent:#a24d29; --accent-ink:#fcf4e2; --accent-soft:rgba(162,77,41,.11); --accent-tint:rgba(162,77,41,.17); --sel:rgba(162,77,41,.18);
   --gfill:rgba(90,64,28,.06); --gline:rgba(90,64,28,.15); --glass:rgba(242,232,210,.72); --shadow:0 14px 44px rgba(90,64,28,.22); color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1724,7 +1729,7 @@ body.home-on #navpill{visibility:hidden}
 #home .hcont{display:block;padding:16px}
 .hcrow{display:flex;gap:16px;align-items:stretch}
 .hbib,.hwtile{width:100px;min-height:84px;align-self:stretch;border-radius:22px;background:var(--bg2);color:var(--ink2);display:grid;place-items:center;flex:none}
-.hbib{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+.hbib{background:var(--accent-tint);color:var(--accent)}
 .hbib svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #home .hcont .hct{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin-top:5px;white-space:normal}
 #home .hcont .hcx{font-family:var(--serif);font-size:14.5px;line-height:1.5;height:auto;min-height:44px;margin-top:6px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1867,6 +1872,11 @@ body.home-on #navpill{visibility:hidden}
   #pop.pop{width:auto;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
   #pop.pop::before{margin:0 -16px}
 }
+</style>
+<style>
+/* barre di scorrimento nascoste in tutta l'app: si scorre come prima */
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 </style>
 </head>
 <body>
@@ -2117,7 +2127,10 @@ const viewTop=()=>docMode()?document.getElementById('bar').getBoundingClientRect
 /* telefono in orizzontale (schermo basso, tocco): Studio e' un pannello laterale a scomparsa */
 const LAND_Q='(orientation:landscape) and (max-height:520px) and (hover:none)';
 const isLand=()=>matchMedia(LAND_Q).matches;
-const sheetMode=()=>isPhone()||isLand();
+/* tablet in verticale: lo Studio sale dal basso, il testo usa tutta la larghezza */
+const TABP_Q='(orientation:portrait) and (min-width:761px) and (max-width:1366px) and (pointer:coarse)';
+const isTabP=()=>matchMedia(TABP_Q).matches;
+const sheetMode=()=>isPhone()||isLand()||isTabP();
 
 /* ---------- boot ---------- */
 (async function boot(){
@@ -2516,7 +2529,7 @@ function refreshVerse(v){const old=$('#v'+v);if(!old)return;const d=S.loaded;con
 function openSheet(){setBarB();$('#insp').classList.add('open');document.body.classList.add('sheet-open');revealVerse();}
 function closeSheet(){const i=$('#insp');i.style.transform='';i.classList.remove('open','tall');document.body.classList.remove('sheet-open');if(S.v&&sheetMode())clearVerseSel();}
 function revealVerse(){
-  if(!isPhone()||!S.v)return; /* in orizzontale il pannello e' laterale: il versetto resta visibile */
+  if(!(isPhone()||isTabP())||!S.v)return; /* in orizzontale il pannello e' laterale: il versetto resta visibile */
   setTimeout(()=>{const el=$('#v'+S.v),rd=$('#reader');if(!el)return;
     const r=el.getBoundingClientRect(),rr={top:viewTop()},top=innerHeight-$('#insp').offsetHeight;
     if(r.top<rr.top+8||r.bottom>top-16)scrEl().scrollTop+=r.top-rr.top-24;},80);
@@ -3744,12 +3757,14 @@ function bindMobile(){
   $('#sres').addEventListener('touchmove',()=>{if(document.activeElement===q)q.blur();},{passive:true});
   /* sheet: trascinamento affidabile tramite Pointer Events (maniglia e zona vuota dell'intestazione) */
   let y0=null,dy=0,t0=0,dragTarget=null;
-  const st=e=>{if(!isPhone()||e.button!==0||(e.target.closest&&e.target.closest('button,input,textarea,select')))return;y0=e.clientY;dy=0;t0=Date.now();dragTarget=e.currentTarget;try{dragTarget.setPointerCapture(e.pointerId);}catch(_){};};
+  const st=e=>{if(!(isPhone()||isTabP())||e.button!==0||(e.target.closest&&e.target.closest('button,input,textarea,select')))return;y0=e.clientY;dy=0;t0=Date.now();dragTarget=e.currentTarget;try{dragTarget.setPointerCapture(e.pointerId);}catch(_){};};
   const mv=e=>{if(y0==null)return;dy=e.clientY-y0;insp.style.transition='none';insp.style.transform='translateY('+Math.max(dy,-40)+'px)';if(e.cancelable)e.preventDefault();};
   const en=()=>{if(y0==null)return;const delta=dy,elapsed=Date.now()-t0;y0=null;dragTarget=null;insp.style.transition='';insp.style.transform='';
     if(delta>90||(elapsed<280&&delta>35)){if(insp.classList.contains('tall'))insp.classList.remove('tall');else closeSheet();}else if(delta<-60){setBarB();insp.classList.add('tall');}};
   /* orizzontale: un tocco sul testo fuori dai versetti chiude il pannello laterale */
-  $('#reader').addEventListener('click',e=>{if(isLand()&&insp.classList.contains('open')&&!e.target.closest('.v,.w,a,button'))closeSheet();});
+  /* ruotando il tablet il pannello riparte chiuso */
+  matchMedia(TABP_Q).addEventListener('change',()=>{insp.style.transform='';insp.classList.remove('open','tall');document.body.classList.remove('sheet-open');});
+  $('#reader').addEventListener('click',e=>{if((isLand()||isTabP())&&insp.classList.contains('open')&&!e.target.closest('.v,.w,a,button'))closeSheet();});
   /* orizzontale: il pannello Studio si chiude trascinando l'intestazione verso destra */
   let x0=null,dx=0;
   const ih=$('.ihead');
@@ -4330,7 +4345,7 @@ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const wrap=(t,f)=>'<!doctype html><meta charset="utf-8"><title>'+esc(t)+'</title><body>'+(f||'')+'</body>';
 const OK='p div br b strong i em u s strike del h1 h2 h3 ul ol li blockquote pre code hr a span mark sup table tbody thead tr td th'.split(' ');
 const DROP=['script','style','iframe','object','embed','link','meta','svg','math','form','template','noscript'];
-const FONTS={'San Francisco':'-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro","Helvetica Neue",Arial,sans-serif',Arial:'Arial,Helvetica,sans-serif',Literata:'Literata,Georgia,serif',Lora:'Lora,Georgia,serif',Merriweather:'Merriweather,Georgia,serif','EB Garamond':'"EB Garamond",Garamond,Georgia,serif','Playfair Display':'"Playfair Display",Georgia,serif',Georgia:'Georgia,serif',Inter:'Inter,-apple-system,"Segoe UI",Arial,sans-serif','Open Sans':'"Open Sans",Arial,sans-serif',Caveat:'Caveat,"Comic Sans MS",cursive','Courier New':'"Courier New",Courier,monospace'};
+const FONTS={'San Francisco':'-apple-system,BlinkMacSystemFont,"SF Pro Text","InterApp","SF Pro","Helvetica Neue",Arial,sans-serif',Arial:'Arial,Helvetica,sans-serif',Literata:'Literata,Georgia,serif',Lora:'Lora,Georgia,serif',Merriweather:'Merriweather,Georgia,serif','EB Garamond':'"EB Garamond",Garamond,Georgia,serif','Playfair Display':'"Playfair Display",Georgia,serif',Georgia:'Georgia,serif',Inter:'Inter,-apple-system,"Segoe UI",Arial,sans-serif','Open Sans':'"Open Sans",Arial,sans-serif',Caveat:'Caveat,"Comic Sans MS",cursive','Courier New':'"Courier New",Courier,monospace'};
 const GF='https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&family=Open+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@400..700&display=swap';
 let fl=0;function loadFonts(){if(fl)return;fl=1;document.head.append(h('link',{rel:'stylesheet',href:GF}));}
 const fkey=f=>FONTS[f]?f:Object.keys(FONTS).find(k=>FONTS[k].split(',')[0].replace(/["']/g,'').trim()===f);
@@ -5112,6 +5127,31 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
 }
 @media (max-width:760px){
   #bar{padding-top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px))!important}
+}
+</style>
+<style>
+/* pulsanti in alto alla stessa altezza in tutte le schermate: 16px + area sicura + "Abbassa la barra in alto" */
+.nbtop{padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))!important}
+@media (max-width:760px){
+  #smodal .sbar{padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))!important}
+  #home .htop{margin-top:10px}
+}
+</style>
+<style>
+/* tablet: niente pulsante a tre linee, l'elenco dei libri si apre dal riferimento */
+@media (min-width:761px) and (pointer:coarse){#navtoggle,#bar #navtoggle{display:none!important}}
+/* tablet in verticale: Studio a comparsa dal basso (stessa condizione di TABP_Q) */
+@media (orientation:portrait) and (min-width:761px) and (max-width:1366px) and (pointer:coarse){
+  body:not(.home-on) #body{grid-template-columns:minmax(0,1fr)!important}
+  #insp{position:fixed!important;z-index:40!important;top:auto!important;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:auto;height:60%!important;
+    transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),height .25s,visibility 0s .32s;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 -8px 40px rgba(0,0,0,.18)!important}
+  #insp.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),height .25s}
+  #insp.tall{height:calc(100% - var(--barb,70px) - 24px)!important}
+  #insp .grab{display:block;width:100%;padding:10px 0 2px;touch-action:none}
+  #insp .grab i{display:block;width:38px;height:5px;border-radius:3px;background:var(--ink3);opacity:.5;margin:0 auto}
+  #insp .ihead{padding-top:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+  #insp .ihead .x{display:grid}
+  body.sheet-open #reader .pager{padding-bottom:62vh}
 }
 </style>
 <script src="segpill.js"></script>

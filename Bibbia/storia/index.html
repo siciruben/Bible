@@ -15,7 +15,12 @@ else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-sc
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","InterApp","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 :root,:root[data-theme="light"]{
   --bg:#f7f7f8; --bg2:#eeeef0; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --ink3:#9a9a9f;
   --line:rgba(0,0,0,.11); --accent:#b8532f; --accent-ink:#fffaf5; --accent-soft:rgba(184,83,47,.09);
@@ -436,6 +441,19 @@ main .sp .th.std,main .skc .th{width:56px;height:56px;min-height:56px;border-rad
 main .th.std::before{width:24px;height:24px}
 main .sp h3{font-size:15.5px}
 main .sp .sum,main .sp .role{font-size:12.5px;-webkit-line-clamp:2}
+}
+</style>
+<style>
+/* barre di scorrimento nascoste in tutta l'app: si scorre come prima */
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+</style>
+<style>
+/* pulsanti in alto alla stessa altezza in tutte le pagine: 16px + area sicura + "Abbassa la barra in alto" */
+@media(max-width:760px){header{padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}}
+@media(min-width:761px){
+  :root{--hh:calc(env(safe-area-inset-top) + 64px + var(--topx,0px))}
+  header{box-sizing:border-box;align-items:flex-start;padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
 }
 </style>
 </head>
@@ -1340,6 +1358,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.s
     keys.concat(Object.keys((p&&p.vars)||{})).forEach(function(k){r.style.removeProperty(k)});keys=[];
     if(p&&p.base){t=p.base;for(var k in p.vars){r.style.setProperty(k,p.vars[k]);keys.push(k)}}
     r.setAttribute('data-theme',t);
+    r.style.setProperty('--topx',Math.max(0,Math.min(80,+s.top||0))+'px');
     document.getElementById('tc').content=getComputedStyle(r).getPropertyValue('--bg').trim();
   }
   sync();

@@ -16,8 +16,13 @@ else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-sc
 <link rel="apple-touch-icon" sizes="180x180" href="globo-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{
-  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","InterApp","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 /* temi dell'app + tavolozza cartografica (--m-*) */
 :root,:root[data-theme="light"]{
@@ -309,6 +314,25 @@ body{touch-action:manipulation}
 #fback,.cb{width:40px;height:40px}
 .cg .cb{height:40px}
 #fback,#ctl .cb:not([aria-pressed="true"]),#mbar button svg{color:var(--accent)}
+</style>
+<style>
+/* barre di scorrimento nascoste in tutta l'app: si scorre come prima */
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+</style>
+<style>
+/* pulsanti in alto alla stessa altezza in tutte le pagine: 16px + area sicura + "Abbassa la barra in alto" */
+#ctl,#layers,#fback,#pshow,#eraflag{top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
+#ctl{top:calc(env(safe-area-inset-top) + 15px + var(--topx,0px))} /* 1px di bordo del gruppo zoom */
+#layers{max-height:calc(100% - 28px - var(--topx,0px))}
+@media(min-width:820px){
+  #panel{top:calc(env(safe-area-inset-top) + 8px + var(--topx,0px))}
+  .phead{padding-top:7px}
+  #pback,#phide{height:40px}
+}
+@media(max-width:819.98px){
+  #panel{top:calc(env(safe-area-inset-top) + 71px + var(--topx,0px))}
+}
 </style>
 </head>
 <body>
