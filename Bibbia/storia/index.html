@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Storia biblica</title>
-<meta name="theme-color" content="#1c1c1e">
+<meta name="theme-color" id="tc" content="#1c1c1e">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
 var p=s.pal;if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
 else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
@@ -1329,5 +1329,24 @@ addEventListener('scroll',()=>{
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
 <script src="../segpill.js"></script>
+<script>
+/* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
+(function(){
+  var r=document.documentElement,keys=[];
+  function sync(){
+    var s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{}}catch(e){}
+    var t=s.th,p=s.pal;
+    if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    keys.concat(Object.keys((p&&p.vars)||{})).forEach(function(k){r.style.removeProperty(k)});keys=[];
+    if(p&&p.base){t=p.base;for(var k in p.vars){r.style.setProperty(k,p.vars[k]);keys.push(k)}}
+    r.setAttribute('data-theme',t);
+    document.getElementById('tc').content=getComputedStyle(r).getPropertyValue('--bg').trim();
+  }
+  sync();
+  addEventListener('storage',function(e){if(e.key==='godeep:v1')sync()});
+  addEventListener('pageshow',sync);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
+})();
+</script>
 </body>
 </html>
