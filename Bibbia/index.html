@@ -4154,6 +4154,7 @@ body.nav-open #a2hs,body.sheet-open #a2hs,body.search-open #a2hs,body.kb #a2hs{d
 }
 /* pulsante Home in alto a sinistra: solo tablet e computer (sul telefono c'è già nella barra in basso) */
 #bar #homebtn{display:none}
+body.home-on #bar #homebtn{display:none!important}
 @media (min-width:761px){
   #bar #homebtn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07);color:var(--ink2)}
   #bar #homebtn svg{width:20px;height:20px}

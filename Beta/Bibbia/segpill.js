@@ -2,16 +2,18 @@
 (()=>{
 const SEL='.seg:not(.vstack),.mseg,.tabs[role="tablist"]';
 const ON=':scope>[aria-selected="true"],:scope>[aria-pressed="true"],:scope>.on';
-const S=':is(.seg:not(.vstack),.mseg,.tabs[role="tablist"]):not(#_)';
 const css=document.createElement('style');
+/* senza :is(), che i browser dei tablet piu' vecchi non capiscono */
+const BASE=['.seg:not(.vstack)','.mseg','.tabs[role="tablist"]'];
+const S=t=>BASE.map(x=>t.split('&').join(x+':not(#_)')).join(',');
 css.textContent=`
-${S}{position:relative;gap:2px!important;padding:4px!important;border:0!important;border-radius:999px!important;background:var(--card)!important;box-shadow:0 0 0 1px rgba(128,128,128,.13) inset,0 2px 10px rgba(0,0,0,.06)!important}
-${S}>button{position:relative;z-index:1;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--ink2)!important;transition:color .25s}
-${S}>:is(button[aria-selected="true"],button[aria-pressed="true"],button.on){color:var(--accent)!important;font-weight:700!important}
-${S}::before{content:"";position:absolute;left:0;top:0;width:var(--pw,0px);height:var(--ph,0px);transform:translate(var(--px,0px),var(--py,0px));border-radius:999px;background:var(--accent);opacity:.17;pointer-events:none}
-${S}.sp-move::before{transition:transform .38s cubic-bezier(.3,.8,.25,1),width .38s cubic-bezier(.3,.8,.25,1)}
+${S('&')}{position:relative;gap:2px!important;padding:4px!important;border:0!important;border-radius:999px!important;background:var(--card)!important;box-shadow:0 0 0 1px rgba(128,128,128,.13) inset,0 2px 10px rgba(0,0,0,.06)!important}
+${S('&>button')}{position:relative;z-index:1;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--ink2)!important;transition:color .25s}
+${S('&>button[aria-selected="true"],&>button[aria-pressed="true"],&>button.on')}{color:var(--accent)!important;font-weight:700!important}
+${S('&::before')}{content:"";position:absolute;left:0;top:0;width:var(--pw,0px);height:var(--ph,0px);transform:translate(var(--px,0px),var(--py,0px));border-radius:999px;background:var(--accent);opacity:.17;pointer-events:none}
+${S('&.sp-move::before')}{transition:transform .38s cubic-bezier(.3,.8,.25,1),width .38s cubic-bezier(.3,.8,.25,1)}
 .mseg:not(#_){display:flex}.mseg:not(#_)>button{flex:1}
-@media (prefers-reduced-motion:reduce){${S}.sp-move::before,${S}>button{transition:none}}`;
+@media (prefers-reduced-motion:reduce){${S('&.sp-move::before')},${S('&>button')}{transition:none}}`;
 document.head.append(css);
 /* ultima posizione: serve quando il selettore viene ridisegnato da capo */
 const last=new Map(),seen=new WeakSet();
