@@ -37,3 +37,37 @@ const ro=new ResizeObserver(run);
 new MutationObserver(run).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-selected','aria-pressed','hidden']});
 run();
 })();
+
+/* Passare tra le sezioni: se la pagina e' gia' nella cronologia si torna a quella (resta in memoria, senza ricaricare) */
+(()=>{
+const via=u=>new URL(u,location.href).pathname.replace(/index\.html$/,'');
+const chiave=p=>'bibbia:voce:'+p;
+const segna=()=>{try{if(window.navigation)sessionStorage.setItem(chiave(via(location.href)),navigation.currentEntry.key)}catch(e){}};
+addEventListener('pageshow',segna);addEventListener('pagehide',segna);
+window.vaiA=u=>{
+  try{const n=window.navigation,t=new URL(u,location.href);
+    if(n&&!t.hash){const qui=n.currentEntry.index,p=via(t.href),ultima=sessionStorage.getItem(chiave(p));
+      const l=n.entries().filter(e=>e.index!==qui&&e.url&&via(e.url)===p).sort((a,b)=>Math.abs(a.index-qui)-Math.abs(b.index-qui));
+      const e=l.find(x=>x.key===ultima)||l[0];
+      if(e){segna();n.traverseTo(e.key);return}}
+  }catch(e){}
+  location.href=u};
+})();
+
+/* Telefono: cambiando pagina la pillola della barra in basso parte dalla voce di prima e va su quella attuale */
+(()=>{
+const barra=()=>matchMedia('(max-width:760px)').matches&&(document.getElementById('mbar')||document.getElementById('tabbar'));
+const nome=b=>b.dataset.go||b.id.slice(3);
+addEventListener('pagehide',()=>{const n=barra(),b=n&&n.querySelector('button.on');if(b)try{sessionStorage.setItem('bibbia:tab',nome(b))}catch(e){}});
+addEventListener('pageshow',()=>{
+  let v=null;try{v=sessionStorage.getItem('bibbia:tab');sessionStorage.removeItem('bibbia:tab')}catch(e){}
+  const n=barra();if(!n||!v)return;
+  const tutti=[...n.querySelectorAll('button')],da=tutti.find(b=>nome(b)===v),ora=n.querySelector('button.on');
+  if(!da||da===ora)return;
+  tutti.forEach(b=>b.classList.toggle('on',b===da));
+  const R=document.documentElement;
+  const via=()=>{if(R.classList.contains('arrivo')||R.classList.contains('riprendo'))return requestAnimationFrame(via);
+    setTimeout(()=>{da.classList.remove('on');if(n.id==='mbar')ora&&ora.classList.add('on');else updateTabs()},60)};
+  requestAnimationFrame(via);
+});
+})();

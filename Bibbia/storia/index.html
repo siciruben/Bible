@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<script>try{if(sessionStorage.getItem('storia:dove')&&!/^#(era|p)-/.test(location.hash))document.documentElement.classList.add('riprendo')}catch(e){}</script>
+<style>html.riprendo body{opacity:0}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Storia biblica</title>
 <meta name="theme-color" id="tc" content="#1c1c1e">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
-var p=s.pal;if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
+var p=s.pal;if(p&&p.auto)p=p.auto[matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'];
+if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
 else if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.style.setProperty('--topx',(Math.max(0,Math.min(80,+s.top||0)))+'px');})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Storia biblica">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFPklEQVR42r2X22tcVRTGf3vvc5lMJplMW5s2aZIqvSaxUIopXrAv0eIdRKQURIr2VX0p9g/QhyJaFHxSESmIlipIQShajEVUtKXp1WrTiI1Nms40bSbJZC7nnO3D7JNMJjOTqYgbDnM5+6xvnW+vy7dEV2cHVZYAFOCZ36uAx4FHgC1AO9Bs7qWBa8BZ4Bvga+C6uWcBPqArglRxQAKB+d4NvAo8A7RS3xoHvgLeBS5WsDm3VEs8vug/s9EF3gA+AfqAmPk/MOxQ8hm+XQjQBGwD9gKNwA+GSVXOhKwA7gMbgBPAfsAxD2uzXxlgUXZc4ZFJs9czz+43tjYY26qaAyF4N/C9eeuCMWaVAS61hHlGGxt9xmZ3uROy5NMH1gHfmoDzAPsOgSs5Yhtbq4ztdQZLhsAhfS5wGFhtHrD475ZlbK42GG6Iq1ri8ZD6N4HnDGX2gtcQIIVAVLmkFMX7iMq5Ns9ywaSvbdJVia7ODgGsBy4Yr2Qp7QLIeT55P0CK+dMItEZr0GizS2MrSdSx0bqqG9pkigZ6gMthoOwroWkeXAhmCx4vbd/EA3e3MpnNGyiI2ha2kgQakjOzXJ2Y5tRIkpMjSRwlEUJUi4kwqPcBe1VLPH4X8D7QUJ5egiL1qeks41MZdm9bz5a2ZWxqTXB+7Ba/jiTJez79G9p5dNManuzpYnljhBPDYyghagWmANYCH6uWeHwXsMtQIxdVJSFIZXIMpSZ5vKeTBttCAwcHzvHRz5cYGBrl9xu36d/YzmzBZ3vXSk7+neRKKo1rqUoxIQxWFLhkATsNLbraobmWxFEWlpRIUQy45ojDiphLo+Nw9dY0k7N5miMOhSCgrbkRT2uEqGZ1Dm+nBHorVLaFu3Ux6BZaKAZhwfdRQuAohRDFvcOpNLaUVI/FObxeCXSU1fW6qku24JPOFsjkPXZu7iARdYjaFkcGhxkcvUnUsRY5XWYCoMMyjaNuB6QQZPIerzzcywv3rScRdeluTZCayfL56SscHDhrjKlaNSHEarrjaqe1xlKSwWs3OTc2QcRWtDVHeaKni6d717K1fQXvDJzlzLUUUceuxcJciZwyLOh6WAiD8rvLoxw5c4Vl0QhTuQIXrt/iwFPbaY018N6zD7L70HHG0xlsS1UqTCHWlARGynp6HSxAzLVZ3hghEXVpbWrgxz+vM5rOkM7lWdkU4aF7VpEpeEhR9T0ARiRwvlYa1jqKIND4QWAOVeD5AUpK/AAcJZciUgPnJXBsqTQMy2qph57WeEExFdPZPC1Rl2VRF88vlvrfxm9jq6qpGOIdk8BRYKJEySzaOVvw8IL5ZqSBmGPTHHFwLEVnIsZrO+4lEXVZEYtweHCYUyPJaqkYKqsJ4GgoSj8AXi7XAWEz2tO3kcc2d9DW0ogti40mV/DIej6+1jS5DpYUXE5OcvTCX3wxOIwyLboCASHGh8DeJdtxoDVdiSZirs1MvlDkTggsJbGkwJKSnOeTmsmSnM4yW/Bocm2qVOGK7VgCfwBvA6+XCxIlBEOpSQKtF+iBUAsU+RQoKXCUxG1w8ANdLaJDmXfAYM4JEmlo+QnYuvgoilFeO6w1S9Sc0OZp4H7zO5AlKZEDngfGSsTJgmZU66oTfMxg5EJcWTJQKGAI6DdjlVUiy//tCmW5ZWz2G4xw+FkgQEK9fhHYAfxSIsu9O3REl8g729jaYWyHIrjiaKbNhhRwyHjeV+JIvaOZNFceeAt4EbhRDl5tNgwLhQccB740DqwxTUvWGM3Ce+PAp8Ae4LOSQSSodzr+38bzfwDoFwjKWRD+vAAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <style>
 @font-face{font-family:InterApp;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:InterApp;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -561,6 +566,23 @@ header .ttl{display:none!important}
 @media(min-width:761px){
   html #tools #seg#seg button,html #tools #seg#seg button:active{transform:none!important;padding:0 12px!important;justify-content:flex-start!important;font-weight:600!important;transition:color .25s!important}
   html #tools #seg#seg button .tl{transition:none!important}
+}
+</style>
+<style id="side-adattivo">
+/* Menu a sinistra (computer e tablet, con le barre riordinate): parte in alto ed e' alto quanto il contenuto */
+@media(min-width:761px){
+  html body:has(#psw){--side-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
+  html body:has(#psw) #side#side{top:var(--side-top);bottom:auto;max-height:calc(100dvh - var(--side-top) - var(--gap));box-sizing:border-box}
+  html body:has(#psw) #tools#tools{top:calc(var(--side-top) + 8px)}
+  /* la testata non copre la colonna sinistra */
+  html body:has(#psw) header{background:linear-gradient(90deg,transparent calc(var(--sw) + var(--gap)*1.5),var(--bg) 0);pointer-events:none}
+  html body:has(#psw) header>*,html body:has(#psw) #tools>*{pointer-events:auto}
+}
+/* finestre strette: la barra in alto sta a destra del menu, senza sovrapporsi */
+@media(min-width:761px) and (max-width:999px){
+  html body:has(#psw) header{padding-left:calc(var(--sw) + var(--gap)*2);grid-template-columns:auto minmax(0,1fr)!important}
+  html body:has(#psw) #psw{grid-area:1/1}
+  html body:has(#psw) header .srch{grid-area:1/2!important}
 }
 </style>
 </head>
@@ -1221,21 +1243,24 @@ async function enrich(c){
   else if(c.classList.contains('pe')&&c.dataset.id&&PE){
     const p=PE.find(q=>q.id===c.dataset.id);if(!p)return;
     const bc={};(p.v||[]).forEach(n=>{const b=Math.floor(n/1e6);bc[b]=(bc[b]||0)+1;});
-    const top=Object.entries(bc).sort((u,w)=>w[1]-u[1]).slice(0,6).map(([b,k])=>`${BKN2[b]||PVB[b]} (${k})`).join(' · ');
-    const st=$('#s-top');if(st&&top)st.innerHTML=`<div class="ext"><b>Dove compare di più</b><p>${top}</p></div>`;
+    const top=Object.entries(bc).sort((u,w)=>w[1]-u[1]).slice(0,4).map(([b,k],i,a)=>`<div class="bar"><span>${BKN2[b]||PVB[b]}</span><i><u style="width:${Math.round(k/a[0][1]*100)}%"></u></i><em>${k}</em></div>`).join('');
+    const st=$('#s-top');if(st&&top)st.innerHTML=secH('Dove compare di più',top);
     if(!EA){try{const r=await fetch('data/events.json');if(r.ok)EA=(await r.json()).events;}catch(e){}}
     const ev=(EA||[]).filter(q=>(q.p||[]).some(z=>z[1]===p.id)).sort((u,w)=>u.y-w.y);
-    const se=$('#s-ev');if(curCard===c&&se&&!ev.length)se.innerHTML='';if(curCard===c&&se&&ev.length)se.innerHTML=`<div class="ext"><b>Nella cronologia (${ev.length})</b><p>${ev.slice(0,10).map(q=>`${q.d}: ${esc(q.n)}`).join('<br>')}${ev.length>10?`<br>e altri ${ev.length-10}…`:''}</p></div>`;
+    const se=$('#s-ev');if(curCard===c&&se&&!ev.length)se.innerHTML='';if(curCard===c&&se&&ev.length){se.innerHTML=secH('Nella sua vita',ev.slice(0,10).map(q=>`<div class="tli"><span>${esc(q.d)}</span><p data-n="${esc(q.n)}">${esc(TR.t[q.n]||q.n)}</p></div>`).join('')+(ev.length>10?`<p class="aka">e altri ${ev.length-10}</p>`:''));trLife(se);}
     return;
   }else return;
   if(a){try{const t=await passage(a,5);const sv=$('#s-verse');if(!t&&curCard===c&&sv)sv.remove();if(t&&curCard===c&&sv)sv.innerHTML=`<div class="verse"><small>Il racconto biblico <i>${esc(VERS[curVer()][0])}</i></small><p class="pass">${t}</p></div>`;}catch(e){const sv=$('#s-verse');if(curCard===c&&sv)sv.remove();}}
 }
 /* ===== contenuto del pannello, per tipo ===== */
+const whenH=(d,r)=>`<div class="when"><span>${d}</span>${r}</div>`;
+const ctaX=a=>`<div class="more-l">${a.map(x=>`<a href="${x[0]}">${x[1]}</a>`).join('')}</div>`;
+async function trLife(box){for(const el of box.querySelectorAll('p[data-n]')){const n=el.dataset.n;if(!TR.t[n]){try{TR.t[n]=await tOne(n);trSave();}catch(e){continue;}}el.textContent=TR.t[n];}}
 const pillH=c=>`<span class="pill ${c}">${CL[c][0]}</span>`;
 const ebH=(l,r)=>`<div class="eb"><span>${l}</span>${r||''}</div>`;
 const secH=(t,h)=>`<div><div class="sec">${t}</div>${h}</div>`;
 const statsH=a=>`<div class="stats2">${a.map(([n,l])=>`<div class="st2"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
-const ctaH=a=>a.length?`<div class="cta">${a.map(x=>`<a href="${x[0]}">${x[1]}</a>`).join('')}</div>`:'';
+const ctaH=a=>a.length?`<div class="cta">${a.map(x=>x[1].startsWith('Prima menzione ')?`<a href="${x[0]}" title="${x[1]}" aria-label="${x[1]}">Prima menzione</a>`:`<a href="${x[0]}">${x[1]}</a>`).join('')}</div>`:'';
 const mapHref=x=>{const i=x.lm&&x.l&&x.l.map(n=>x.lm[n]).find(Boolean);return MAPU+(i?'#p='+i:'');};
 const eraBar=id=>{const k=ERAS.findIndex(e=>e[0]===id);if(k<0)return'';const e=ERAS[k];
   return secH('Epoca',`<div class="tlb">${ERAS.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><div class="tlt"><span>${e[1]}</span><span>${e[2]}</span></div>`);};
@@ -1244,16 +1269,16 @@ const slotV=a=>a?`<div id="s-verse"><div class="verse"><div class="skb">${skL(36
 function panelHtml(c){
   const d=c.dataset;let x;
   if(d.i!==undefined){x=EV[+d.i];
-    return {t:'ev',h:ebH(esc(x.d),pillH(x.c))+`<h3>${x.t}</h3><div class="more">${sbig(x.t,x.e)}<p class="pbody">${x.s}</p>${slotV(x.r&&x.r[0][1])}${x.x?`<div class="ext"><b>Il contesto</b><p>${x.x}</p></div>`:''}${x.alt?`<div class="alt"><b>Ipotesi a confronto</b>${x.alt}</div>`:''}${plk(x)}${eraBar(x.e)}${ctaH((x.r||[]).map(r=>['../index.html#'+r[1],'Leggi '+r[0]]).concat([[mapHref(x),'Sulla mappa']]))}</div>`};}
+    return {t:'ev',h:`<h3>${x.t}</h3>${whenH(esc(x.d),pillH(x.c))}<div class="more">${sbig(x.t,x.e)}<p class="pbody">${x.s}</p>${slotV(x.r&&x.r[0][1])}${x.x?`<div class="ext"><b>Il contesto</b><p>${x.x}</p></div>`:''}${x.alt?`<div class="alt"><b>Ipotesi a confronto</b>${x.alt}</div>`:''}${plk(x)}${eraBar(x.e)}${ctaH((x.r||[]).map(r=>['../index.html#'+r[1],'Leggi '+r[0]]).concat([[mapHref(x),'Sulla mappa']]))}</div>`};}
   if(d.j!==undefined&&EA){x=EA[+d.j];
-    return {t:'ev',h:ebH(esc(x.d),x.u?`<span class="pill n">${esc(x.u)}</span>`:'')+`<h3>${esc(x.n)}</h3><div class="more">${sbig(x.n,x.e)}${slotV(x.r&&x.r[1])}${x.p&&x.p.length?secH('Persone',`<div class="chs">${rels(x.p)}</div>`):''}${plk(x)}${eraBar(x.e)}${ctaH((x.r?[['../index.html#'+x.r[1],'Leggi '+x.r[0]]]:[]).concat([[mapHref(x),'Sulla mappa']]))}</div>`};}
+    return {t:'ev',h:`<h3>${esc(x.n)}</h3>${whenH(esc(x.d),x.u?`<span class="pill n">${esc(x.u)}</span>`:'')}<div class="more">${sbig(x.n,x.e)}${slotV(x.r&&x.r[1])}${x.p&&x.p.length?secH('Persone',`<div class="chs">${rels(x.p)}</div>`):''}${plk(x)}${eraBar(x.e)}${ctaH((x.r?[['../index.html#'+x.r[1],'Leggi '+x.r[0]]]:[]).concat([[mapHref(x),'Sulla mappa']]))}</div>`};}
   if(c.classList.contains('pe')&&d.id&&PE){const p=PE.find(q=>q.id===d.id);if(!p)return null;
     const by=Object.fromEntries(PE.map(q=>[q.id,q])),nf=Object.values(p.f||{}).reduce((a,v)=>a+v.length,0);
     const fam=REL.filter(([k])=>p.f&&p.f[k]).map(([k,l])=>`<div class="fr"><span>${l}</span><div class="chs">${p.f[k].map(t=>by[t]?`<button class="rel" data-id="${t}">${by[t].n}</button>`:'').join('')}</div></div>`).join('');
     const links=(p.k||[]).concat(p.p?[p.p]:[]).map((r,i,a)=>['../index.html#'+r[1],(p.p&&i===a.length-1?'Prima menzione ':'Leggi ')+r[0]]);
-    return {t:'pe',h:ebH(eraName(p.e),'')+`<div class="hd"><div class="av std std-pe" aria-hidden="true"></div><div><h3>${p.n}</h3><div class="role">${p.r}</div></div></div><div class="more">${statsH([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]))}<p class="pbody">${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam||p.d?`<div class="grp">${p.d?`<div class="fr"><span>Date</span><b>${esc(p.d)}</b></div>`:''}${fam}</div>`:''}<div id="s-top"></div><div id="s-ev">${EA?'':`<div class="ext"><div class="skb">${skL(44,100,86,92)}</div></div>`}</div>${secH('Dove è citato','<div class="occs" data-id="'+p.id+'"></div>')}${ctaH(links)}</div>`};}
+    return {t:'pe',h:`<h3>${p.n}</h3><div class="role">${p.r}</div>${whenH(p.d?esc(p.d):eraName(p.e),'')}<div class="more"><p class="pbody">${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam?secH('Famiglia',fam):''}<div id="s-top"></div><div id="s-ev">${EA?'':`<div class="ext"><div class="skb">${skL(44,100,86,92)}</div></div>`}</div>${secH(`Citato in ${p.c.toLocaleString('it-IT')} versetti`,'<div class="occs" data-id="'+p.id+'"></div>')}${links.length>2?secH('Leggi anche',ctaX(links.slice(1,-1))):''}${ctaH(links.length>2?[links[0],links[links.length-1]]:links)}</div>`};}
   if(d.b&&BK){const b=BK.find(q=>q.id===d.b);if(!b)return null;const ty=TY[b.id];
-    return {t:'bk',h:ebH(b.t==1?'Antico Testamento':'Nuovo Testamento',pillH(b.c))+`<h3>${b.n}</h3><div class="role">${b.a}</div><div class="more">${statsH([[b.cap,'capitoli'],[b.ver.toLocaleString('it-IT'),'versetti'],[(BK.indexOf(b)+1)+'°','libro']])}<div class="grp"><div class="fr"><span>Tradizione</span><b>circa ${Math.abs(ty)} ${ty<0?'a.C.':'d.C.'}</b></div><div class="fr"><span>Studiosi</span><b>${b.d}</b></div></div>${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}${ctaH([['../index.html#'+b.id.toLowerCase()+'-1-1','Leggi '+b.n]])}</div>`};}
+    return {t:'bk',h:`<h3>${b.n}</h3><div class="role">${b.a}</div>${whenH(b.t==1?'Antico Testamento':'Nuovo Testamento',pillH(b.c))}<div class="more"><p class="facts">${b.cap} capitoli, ${b.ver.toLocaleString('it-IT')} versetti. È il ${BK.indexOf(b)+1}° libro.</p><div class="grp"><div class="fr"><span>Tradizione</span><b>circa ${Math.abs(ty)} ${ty<0?'a.C.':'d.C.'}</b></div><div class="fr"><span>Studiosi</span><b>${b.d}</b></div></div>${b.alt?`<div class="alt"><b>Ipotesi a confronto</b>${b.alt}</div>`:''}${ctaH([['../index.html#'+b.id.toLowerCase()+'-1-1','Leggi '+b.n]])}</div>`};}
   if(d.k!==undefined){return {t:'dict',h:ebH('Lettera '+esc(d.l),'<span class="pill n">Easton, 1897</span>')+`<h3>${c.querySelector('h3').innerHTML}</h3><p class="role">Voce del dizionario · testo originale in inglese</p><div class="more"></div>`};}
   return null;}
 /* pannello dettaglio */
@@ -1265,7 +1290,7 @@ function openPanel(c){
   const q=s=>c.querySelector(s),ph=panelHtml(c);
   if(ph){$('#pb').innerHTML=ph.h;$('#pb').dataset.t=ph.t;}
   else{$('#pb').dataset.t='';$('#pb').innerHTML=(q('.meta')?q('.meta').outerHTML:'')+q('h3').outerHTML+(q('.role')?q('.role').outerHTML:'')+'<div class="more">'+q('.more').innerHTML+'</div>';}
-  $('#phl').textContent=PL[view];$('#pb').scrollTop=0;
+  $('#phl').textContent=PL[(ph&&(ph.t==='dict'?'di':ph.t))||view];$('#pb').scrollTop=0;
   document.body.classList.add('p-open');
   
   if(c.dataset.k!==undefined)showDict(c);
@@ -1466,9 +1491,91 @@ document.querySelector('a.back').addEventListener('click',e=>{
   const home=new URL('../',location.href).pathname;let from='';
   try{from=new URL(document.referrer).pathname;}catch(_){}
   if(history.length>1&&(from===home||from===home+'index.html')){e.preventDefault();history.back();}
+  else if(window.vaiA){e.preventDefault();vaiA('../index.html');}
 });
 </script>
-<script src="../segpill.js?v=134"></script>
+<style id="side-extra">
+/* isola sinistra: voci dell'indice piu' basse e riquadro di collegamenti rapidi */
+#sx{display:none}
+@media(min-width:761px){
+  html body:not([data-view=di]) #side#side .chip{min-height:34px;height:34px;padding:0 12px}
+  #sx{display:block;margin-top:8px;padding:6px 12px 4px;border-radius:18px;background:var(--bg)}
+  #sx:empty{display:none}
+  #sx h4{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font:700 14px/1.3 var(--ui);color:var(--ink)}
+  #sx .sxr{display:flex;align-items:center;gap:10px;width:100%;height:47px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+  #sx .sxr i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 13px var(--ui);font-style:normal}
+  #sx .sxr span{flex:1;min-width:0}
+  #sx .sxr b,#sx .sxr small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #sx .sxr b{font:600 13.5px/1.3 var(--ui);color:var(--ink)}
+  #sx .sxr small{font:400 12px/1.3 var(--ui);color:var(--ink2)}
+  #sx .sxr:hover b{color:var(--accent)}
+  #sx .sxa{display:block;width:100%;height:38px;border:0;background:none;color:var(--accent);font:600 13px var(--ui);cursor:pointer}
+}
+</style>
+<script>
+/* riquadro sotto l'indice: segue la sezione aperta e l'epoca (o il gruppo) in cui si sta leggendo */
+(()=>{
+const side=$('#side'),box=document.createElement('div');box.id='sx';
+const VOCI=['Abraham','Covenant','David','Jerusalem','Moses','Passover','Temple'];
+let key='',azioni=[],tutti=false,chiesto={};
+const riga=(nome,sotto,apri)=>{azioni.push(apri);
+  return `<button type="button" class="sxr" data-n="${azioni.length-1}"><i aria-hidden="true">${esc(nome[0])}</i><span><b>${esc(nome)}</b><small>${esc(sotto)}</small></span></button>`;};
+/* apre il dettaglio a destra senza cambiare sezione */
+const apri=html=>{const t=document.createElement('template');t.innerHTML=html.trim();openPanel(t.content.firstElementChild);};
+const vai=async(v,id)=>{await setView(v);goEra(id);};
+/* carica i dati una volta sola, poi ridisegna */
+const serve=v=>{if(chiesto[v])return;chiesto[v]=1;ensure(v).then(ok=>{if(!ok){chiesto[v]=0;return;}render();});};
+function render(){
+  if(!mqD.matches)return;
+  if(side.lastElementChild!==box)side.append(box);
+  const c=$('#chips .chip.on[data-e]')||$('#chips .chip[data-e]'),era=c?c.dataset.e:'';
+  const k=[view,era,evMode,bkMode,tutti,!!PE,!!BK,!!DI].join('|');
+  if(k===key)return;
+  let titolo='',righe='',piede='',fine=null;azioni=[];
+  const da=ERAS.findIndex(e=>e[0]===era);
+  if(view==='ev'){
+    if(!PE){serve('pe');box.innerHTML='';return;}
+    const id=da<0?'pat':era,l=PE.filter(p=>p.e===id).sort((a,b)=>b.c-a.c);
+    titolo='Personaggi principali';
+    righe=l.slice(0,9).map(p=>riga(p.n,p.r,()=>apri(peCard(p)))).join('');
+    if(l.length>9){piede='Vedi tutti i '+l.length;fine=()=>vai('pe',id);}
+    const dopo=ERAS[ERAS.findIndex(e=>e[0]===id)+1];
+    if(l.length<4&&dopo){
+      const n=PE.filter(p=>p.e===dopo[0]).sort((a,b)=>b.c-a.c);
+      if(n.length){righe+=`<h4>Subito dopo: ${dopo[1]}</h4>`+n.slice(0,6-l.length).map(p=>riga(p.n,p.r,()=>apri(peCard(p)))).join('');
+        piede='Vedi altri personaggi';fine=()=>vai('pe',dopo[0]);}
+    }
+  }else if(view==='pe'){
+    const l=EV.filter(x=>ERAS.findIndex(e=>e[0]===x.e)>=Math.max(0,da));
+    titolo='Eventi da quest’epoca';
+    righe=l.slice(0,8).map(x=>riga(x.t,x.d,()=>apri(evCard(x)))).join('');
+    if(l.length){piede='Vedi tutti gli eventi';fine=()=>vai('ev',l[0].e);}
+  }else if(view==='bk'){
+    if(!BK){serve('bk');box.innerHTML='';return;}
+    const g=bkGroups(),i=Math.max(0,g.findIndex(x=>x.id===era));
+    const l=(tutti?g:g.slice(i)).flatMap(x=>x.list);
+    titolo=tutti?'Tutti i libri':'Libri da qui in poi';
+    righe=(tutti?l:l.slice(0,9)).map(b=>riga(b.n,b.a,()=>apri(bkCard(b)))).join('');
+    piede=tutti?'Mostra meno':'Vedi tutti i libri';fine=()=>{tutti=!tutti;render();};
+  }else{
+    if(!DI){serve('di');box.innerHTML='';return;}
+    titolo='Voci da cui iniziare';
+    righe=VOCI.map(n=>DI.find(t=>t[0]===n)).filter(Boolean).map(t=>riga(t[0],'Lettera '+t[1],
+      ()=>apri(`<article class="ev di" data-l="${t[1]}" data-k="${t[2]}"><h3>${esc(t[0])}</h3><div class="more"></div></article>`))).join('');
+  }
+  key=k;
+  box.innerHTML=righe?`<h4>${titolo}</h4>${righe}${piede?`<button type="button" class="sxa">${piede}</button>`:''}`:'';
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('sxa'))fine();else azioni[+b.dataset.n]();};
+}
+let raf=0;const poi=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();});};
+new MutationObserver(poi).observe($('#chips'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{tutti=false;poi();}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+mqD.addEventListener('change',poi);
+poi();
+})();
+</script>
+<script src="../segpill.js?v=161"></script>
 <script>
 /* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
 (function(){
@@ -1477,6 +1584,7 @@ document.querySelector('a.back').addEventListener('click',e=>{
     var s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{}}catch(e){}
     var t=s.th,p=s.pal;
     if(t!=='light'&&t!=='dark'&&t!=='pergamena')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    if(p&&p.auto)p=p.auto[t];
     keys.concat(Object.keys((p&&p.vars)||{})).forEach(function(k){r.style.removeProperty(k)});keys=[];
     if(p&&p.base){t=p.base;for(var k in p.vars){r.style.setProperty(k,p.vars[k]);keys.push(k)}}
     r.setAttribute('data-theme',t);
@@ -1489,7 +1597,114 @@ document.querySelector('a.back').addEventListener('click',e=>{
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 })();
 </script>
-<script src="../barre.js?v=134"></script>
+<script src="../barre.js?v=161"></script>
+<script>
+/* quando cambia il contenuto del menu a sinistra, l'altezza si adatta con un'animazione */
+(()=>{const side=document.getElementById('side'),list=document.getElementById('chips');
+if(!window.ResizeObserver||!list)return;
+let last=0,anim=null;
+new ResizeObserver(()=>{
+  if(!list.closest('#side'))return;
+  const from=anim?side.getBoundingClientRect().height:last;
+  if(anim){anim.cancel();anim=null;}
+  const to=side.getBoundingClientRect().height;last=to;
+  if(!from||!to||Math.abs(to-from)<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const a=anim=side.animate([{height:from+'px'},{height:to+'px'}],{duration:320,easing:'cubic-bezier(.3,.7,.2,1)'});
+  a.onfinish=()=>{if(anim===a)anim=null;};
+}).observe(list);})();
+</script>
+<script>
+/* Storia ricorda sezione, punto e scheda aperta: tornando si ritrova tutto com'era */
+(()=>{
+const K='storia:dove';
+addEventListener('pagehide',()=>{if(window.daCapoStoria)return;
+  const c=document.body.classList.contains('p-open')||mqD.matches?curCard:null;
+  const sel=c&&c.isConnected?['i','j','id','b'].filter(k=>c.dataset[k]!==undefined).map(k=>`.ev[data-${k}="${c.dataset[k]}"]`)[0]:null;
+  try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:scrollY,sel}));}catch(e){}});
+let s=null;try{s=JSON.parse(sessionStorage.getItem(K));}catch(e){}
+/* la pagina non resta mai nascosta, nemmeno se qualcosa va storto */
+setTimeout(()=>document.documentElement.classList.remove('riprendo'),1500);
+/* un collegamento a un'epoca o a una persona precisa ha la precedenza */
+if(!s||/^#(era|p)-/.test(location.hash))return;
+history.scrollRestoration='manual';
+(async()=>{
+  evMode=s.evMode;await setView(s.view);
+  let n=0,fermo=false;['wheel','touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{fermo=true;},{once:true,passive:true}));
+  const mostra=()=>document.documentElement.classList.remove('riprendo');
+  const prova=()=>{if(fermo)return mostra();scrollTo({top:s.y,behavior:'instant'});
+    if(Math.abs(scrollY-s.y)>2&&++n<30)return setTimeout(prova,100);
+    const c=s.sel&&document.querySelector(s.sel);if(c)openPanel(c);requestAnimationFrame(mostra);};
+  setTimeout(prova,0);
+})();
+})();
+</script>
+<!-- telefono: in Storia resta la barra principale, le sezioni stanno in alto -->
+<style>
+#mbar,#qx{display:none}
+@media(max-width:760px){
+  #mbar{display:flex}
+  #mbar button:not(.on){color:var(--ink2);opacity:1}
+  body.p-open #mbar,html.kb #mbar{display:none}
+  header .back,header .mapp{display:none!important}
+  html body header{transition:clip-path .25s;clip-path:inset(0 0 0 0)}
+  html body header #seg{order:0;flex:1;min-width:0;display:flex;gap:2px;height:40px;padding:4px;box-sizing:border-box;border-radius:999px;background:var(--card)}
+  html body header #seg button{flex:1 1 auto;min-width:0;height:32px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:600 13px/1 var(--ui)}
+  html body header #seg button.on{background:var(--accent-soft);color:var(--accent)}
+  header #seg svg,header #seg .aa{display:none}
+  header #trb{order:1}
+  header .srch{display:none}
+  html.cerca header .srch{display:block;order:2;flex:1 0 100%;margin-top:8px}
+  html.cerca #qx{display:block;position:absolute;right:6px;top:4px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 22px/1 var(--ui)}
+  html.cerca #q{padding-right:42px}
+  html.cerca #q::-webkit-search-cancel-button{display:none}
+  header #chips{transition:opacity .2s}
+  html.giu #chips{opacity:0;pointer-events:none}
+  html.giu body header{clip-path:inset(0 0 var(--via,0px) 0);pointer-events:none}
+  html.giu header #seg,html.giu header #trb{pointer-events:auto}
+}
+</style>
+<nav class="tabbar" id="mbar" aria-label="Menu principale">
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></svg><span class="tl">Home</span></button>
+  <button type="button" data-go="books"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button>
+  <button type="button" data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="tl">Cerca</span></button>
+  <button type="button" data-go="sto" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7"/><path d="M4 4v4.7h4.7"/><path d="M12 8v4.3l3 1.8"/></svg><span class="tl">Storia</span></button>
+  <button type="button" data-go="map"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="tl">Mappa</span></button>
+</nav>
+<script>
+(()=>{
+const tel=matchMedia('(max-width:760px)'),R=document.documentElement,seg=document.getElementById('seg'),q=document.getElementById('q'),
+  head=document.querySelector('header'),chips=document.getElementById('chips'),casa=seg.nextElementSibling,
+  pe=seg.querySelector('[data-v=pe] .tl'),nomePe=pe&&pe.textContent;
+const x=document.createElement('button');x.id='qx';x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Chiudi la ricerca');q.after(x);
+const disponi=()=>{
+  if(tel.matches){seg.classList.remove('tabbar');head.querySelector('.srch').before(seg);if(pe)pe.textContent='Persone';}
+  else if(seg.parentElement===head&&!seg.classList.contains('tabbar')){seg.classList.add('tabbar');casa.before(seg);if(pe)pe.textContent=nomePe;R.classList.remove('cerca','giu','kb');}
+};
+disponi();tel.addEventListener('change',disponi);
+const chiudi=()=>{R.classList.remove('cerca');if(q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}q.blur();};
+x.onclick=chiudi;
+q.addEventListener('focus',()=>R.classList.add('kb'));
+q.addEventListener('blur',()=>R.classList.remove('kb'));
+addEventListener('pageshow',()=>{if(q.value&&tel.matches)R.classList.add('cerca')});
+/* scendendo restano solo le sezioni; risalendo tornano le epoche */
+let prima=scrollY;
+addEventListener('scroll',()=>{
+  const y=scrollY,d=y-prima;if(Math.abs(d)<8)return;prima=y;
+  const giu=tel.matches&&d>0&&y>90&&!R.classList.contains('cerca');
+  if(giu)R.style.setProperty('--via',Math.max(0,head.getBoundingClientRect().bottom-seg.getBoundingClientRect().bottom-8)+'px');
+  R.classList.toggle('giu',giu);
+},{passive:true});
+const segno=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+document.getElementById('mbar').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
+  if(g==='home'){segno('bibbia:home','1');location.href='../index.html';}
+  else if(g==='books'){segno('bibbia:lettura','1');segno('bibbia:apri','books');vaiA('../index.html');}
+  else if(g==='search'){R.classList.add('cerca');R.classList.remove('giu');q.focus();scrollTo({top:0});}
+  else if(g==='map'){location.href='../mappa/index.html?back=storia';}
+  else{window.daCapoStoria=true;try{sessionStorage.removeItem('storia:dove')}catch(e){}location.replace(location.pathname);}
+});
+})();
+</script>
 <script src="../sfuma.js"></script>
 <style>
 /* scheda di dettaglio: il tipo (Evento, Personaggio...) fa da intestazione, con aria sopra; la riga sotto e' secondaria */
@@ -1499,9 +1714,45 @@ document.querySelector('a.back').addEventListener('click',e=>{
 #panel#panel #ptr:not([hidden]){display:inline-flex}
 #panel#panel #ptr .trl{display:none}
 @media(min-width:1180px){#trb#trb#trb{display:none!important}}
-#panel#panel .phl{padding:0;font:650 16px/1.3 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+#panel#panel .phl{padding:0;font:600 22px/1.4 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:761px){#panel#panel .ph{align-items:flex-start;padding-top:16px}}
 #panel#panel #pb .eb{margin-top:8px;font:500 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink2)}
 #panel#panel #pb .eb>span:first-child::first-letter{text-transform:uppercase}
 </style>
+<style>
+/* schede: un solo fondo, sezioni separate da linee */
+#panel#panel #pb h3{margin:8px 0 0;font:700 32px/1.12 var(--ui);letter-spacing:-.02em}
+#panel#panel #pb .role{margin-top:6px;font-size:15.5px}
+#panel#panel #pb .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font:600 14px/1.3 var(--ui);color:var(--accent)}
+#panel#panel #pb .when>span:first-child::first-letter{text-transform:uppercase}
+#panel#panel #pb .more{gap:18px}
+#panel#panel #pb .more>div:not(.cta):not(#s-top):not(#s-ev):not(:empty),#panel#panel #s-top>div,#panel#panel #s-ev>div{border-top:1px solid var(--line);padding-top:14px}
+#panel#panel #pb #s-verse .verse,#panel#panel #pb .ext,#panel#panel #pb .alt,#panel#panel #pb .grp{margin:0;padding-left:0;padding-right:0;border:0;border-radius:0;background:none}
+#panel#panel #pb #s-verse>div,#panel#panel #pb .ext,#panel#panel #pb .alt{padding-top:0;padding-bottom:0}
+#panel#panel #pb .sec,#panel#panel #pb .verse small,#panel#panel #pb .ext>b,#panel#panel #pb .alt>b{display:block;margin:0 0 10px;font:650 15px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+#panel#panel #pb .verse p{font-size:17.5px;line-height:1.65}
+#panel#panel #pb .fr{justify-content:flex-start;align-items:flex-start;border:0;padding:4px 0}
+#panel#panel #pb .fr>span{flex:none;width:72px;line-height:34px}
+#panel#panel #pb .grp .fr>span{width:auto;flex:1;line-height:1.4}
+#panel#panel #pb .fr .chs{flex:1;justify-content:flex-start}
+#panel#panel #pb .rel{height:36px;background:transparent;border:1px solid var(--line)}
+#pb .bar{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 13px var(--ui)}
+#pb .bar span{width:92px}#pb .bar i{flex:1}#pb .bar u{display:block;height:6px;border-radius:3px;background:var(--accent)}
+#pb .bar em{width:32px;text-align:right;font-style:normal;color:var(--ink2)}
+#pb .tli{display:grid;grid-template-columns:80px 1fr;gap:18px;font:500 14px/22px var(--ui)}
+#pb .tli span{color:var(--ink2)}#panel#panel #pb .tli p{position:relative;padding-bottom:8px;line-height:22px}
+#pb .tli p::before{content:"";position:absolute;left:-13px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#pb .more-l{display:flex;flex-wrap:wrap;gap:6px 16px}#pb .more-l a{color:var(--accent);font-weight:600;text-decoration:none;line-height:32px}
+#panel#panel #pb .cta{position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;padding:12px 0;background:var(--card);border-top:1px solid var(--line)}
+#panel#panel #pb .cta a{flex:1;height:40px;padding:0 12px;border-radius:999px;font:600 13px/1.2 var(--ui);text-align:center}
+/* pulsanti: sempre in fondo, stesso margine ai lati e sotto; intestazione sulla stessa linea */
+#panel#panel .ph{padding-left:var(--px,18px);padding-right:var(--px,18px)}
+#panel#panel #pb{padding-left:var(--px,18px);padding-right:var(--px,18px)}
+#panel#panel #pb:has(.cta){display:flex;flex-direction:column;padding-bottom:0}
+#panel#panel #pb:has(.cta)>*{flex:none}
+#panel#panel #pb:has(.cta)>.more{flex:1 0 auto}
+#panel#panel #pb .cta{margin-top:auto;gap:8px;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+</style>
+
 </body>
 </html>

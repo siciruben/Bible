@@ -197,7 +197,7 @@ const telefono=()=>matchMedia('(max-width:760px)').matches;
 /* telefono: mostra il passo nella scheda in alto, dal versetto scelto, e ci riporta l'utente */
 function nelTesto(bi,c,v){
   const lista=dati.v.byBook[B[bi].id]||[],prima=lista.filter(e=>e.c===c&&e.v<=v).pop();
-  ctx.last={bi,c};ctx.ev=prima||lista.find(e=>e.c===c)||null;pick=null;era=null;ctx.salta=v;
+  ctx.cercato=null;ctx.last={bi,c};ctx.ev=prima||lista.find(e=>e.c===c)||null;pick=null;era=null;ctx.salta=v;
   dipingi();risali();
 }
 function risali(){
@@ -324,8 +324,8 @@ const nomeRif=(c,v)=>B[ctx.last.bi].n+' '+c+(v?':'+v:'');
 function blocco(cls,...kids){return h('section',{class:'g-card '+cls},...kids);}
 function filo(attuale,incerto){
   const box=h('div',{class:'g-thread'});
-  ERAS.forEach(([id,nome])=>box.append(h('button',{type:'button',class:'g-era'+(id===attuale?' on'+(incerto?' open':''):'')+(id===era?' sel':''),
-    'aria-current':id===attuale?'true':'false',on:{click:()=>{era=era===id?null:id;dipingi();}}},h('span',{class:'g-dot','aria-hidden':'true'}),h('span',{text:nome}))));
+  ERAS.forEach(([id,nome])=>box.append(h('button',{type:'button',class:'g-era'+(id===attuale?' on'+(incerto?' open':''):''),
+    'aria-current':id===attuale?'true':'false',title:'Apri «'+nome+'» in Storia',on:{click:()=>apriEra(id)}},h('span',{class:'g-dot','aria-hidden':'true'}),h('span',{text:nome}))));
   return box;
 }
 function dipingi(){
@@ -343,19 +343,12 @@ function dipingi(){
   const vicino=ev||[...list].reverse().find(x=>x.c<=c)||list[0]||null;
   const attuale=!ev&&bid==='EXO'?'esodo':vicino?vicino.e:libro&&libro.y!=null?yearEra(libro.y):null;
 
-  /* filo del tempo */
-  const sel=ERAS.find(x=>x[0]===era);
-  const didascalia=h('p',{class:'g-cap'});
-  if(sel){didascalia.append(sel[1]+': '+sel[2]+'. ',h('button',{type:'button',class:'g-link',text:'Apri in Storia',on:{click:()=>apriEra(sel[0])}}));}
-  else if(ev)didascalia.textContent='Episodio datato al '+ev.d+' (cronologia di Ussher e F. N. Jones, dati Theographic).';
-  else if(vicino)didascalia.textContent='Nessun episodio datato in questo capitolo. Il cerchio vuoto indica l’epoca del racconto, dedotta dagli episodi vicini.';
-  else didascalia.textContent='Nessun episodio datato in questo capitolo. Il cerchio vuoto indica quando il libro ha preso forma'+(libro&&libro.d?': '+libro.d.replace(/\.$/,''):'')+'.';
-
   /* testo: il capitolo intero, impaginato come in Bibbia; toccando un versetto si apre li' */
   const testo=h('div',{class:'g-text',tabindex:0,'aria-label':'Testo di '+B[bi].n+' '+c},h('div',{class:'skeleton skel-line long'}),h('div',{class:'skeleton skel-line mid'}));
   const altrove=bi!==ctx.casa.bi||ctx.last.c!==ctx.casa.c;
   const salta=ctx.salta;ctx.salta=null;
-  const inizio=salta||(pick!=null?v1:altrove?1:ctx.verso);
+  const daCapo=ctx.daCapo;ctx.daCapo=false;
+  const inizio=salta||(pick!=null?v1:altrove||daCapo?1:ctx.verso);
   getIt(bid).then(d=>{if(tok!==token)return;testo.replaceChildren();testo.lang=VERSIONS[curVi()].lang;
     const titoli=(d.hb&&d.hb[c])||{};let para=null;
     (d.c[c-1]||[]).forEach((t,i)=>{
@@ -373,9 +366,10 @@ function dipingi(){
     if(el)testo.scrollTop+=el.getClientRects()[0].top-testo.getBoundingClientRect().top-8;
     if(salta)testo.querySelector('[data-v="'+salta+'"]')?.classList.add('g-qui');
   }).catch(()=>testo.replaceChildren(h('p',{text:'Testo non disponibile: scarica la versione per leggerla senza connessione.'})));
-  const vai=()=>go(bi,c,pick!=null?ev.v:altrove?null:(ctx.verso>1?ctx.verso:null));
-  const azioni=h('div',{class:'g-actions'},h('button',{type:'button',class:'g-go',text:pick!=null?'Leggi questo episodio':altrove?'Leggi questo capitolo':ctx.hadLast?'Continua a leggere':'Inizia a leggere',on:{click:vai}}));
-  if(pick!=null||altrove)azioni.append(h('button',{type:'button',class:'g-back',text:'Torna a dove eri',on:{click:()=>mostra(ctx.casa.bi,ctx.casa.c)}}));
+  const cercato=pick==null?ctx.cercato:null;
+  const vai=()=>go(bi,c,cercato!=null?(cercato||null):pick!=null?ev.v:altrove?null:(ctx.verso>1?ctx.verso:null));
+  const azioni=h('div',{class:'g-actions'},h('button',{type:'button',class:'g-go',text:pick!=null?'Leggi questo episodio':altrove||cercato!=null?'Leggi questo capitolo':ctx.hadLast?'Continua a leggere':'Inizia a leggere',on:{click:vai}}));
+  if(pick!=null||altrove||cercato!=null)azioni.append(h('button',{type:'button',class:'g-back',text:'Torna a dove eri',on:{click:()=>mostra(ctx.casa.bi,ctx.casa.c)}}));
   const prima=c>1?{bi,c:c-1}:bi>0?{bi:bi-1,c:B[bi-1].v.length}:null;
   const poi=c<B[bi].v.length?{bi,c:c+1}:bi<B.length-1?{bi:bi+1,c:1}:null;
   azioni.append(h('div',{class:'g-navs'},...coppia(prima&&(()=>mostra(prima.bi,prima.c)),poi&&(()=>mostra(poi.bi,poi.c)),['Capitolo precedente','Capitolo successivo'])));
@@ -421,7 +415,7 @@ function dipingi(){
   lato.append(...schede(bi,c,vicino,libro));
   const chiave=bid+'.'+c,scorr=ctx.chiave===chiave?root.querySelector('.g-side')?.scrollTop||0:0;ctx.chiave=chiave;
   const dove=ctx.filoDi===chiave?root.querySelector('.g-thread')?.scrollLeft:null;ctx.filoDi=chiave;
-  root.replaceChildren(filo(attuale,!ev),didascalia,h('div',{class:'g-cols'},main,lato));
+  root.replaceChildren(filo(attuale,!ev),h('div',{class:'g-cols'},main,lato));
   lato.scrollTop=scorr;
   centra(dove);
   /* due righe di contesto sopra quella del capitolo */
@@ -445,8 +439,20 @@ function centra(dove){
 /* cambia il capitolo mostrato nella home, senza spostare il segno di lettura */
 function mostra(bi,c){
   const casa=bi===ctx.casa.bi&&c===ctx.casa.c,nel=(dati.v.byBook[B[bi].id]||[]).filter(e=>e.c===c);
-  ctx.last={bi,c};ctx.ev=casa?ctx.evCasa:nel[0]||null;pick=null;era=null;dipingi();
+  ctx.cercato=null;ctx.last={bi,c};ctx.ev=casa?ctx.evCasa:nel[0]||null;pick=null;era=null;dipingi();
 }
+/* ricerca dal computer: mostra il passo cercato nella scheda della home, senza spostare il segno di lettura.
+   v vuoto = tutto il capitolo dall'inizio. Restituisce false se la home non e' pronta (si apre allora in Bibbia). */
+window.homeCerca=function(bi,c,v){
+  if(!ctx||!document.body.classList.contains('home-g'))return false;
+  c=Math.min(Math.max(1,c||1),B[bi].v.length);
+  if(v)v=Math.min(Math.max(1,v),B[bi].v[c-1]);
+  const lista=dati.v.byBook[B[bi].id]||[];
+  ctx.last={bi,c};ctx.ev=(v&&lista.filter(e=>e.c===c&&e.v<=v).pop())||lista.find(e=>e.c===c)||null;pick=null;era=null;
+  ctx.cercato=v||0;if(v)ctx.salta=v;else ctx.daCapo=true;
+  dipingi();document.getElementById('home').scrollTo({top:0});
+  return true;
+};
 window.homeG=function(last,hadLast){
   const root=document.getElementById('hj');
   const bid=B[last.bi].id;
@@ -501,12 +507,9 @@ css.textContent=`
   #hj .g-thread.scorre .g-era:first-child::before{left:calc(-1 * var(--coda,0px))}
   #hj .g-thread.scorre .g-era:last-child::before{right:calc(-1 * var(--coda,0px))}
   #hj .g-dot{width:12px;height:12px;margin:12px 0;border-radius:50%;background:var(--ink3)}
-  #hj .g-era.sel{color:var(--ink)}
-  #hj .g-era.sel .g-dot{background:var(--ink)}
   #hj .g-era.on{color:var(--accent)}
   #hj .g-era.on .g-dot{width:26px;height:26px;margin:5px 0;background:var(--accent)}
   #hj .g-era.open .g-dot{box-sizing:border-box;background:var(--bg);border:4px solid var(--accent)}
-  #hj .g-cap{margin:2px 0 14px;font:400 13px/1.5 var(--ui);color:var(--ink2)}
   #hj .g-link{border:0;background:none;padding:0;color:var(--accent);font:600 13px var(--ui);cursor:pointer;text-decoration:underline}
   #hj .g-side{--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif}
   #hj .g-side,#hj .g-side h2,#hj .g-side p,#hj .g-side button,#hj .g-side span:not(.g-wl),#hj .g-side b,#hj .g-side dt,#hj .g-side dd{font-family:var(--apple)}
@@ -578,6 +581,15 @@ css.textContent=`
 @media (min-width:761px){
   #hj .g-thread{grid-template-columns:repeat(9,minmax(0,1fr))}
   #hj .g-era{align-items:center;text-align:center;padding:0 3px 6px}
+}
+@media (min-width:761px){
+  body.home-g #home#home #hj{margin-top:22px}
+  #hj .g-thread{margin-bottom:24px}
+  #hj .g-cols{gap:22px}
+  #hj .g-side{gap:20px}
+}
+@media (max-width:760px){
+  #hj .g-thread{margin-bottom:10px}
 }
 @media (min-width:761px) and (max-width:999px){
   #hj .g-era{font-size:12px}

@@ -12,15 +12,25 @@ sw.className='mseg';
 const cur=()=>storia?2:(document.body.classList.contains('home-on')?0:1);
 [['Home',up+'index.html'],['Bibbia',up+'index.html'],['Storia',up+'storia/index.html'],['Mappa',up+'mappa/index.html']].forEach(([t,h],i)=>{
  const x=document.createElement('button');x.type='button';x.textContent=t;
- x.onclick=()=>{if(i===cur())return;
+ x.onclick=()=>{
+  /* stesso pulsante della sezione aperta: si ricomincia da capo */
+  if(i===cur()){
+   if(storia){window.daCapoStoria=true;try{sessionStorage.removeItem('storia:dove')}catch(e){}location.replace(location.pathname)}
+   else if(i===0){showHome()}
+   else go(S.bi,S.c,null,{quiet:true}).then(()=>{scrEl().scrollTop=0});
+   return}
   /* nella pagina della Bibbia, Home e lettura si scambiano senza ricaricare */
-  if(!storia&&i<2){if(i===0)showHome();else go(S.bi,S.c,S.v,{noHash:true,quiet:true});return}
+  if(!storia&&i<2){if(i===0){salvaPunto();showHome()}else go(S.bi,S.c,S.v,{noHash:true,quiet:true}).then(riprendiPunto);return}
   if(storia&&i<2)try{i?sessionStorage.setItem('bibbia:lettura','1'):sessionStorage.removeItem('bibbia:lettura')}catch(e){}
   /* la pillola scorre sulla pagina nuova: le si lascia scritto da dove partire */
   if(i<3)try{sessionStorage.setItem('bibbia:pill',cur())}catch(e){}
   /* arrivati dalla Bibbia: la pagina e' ancora in memoria, si torna li' invece di ricaricarla */
-  if(storia&&i<2&&daBibbia()){if(i===0)try{sessionStorage.setItem('bibbia:home','1')}catch(e){}history.back();return}
-  setTimeout(()=>location.href=h,0)};
+  if(storia&&i===0)try{sessionStorage.setItem('bibbia:home','1')}catch(e){}
+  /* Home: si apre nuova. Tornando alla pagina in memoria si vedrebbe per un attimo la lettura lasciata li' */
+  if(storia&&i===0){setTimeout(()=>location.href=h,0);return}
+  /* Bibbia: l'ultima pagina visitata, non per forza la precedente */
+  if(storia&&i===1&&!window.navigation&&daBibbia()){history.back();return}
+  setTimeout(()=>vaiA(h),0)};
  sw.append(x)});
 let da=null;
 const mark=()=>[...sw.children].forEach((y,i)=>{const on=i===(da??cur());y.classList.toggle('on',on);on?y.setAttribute('aria-current','page'):y.removeAttribute('aria-current')});
@@ -30,7 +40,8 @@ const arriva=()=>{let v=null;try{v=sessionStorage.getItem('bibbia:pill');session
  da=+v;mark();
  const b=sw.children[da];sw.classList.remove('sp-move');
  if(b&&b.offsetWidth){[['--px',b.offsetLeft],['--py',b.offsetTop],['--pw',b.offsetWidth],['--ph',b.offsetHeight]].forEach(([n,p])=>sw.style.setProperty(n,p+'px'));void sw.offsetWidth}
- requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('sp-move');da=null;mark()}))};
+ const via=()=>{const R=document.documentElement;if(R.classList.contains('arrivo')||R.classList.contains('riprendo'))return requestAnimationFrame(via);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('sp-move');da=null;mark()}))};via()};
 addEventListener('pageshow',arriva);
 if(!storia)new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:['class']});
 let c=`#psw{box-sizing:border-box;height:40px;pointer-events:auto;width:max-content;max-width:none!important}
@@ -93,16 +104,15 @@ if(!storia){
  html.al header,header{grid-template-columns:1fr auto 1fr!important}
  #psw{grid-area:1/2;margin:0}
  html.al header .srch,header .srch{position:relative!important;left:auto!important;top:auto!important;grid-area:1/3!important;justify-self:end;width:100%!important;max-width:280px!important}
- #tools{position:fixed;left:22px;top:calc(var(--hh) + 20px);width:calc(var(--sw) - 20px);z-index:30;display:block!important}
- html #tools #seg#seg.tabs.tabs{position:static!important;display:flex!important;flex-direction:column;width:100%!important;height:auto!important;margin:0!important;padding:0!important;gap:2px!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
- html #tools #seg#seg button{display:flex!important;flex-direction:row;justify-content:flex-start!important;gap:10px;width:100%!important;flex:none!important;height:38px!important;padding:0 12px!important;border-radius:12px!important}
- html #tools #seg#seg button .tl{display:block!important;max-width:none!important;opacity:1!important;margin:0!important}
- /* menu laterale: al clic si colora solo il rettangolo, icone e scritte restano ferme */
- html #tools #seg#seg button{font-weight:600!important;transform:none!important;transition:color .25s!important}
- html #tools #seg#seg button .tl{transition:none!important}
- html #tools #seg#seg::before{border-radius:12px!important}
+ /* le quattro sezioni: una riga di pillole sopra l'isola sinistra, con il nome solo su quella aperta */
+ html body:has(#psw) #tools#tools{position:fixed;left:var(--gap);top:var(--side-top);width:var(--sw);height:40px;z-index:30;display:block!important}
+ html #tools #seg#seg.tabs.tabs{position:static!important;display:flex!important;width:100%!important;height:40px!important;margin:0!important;transform:none!important}
+ html #tools #seg#seg button{display:flex!important;justify-content:center!important;align-items:center;gap:7px;flex:1 1 0!important;min-width:0!important;width:auto!important;height:32px!important;padding:0!important}
+ html #tools #seg#seg button.on{flex:0 0 auto!important;padding:0 14px!important}
+ html #tools #seg#seg button .tl{display:none!important}
+ html #tools #seg#seg button.on .tl{display:block!important;max-width:none!important;opacity:1!important;margin:0!important}
  #tools #trb:not([hidden]){position:fixed;right:12px;bottom:16px}
- #side#side{padding-top:185px!important;background-image:linear-gradient(var(--line),var(--line));background-size:calc(100% - 32px) 1px;background-position:16px 176px;background-repeat:no-repeat}`;
+ html body:has(#psw) #side#side#side{top:calc(var(--side-top) + 60px);max-height:calc(100dvh - var(--side-top) - 60px - var(--gap));padding:8px}`;
 }
 css.textContent=c;
 arriva();
