@@ -161,10 +161,9 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .tabbar button{display:flex;align-items:center;justify-content:center;height:44px;min-width:46px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:600 13px/1 var(--ui);transition:background .25s,color .25s,padding .25s}
 .tabbar button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tabbar .aa{font:600 16px/22px var(--ui);font-style:normal;flex:none;width:22px;text-align:center}
-.tabbar .tl{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .28s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .28s}
+.tabbar .tl{display:block;line-height:1.35;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .28s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .28s}
 .tabbar button.on{background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent);padding:0 15px 0 12px}
 .tabbar button.on .tl{max-width:90px;opacity:1;margin-left:7px}
-.tabbar button:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.tabbar button,.tabbar .tl{transition:none}}
 @media(max-width:760px){body.p-open .tabbar{opacity:0;transform:translateY(120%);pointer-events:none;visibility:hidden}}
 .th.im{background-position:center 22%}.bkn{margin:9px 4px 0;font-size:13px;color:var(--ink2)}
@@ -456,6 +455,114 @@ main .sp .sum,main .sp .role{font-size:12.5px;-webkit-line-clamp:2}
   header{box-sizing:border-box;align-items:flex-start;padding-top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
 }
 </style>
+<style id="timeline-b">
+/* Storia: colonna centrale allineata alla barra di ricerca; Eventi come linea del tempo */
+@media (min-width:761px) and (min-height:521px){
+  html.al header .srch{position:fixed;left:var(--cl);width:var(--cw);max-width:none;margin:0;flex:none;top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
+  html.al header #seg{margin-left:auto}
+  html.al body[data-view] main,html.al body[data-view] footer{box-sizing:border-box;width:var(--cw);max-width:none!important;margin:0 0 0 calc(var(--cl) - var(--sw) - var(--gap))!important;padding-left:0;padding-right:0}
+  body[data-view=ev] main .tl{display:flex!important;flex-direction:column;gap:10px;position:relative}
+  body[data-view=ev] main .tl::before{content:"";position:absolute;top:0;bottom:0;left:112px;width:2px;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+  body[data-view=ev] main .tl>.ev{position:relative;margin:0 0 0 134px;overflow:visible;min-height:72px}
+  body[data-view=ev] main .tl>.ev .th{display:none}
+  body[data-view=ev] main .tl>.ev .bd{width:100%}
+  body[data-view=ev] main .tl>.ev .date{position:absolute;top:14px;right:calc(100% + 34px);width:100px;text-align:right;white-space:normal;line-height:1.35}
+  body[data-view=ev] main .tl>.ev::after{content:"";position:absolute;top:16px;left:-28px;width:8px;height:8px;border:3px solid var(--accent);border-radius:50%;background:var(--bg)}
+  body[data-view=ev] main .tl>.ev.sel::after{background:var(--accent)}
+}
+</style>
+<style id="stile-g">
+/* Storia senza card né pillole: righe separate da un filo, testo e link */
+/* testate di sezione */
+#main .tb,#main .stats,#main .skc .th{display:none}
+#main .era{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;margin:30px 4px 18px}
+#main .era h2{order:1;width:100%;margin:0;font:700 34px/1.3 var(--ui);letter-spacing:-.015em}
+#main .era b{order:2;font:400 14px/1.35 var(--ui);color:var(--ink2);letter-spacing:0}
+#main .era p{order:3;width:100%;margin:0;font-size:14px;line-height:1.35}
+/* sottoscelte (Eventi chiave, ordine dei libri): linguette di testo */
+#main .mseg.mseg{display:flex;gap:20px!important;padding:0 4px!important;margin-top:12px;max-width:none;border-radius:0!important;background:none!important;box-shadow:none!important}
+#main .mseg.mseg::before{display:none}
+#main .mseg.mseg>button{flex:none;height:36px;padding:0;border-radius:0!important;border-bottom:2px solid transparent!important}
+#main .mseg.mseg>button.on{border-bottom-color:var(--accent)!important}
+/* righe */
+body[data-view] #main .tl{display:block;margin:0 4px;padding:0;gap:0}
+body[data-view] #main .tl::before,body[data-view] #main .tl>.ev::after{display:none}
+body[data-view] #main .tl>.ev{display:block;position:static;margin:0;min-height:0;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#main .ev .th{display:none}
+#main .ev .bd{width:100%;padding:0}
+#main .ev h3{margin:0;font:700 18px/1.35 var(--ui)}
+#main .ev .sum,#main .ev .role{margin:0;font-size:14px;line-height:1.35;color:var(--ink2)}
+body[data-view] #main .ev .date{position:static;display:block;width:auto;padding:0;margin:0 0 2px;background:none;text-align:left;text-transform:none;letter-spacing:0;font:600 13px/1.35 var(--ui);color:var(--ink2)}
+#main .ev .badge{display:none}
+body[data-view=ev] #main .tl>.ev .bd{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-content:start}
+body[data-view=ev] #main .ev .bd>*{grid-column:2}
+body[data-view=ev] #main .ev .bd>.meta{grid-column:1;grid-row:1/span 3;display:block;padding-top:2px}
+body[data-view=ev] #main .ev .date{font-size:14px}
+body[data-view] #main .ev.sel h3,body[data-view] #main .ev.sel .date{color:var(--accent)}
+#main .ev.flash{animation:none;background:var(--accent-soft)}
+body[data-view=di] #main .tl>.ev.di{padding:12px 0}
+body[data-view=di] #main .ev.di h3{font:600 16px/1.35 var(--ui)}
+@media(max-width:760px){#q{background:var(--card)}body[data-view] #main{padding-left:20px;padding-right:20px}}
+@media(min-width:761px){
+  .back,.ttl,#q{font-weight:600}
+  .ttl{box-sizing:border-box}
+  #main .era:first-of-type{margin-top:8px}
+  body[data-view=ev] #chips::before,body[data-view=pe] #chips::before,body[data-view=bk] #chips::before{display:none}
+  #side{border-radius:24px;padding:12px}
+  #side .chip,body[data-view] #side .chip:not([data-l]){border-radius:12px;padding:12px}
+  #side .chip.on{background:var(--accent-soft)}
+  #side .chip.on small{color:var(--ink)}#side .chip.on b{color:var(--ink2)}
+  #side .chip b{color:var(--ink2);font-weight:400}
+  /* il contenuto centrale non tocca le colonne ai lati */
+  body[data-view] #main,html.al body[data-view] #main{padding-left:28px;padding-right:28px}
+  html.al body[data-view] footer{padding-left:32px;padding-right:32px}
+}
+header .ttl{display:none!important}
+/* isola destra e pulsanti in alto con le stesse misure della sezione Bibbia */
+@media(min-width:761px){
+  :root:root{--iw:380px;--pw:var(--iw)}
+  #panel,#side{top:calc(var(--hh) + 12px)}
+  .mapp,#seg.tabs{box-sizing:border-box;height:40px}
+  .mapp{width:101px;padding:0;justify-content:center}
+  #seg.tabs{bottom:auto;top:0}
+  /* contenitore alto 40 px come gli altri pulsanti; pillola colorata con 4 px di margine, come nel resto dell'app */
+  #seg.tabs.tabs[role="tablist"]{padding:4px!important;box-shadow:var(--isle)!important}
+  #seg.tabs button{height:32px}
+}
+@media(min-width:761px) and (max-width:999px){.mapp{width:40px}}
+@media(min-width:1181px){:root:root{--iw:430px}}
+/* barra in alto a tre colonne: nessuna posizione calcolata, quindi i pulsanti non si possono sovrapporre */
+@media(min-width:761px){
+  header{display:grid;grid-template-columns:var(--sw) minmax(0,1fr) auto;column-gap:var(--gap);align-content:start;align-items:center}
+  header .back,header .ttl{grid-area:1/1;justify-self:start}
+  header .ttl{margin-left:48px}
+  header .srch{grid-area:1/2;width:100%;max-width:none;margin:0}
+  #tools{grid-area:1/3;display:flex;justify-content:flex-end;gap:8px;min-width:0}
+  #tools>*{flex:none}
+  #tools #seg.tabs{flex:1 0 auto;margin:0}
+  #tools .trl{white-space:nowrap}
+  /* quando compare Traduci, lui e Mappa restano solo icona e le sezioni mantengono il loro spazio */
+  #tools #trb{width:40px;padding:0;justify-content:center}
+  #tools #trb .trl,#tools #trb:not([hidden])~.mapp .trl{display:none}
+  #tools #trb:not([hidden])~.mapp{width:40px}
+  /* colonna centrale: tutto lo spazio tra le due isole */
+  body,body.p-open{padding-left:calc(var(--sw) + var(--gap)*2);padding-right:var(--gap)}
+  body[data-view] #main,body[data-view] footer{box-sizing:border-box;max-width:none!important;margin-left:0;margin-right:0}
+}
+@media(min-width:761px) and (max-width:999px){header{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(min-width:1180px){
+  /* la colonna dei pulsanti e' larga quanto l'isola sotto */
+  header{grid-template-columns:var(--sw) minmax(0,1fr) var(--iw)}
+  body,body.p-open{padding-right:calc(var(--iw) + var(--gap)*2)}
+  #seg.tabs button:not(.on) .tl{display:none}
+  #seg.tabs button{flex:1 1 auto}
+}
+/* menu laterale: nessun movimento al clic, anche se barre.js e' una copia vecchia */
+@media(min-width:761px){
+  html #tools #seg#seg button,html #tools #seg#seg button:active{transform:none!important;padding:0 12px!important;justify-content:flex-start!important;font-weight:600!important;transition:color .25s!important}
+  html #tools #seg#seg button .tl{transition:none!important}
+}
+</style>
 </head>
 <body data-view="ev">
 <header>
@@ -537,13 +644,13 @@ function bkCard(b){const k=CL[b.c];
 
 /* ===== nuove card e barra epoche ===== */
 const GR={ori:['#4c8a5a','#a6cf8a'],pat:['#f2b66b','#d9763b'],esodo:['#d9763b','#f2b66b'],reg:['#d6a93d','#f3dc8a'],div:['#8c7b66','#cdbfa5'],esi:['#27304a','#5a6aa0'],int:['#2f4bd1','#6a8bff'],ges:['#e0527f','#f49ab0'],chi:['#b8532f','#e9a07f'],at:['#27304a','#5a6aa0'],nt:['#b8532f','#e9a07f']};
-const SH={ori:['Origini','Gen 1'],pat:['Patriarchi','2100'],esodo:['Esodo','1446'],reg:['Regno','1050'],div:['Divisi','931'],esi:['Esilio','586'],int:['Tra i due','332'],ges:['Gesù','4'],chi:['Chiesa','33']};
+const SH={ori:['Origini','Gen 1'],pat:['Patriarchi','2100 a.C.'],esodo:['Esodo','1446 a.C.'],reg:['Regno','1050 a.C.'],div:['Divisi','931 a.C.'],esi:['Esilio','586 a.C.'],int:['Tra i due','332 a.C.'],ges:['Gesù','4 a.C.'],chi:['Chiesa','33 d.C.']};
 const thumb=(k,w,txt,chip)=>`<div class="th" style="background-image:linear-gradient(135deg,${(GR[k]||GR.div)[0]},${(GR[k]||GR.div)[1]})">${txt||''}${chip?`<span class="dchip">${chip}</span>`:''}</div>`;
 const cards=(l,fn)=>l.map(x=>fn(x,false)).join('');
 const nums=a=>`<div class="nums">${a.map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join('')}</div>`;
 const wrap=(hero,th,bd,more)=>`${th}<div class="bd">${bd}${more}</div>`;
 function evCard(x,hero){const i=EV.indexOf(x),b=CL[x.c];
-  const meta=`<div class="meta"><span class="date">${x.d}</span><span class="badge ${x.c=='p'?'p':b[1]}">${b[0]}</span></div>`;
+  const meta=`<div class="meta"><span class="date">${shortY(x)}</span><span class="badge ${x.c=='p'?'p':b[1]}">${b[0]}</span></div>`;
   const more=`<div class="more">${sbig(x.t,x.e)}<p>${x.s}</p>${x.alt?`<div class="alt"><b>Ipotesi a confronto</b>${x.alt}</div>`:''}${plk(x)}<div class="acts">${(x.r||[]).map(r=>`<a href="../index.html#${r[1]}">Leggi ${r[0]}</a>`).join('')}${mapLink(x)}</div></div>`;
   const body=meta+`<h3>${x.t}</h3><p class="sum">${x.s}</p>`+(hero?`<div class="hr"><span>${x.r?x.r[0][0]:eraName(x.e)}</span><span class="btn">Apri</span></div>`:'');
   return `<article class="ev ${hero?'hero':'sp'}" data-i="${i}">${thumbS(x.t,x.e,hero?x.d:'')}<div class="bd">${body}${more}</div></article>`;}
@@ -553,7 +660,7 @@ function peCard(p,hero){
   const links=(p.k||[]).concat(p.p?[p.p]:[]).map((r,i,a)=>`<a href="../index.html#${r[1]}">${p.p&&i===a.length-1?'Prima menzione ':'Leggi '}${r[0]}</a>`).join('');
   const more=`<div class="more"><p>${p.s}</p>${p.a?`<p class="aka">Detto anche: ${p.a}</p>`:''}${fam?`<div class="fam"><b>Parenti presenti in questa sezione</b>${fam}</div>`:''}<div class="acts">${links}</div><div class="cnt">Citato in ${p.c} versetti</div><div class="occs" data-id="${p.id}"></div></div>`;
   const nf=Object.values(p.f||{}).reduce((a,v)=>a+v.length,0);
-  const body=`<div class="meta">${p.d?`<span class="date">${p.d}</span>`:`<span class="date">${eraName(p.e)}</span>`}</div><h3>${p.n}</h3><div class="role">${p.r}</div>`+nums([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]));
+  const body=`<div class="meta">${p.d?`<span class="date">${p.d}</span>`:''}</div><h3>${p.n}</h3><div class="role">${p.r}</div>`+nums([[p.c,'versetti']].concat(nf?[[nf,'parenti']]:[]));
   return `<article class="ev pe ${hero?'hero':'sp'}" id="p-${p.id}" data-id="${p.id}">${thumbP(p.e,p.id,hero?eraName(p.e):'')}<div class="bd">${body}${more}</div></article>`;}
 function bkCard(b,hero){const k=CL[b.c],ty=TY[b.id];
   const dt=bkMode==='tra'?'circa '+Math.abs(ty)+(ty<0?' a.C.':' d.C.'):b.d;
@@ -564,7 +671,7 @@ function bkCard(b,hero){const k=CL[b.c],ty=TY[b.id];
 function eaCard(x,j){
   const pe=(x.p||[]).map(([n,i])=>i?`<button class="rel" data-id="${i}">${esc(n)}</button>`:`<span class="rel plain">${esc(n)}</span>`).join('');
   const more=`<div class="more">${sbig(x.n,x.e)}${pe?`<div class="fam"><b>Persone</b><div class="row">${pe}</div></div>`:''}${plk(x)}<div class="acts">${x.r?`<a href="../index.html#${x.r[1]}">Leggi ${x.r[0]}</a>`:''}${mapLink(x)}</div></div>`;
-  return `<article class="ev ea sp" data-j="${j}">${thumbS(x.n,x.e,'')}<div class="bd"><div class="meta"><span class="date">${x.d}</span>${x.u?`<span class="badge x">${x.u}</span>`:''}</div><h3>${esc(x.n)}</h3>${x.l?`<p class="sum">${esc(x.l.join(', '))}</p>`:''}${more}</div></article>`;}
+  return `<article class="ev ea sp" data-j="${j}">${thumbS(x.n,x.e,'')}<div class="bd"><div class="meta"><span class="date">${shortY(x)}</span>${x.u?`<span class="badge x">${x.u}</span>`:''}</div><h3>${esc(x.n)}</h3>${x.l?`<p class="sum">${esc(x.l.join(', '))}</p>`:''}${more}</div></article>`;}
 function topBlock(){
   const st=a=>`<div class="stats">${a.map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
   const nE=l=>new Set(l.map(x=>x.e)).size,yr=y=>Math.abs(y)+(y<0?' a.C.':' d.C.');
@@ -883,6 +990,7 @@ function sceneDraw(name,sk,land,mo,nf,key){
 
 const thumbS=()=>'<div class="th std std-ev" aria-hidden="true"></div>';
 const sbig=()=>'';
+const shortY=x=>Number.isFinite(x.y)?Math.abs(x.y)+(x.y>0?' d.C.':x.e==='ges'?' a.C.':''):x.d;
 const BW=Object.fromEntries(`GEN=Book of Genesis
 EXO=Book of Exodus
 LEV=Book of Leviticus
@@ -1304,7 +1412,10 @@ draw();placeNav();
 {const h=location.hash;
   if(/^#p-/.test(h))openPerson(h.slice(3));
   else if(h==='#personaggi')setView('pe');else if(h==='#libri')setView('bk');else if(h==='#dizionario')setView('di');
-  else if(h==='#cronologia'){evMode='all';setView('ev');}}
+  else if(h==='#cronologia'){evMode='all';setView('ev');}
+  else if(/^#era-/.test(h)){const id=h.slice(5);(async()=>{
+    if(!document.getElementById('e-'+id))await setMode('all');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>goEra(id)));})();}}
 /* pulsante info: spiegazioni sulla sezione aperta */
 const FONTE_TH='<a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener">Theographic Bible Metadata</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
 function infoHtml(){
@@ -1332,8 +1443,11 @@ function markEra(cur){document.querySelectorAll('.chip[data-e]').forEach(c=>{con
 /* ===== computer e iPad: filtri nell’isola sinistra ===== */
 function placeNav(){
   const side=$('#side'),chips=$('#chips'),seg=$('#seg');
-  if(mqD.matches){side.append(chips);$('.top').append(seg);}
-  else if(side.contains(chips)){$('header').append(chips);document.body.insertBefore(seg,$('#bd'));}
+  let tools=$('#tools');
+  if(mqD.matches){side.append(chips);
+    if(!tools){tools=document.createElement('div');tools.id='tools';$('header').append(tools);}
+    tools.append($('#trb'),$('.mapp'),seg);seg.classList.add('tabs');seg.setAttribute('role','tablist');}
+  else if(side.contains(chips)){$('header').append(chips);$('.top').insertBefore($('#trb'),$('#inf'));$('.top').insertBefore($('.mapp'),$('#inf'));if(tools)tools.remove();seg.classList.remove('tabs');seg.setAttribute('role','group');document.body.insertBefore(seg,$('#bd'));}
 }
 mqD.addEventListener('change',placeNav);
 function goEra(id){const t=document.getElementById('e-'+id);if(!t)return;spyLock=Date.now()+900;markEra(id);
@@ -1354,7 +1468,7 @@ document.querySelector('a.back').addEventListener('click',e=>{
   if(history.length>1&&(from===home||from===home+'index.html')){e.preventDefault();history.back();}
 });
 </script>
-<script src="../segpill.js"></script>
+<script src="../segpill.js?v=134"></script>
 <script>
 /* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
 (function(){
@@ -1375,5 +1489,19 @@ document.querySelector('a.back').addEventListener('click',e=>{
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 })();
 </script>
+<script src="../barre.js?v=134"></script>
+<script src="../sfuma.js"></script>
+<style>
+/* scheda di dettaglio: il tipo (Evento, Personaggio...) fa da intestazione, con aria sopra; la riga sotto e' secondaria */
+#panel#panel .ph{box-sizing:border-box;min-height:64px;padding:18px 14px 6px 20px}
+/* Traduci: pulsante tondo con la sola icona, nella scheda, anche sui computer */
+#panel#panel #ptr{width:40px;height:40px;padding:0;justify-content:center}
+#panel#panel #ptr:not([hidden]){display:inline-flex}
+#panel#panel #ptr .trl{display:none}
+@media(min-width:1180px){#trb#trb#trb{display:none!important}}
+#panel#panel .phl{padding:0;font:650 16px/1.3 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+#panel#panel #pb .eb{margin-top:8px;font:500 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink2)}
+#panel#panel #pb .eb>span:first-child::first-letter{text-transform:uppercase}
+</style>
 </body>
 </html>

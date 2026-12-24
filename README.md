@@ -13,6 +13,12 @@ vedi la sua [bibliografia](https://github.com/robertrouse/theographic-bible-meta
 
 Le date di nascita e morte di Theographic **non** sono usate: seguono la cronologia di Ussher e di F. N. Jones, diversa dalle ipotesi a confronto mostrate per gli eventi.
 
+## Home
+
+`Bibbia/home-g.js` (tutte le larghezze): linea delle epoche, testo del capitolo e una colonna scorrevole con mappa, «Prima e dopo», parola originale, personaggi, luoghi, contesto storico, libro, viaggi, passi paralleli e note personali. Per aggiungere una scheda: funzione `schede()`. Sul telefono le schede stanno una sotto l'altra. Per tornare alla home precedente, togliere lo script `home-g.js` da `index.html` (e dall'elenco in `sw.js`).
+
+I titoli italiani degli eventi sono in `Bibbia/storia/data/events_it.json`, con la stessa licenza di `events.json`. Se si rigenera `events.json`, vanno aggiornati anche questi. Le note sulle parole sono scritte a mano in `NOTE`, dentro `home-g.js`.
+
 ## Storia: cronologia completa, libri e dizionario
 
 - `Bibbia/storia/data/events.json` (501 eventi): `python3 tools/build_events.py --src /percorso/theographic/json`. Date secondo Ussher e F. N. Jones, diverse da quelle degli «Eventi chiave». Titoli in inglese.

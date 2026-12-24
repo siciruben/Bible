@@ -333,6 +333,19 @@ body{touch-action:manipulation}
 @media(max-width:819.98px){
   #panel{top:calc(env(safe-area-inset-top) + 71px + var(--topx,0px))}
 }
+/* freccia indietro uguale a quella delle altre sezioni (Storia) */
+#pback,#fback{width:40px;height:40px;padding:0;flex:none;display:grid;place-items:center;border:0;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+#pback svg,#fback svg{width:20px!important;height:20px!important;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#pbacklbl{display:none}
+/* chiusura del pannello: cerchio come la freccia */
+#phide{width:40px;height:40px;flex:none;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+#phide:hover{color:var(--accent)}
+/* PC: finestra a tutta altezza; pulsanti dentro, a 12px dai bordi della finestra */
+@media (min-width:820px){
+  #panel{top:calc(env(safe-area-inset-top) + 12px + var(--topx,0px))}
+  .phead{padding:11px 11px 0}
+  body:not(.phidden) #eraflag{display:none}
+}
 </style>
 </head>
 <body>
@@ -342,7 +355,7 @@ body{touch-action:manipulation}
   <a id="fback" href="../index.html" aria-label="Torna alla Bibbia"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
 
   <div id="eraflag" hidden role="status"></div>
-  <button id="pshow" class="cb" aria-label="Mostra il pannello" title="Mostra il pannello (P)"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button>
+  <button id="pshow" class="cb" aria-label="Mostra il pannello" title="Mostra il pannello (P)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg></button>
 
   <div id="ctl">
     <div class="cg">
@@ -367,15 +380,14 @@ body{touch-action:manipulation}
     <h4>Legenda</h4>
     <div class="legend" id="legend"></div>
     <hr>
-    <div class="cr">Luoghi e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0). Cartografia: Natural Earth. Rilievo: Esri. Quote e fondali: Terrain Tiles (Mapzen, AWS). Testo biblico: Riveduta 2020. Epoche e territori storici: classificazione e disegno schematici del progetto.</div>
+    <div class="cr">Luoghi e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0). Cartografia: Natural Earth. Rilievo: Esri. Quote e fondali: Terrain Tiles (Mapzen, AWS).</div>
   </div>
 
   <aside id="panel" aria-label="Luoghi e itinerari">
     <div class="grab" id="grab" role="separator" aria-label="Trascina per ridimensionare"><i></i></div>
     <div class="phead">
-      <a class="pback" href="../index.html" id="pback"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg><span id="pbacklbl">Bibbia</span></a>
-      <div class="ptitle">Mappa <b>biblica</b></div>
-      <button class="phide" id="phide" aria-label="Nascondi il pannello" title="Nascondi il pannello (P)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <a class="pback" href="../index.html" id="pback" aria-label="Indietro"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg><span id="pbacklbl">Bibbia</span></a>
+      <button class="phide" id="phide" aria-label="Nascondi il pannello" title="Nascondi il pannello (P)"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg></button>
     </div>
     <div class="tabs" id="tabs" role="tablist">
       <button role="tab" data-t="places" aria-selected="true">Luoghi</button>
@@ -671,7 +683,7 @@ function flyTo(u, v, z, ms = 900, usePad = true) {
   const cx = (S.W + pd.l - pd.r) / 2, cy = (S.H + pd.t - pd.b) / 2;
   let tu = u - (cx - S.W / 2) / s1, tv = v - (cy - S.H / 2) / s1;
   const sv = { u: S.u, v: S.v, z: S.z };
-  if (reduceMotion) ms = 0;
+  if (reduceMotion || S.avvio) ms = 0;
   if (ms <= 0) { S.u = tu; S.v = tv; S.z = z; clampView(); S.dirty = true; return; }
   const t0 = performance.now();
   // zoom "a volo d'uccello" se la distanza e' grande
@@ -701,15 +713,15 @@ function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(now) {
   raf = 0;
   let more = false;
-  if (S.anim) { const an = S.anim; if (an.step(now)) more = true; else if (S.anim === an) S.anim = null; if (DESK) lastMove = now; }
-  if (S.inertia) { if (DESK) lastMove = now; more = inertiaStep(now) || more; }
+  if (S.anim) { const an = S.anim; if (an.step(now)) more = true; else if (S.anim === an) S.anim = null; lastMove = now; }
+  if (S.inertia) { lastMove = now; more = inertiaStep(now) || more; }
   if (S.jplay) { more = journeyStep(now) || more; }
-  if (DESK && drag && moved && S.dirty) lastMove = now;
-  const moving = DESK && !S.jplay && now - lastMove < SETTLE;
+  if (drag && moved && S.dirty) lastMove = now;
+  const moving = !S.jplay && now - lastMove < SETTLE;
   if (S.bloom > 0 && !moving) { S.bloom = Math.max(0, S.bloom - 1 / 38); S.dirty = true; more = true; }
   if (S.dirty) {
     S.dirty = false;
-    if (moving) drawMoving(); else { draw(); if (DESK && !S.jplay && !(S.bloom > 0)) planSnap(); }
+    if (moving) drawMoving(); else { draw(); if (!S.jplay && !(S.bloom > 0)) planSnap(); }
   }
   if (moving) { clearTimeout(settleT); settleT = setTimeout(() => { S.dirty = true; kick(); }, SETTLE + 10); }
   if (more || S.dirty) kick();
@@ -1651,11 +1663,11 @@ cv.addEventListener('keydown', e => {
   else return;
   e.preventDefault();
 });
-function panBy(dx, dy) { const s = sz(); S.u -= dx / s; S.v -= dy / s; clampView(); dirty(); }
+function panBy(dx, dy) { lastMove = performance.now(); const s = sz(); S.u -= dx / s; S.v -= dy / s; clampView(); dirty(); }
 function zoomAt(z, x, y, instant) {
   z = clamp(z, S.minZ, S.maxZ); const s0 = sz(), s1 = 256 * Math.pow(2, z);
   const pu = S.u + (x - S.W / 2) / s0, pv = S.v + (y - S.H / 2) / s0;
-  S.z = z; S.u = pu - (x - S.W / 2) / s1; S.v = pv - (y - S.H / 2) / s1; clampView(); dirty();
+  lastMove = performance.now(); S.z = z; S.u = pu - (x - S.W / 2) / s1; S.v = pv - (y - S.H / 2) / s1; clampView(); dirty();
 }
 function zoomAnimated(z, x = S.W / 2, y = S.H / 2) {
   cancelAnim(); z = clamp(z, S.minZ, S.maxZ);
@@ -1839,7 +1851,7 @@ function renderPlaces() {
   if (S.detail) { renderDetail(root, S.detail); return; }
   const sb = h('div', { class: 'sbox' },
     h('svg', { viewBox: '0 0 24 24', class: 'i', html: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>' }),
-    h('input', { type: 'search', id: 'q', placeholder: 'Cerca un luogo o un capitolo (Atti 13)', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search', 'aria-label': 'Cerca un luogo o un capitolo', value: S.q }),
+    h('input', { type: 'search', id: 'q', placeholder: 'Cerca un luogo o un capitolo', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search', 'aria-label': 'Cerca un luogo o un capitolo', value: S.q }),
     h('button', { class: 'x', 'aria-label': 'Cancella', hidden: !S.q, onclick: () => { S.q = ''; renderPlaces(); $('#q').focus(); } }, h('svg', { class: 'i', viewBox: '0 0 24 24', style: 'width:16px;height:16px', html: '<path d="M6 6l12 12M18 6L6 18"/>' })));
   root.append(sb);
   const inp = sb.querySelector('input');
@@ -2325,7 +2337,11 @@ function homeView() {
 }
 $('#zin').onclick = () => zoomAnimated(S.z + 1); $('#zout').onclick = () => zoomAnimated(S.z - 1);
 $('#home').onclick = () => { homeView(); };
+/* aperta da un'altra pagina dell'app: la freccia torna li', com'era (Home, lettura o Storia) */
+const daApp = () => { try { return history.length > 1 && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.startsWith(new URL('../', location.href).pathname); } catch (e) { return false; } };
+if (daApp()) document.getElementById('pbacklbl').textContent = 'Indietro';
 $$('#pback,#fback').forEach(a => a.addEventListener('click', e => {
+  if (daApp()) { e.preventDefault(); history.back(); return; }
   const q = new URLSearchParams(location.search);
   /* aperta da Storia: la freccia torna dov'eri in Storia (stessa sezione), non alla pagina principale */
   if (q.get('back') === 'storia') {
@@ -2382,14 +2398,15 @@ async function boot() {
   S.u = mu(35.25); S.v = mv(31.9); homeView(); S.anim = null;
   { const aw = S.W - pd.l - pd.r, ah = S.H - pd.t - pd.b; const z = clamp(Math.log2(Math.min(aw / (256 * (mu(37.2) - mu(33.6))), ah / (256 * (mv(29.8) - mv(34.0))))), 6.2, 8.2); S.z = z;
     const s1 = sz(); S.u = mu(35.25) - ((S.W + pd.l - pd.r) / 2 - S.W / 2) / s1; S.v = mv(31.9) - ((S.H + pd.t - pd.b) / 2 - S.H / 2) / s1; clampView(); }
-  S.dirty = true; draw(); kick();
-  applyHash();
+  /* all'apertura si va subito sul punto richiesto: niente volo, e un solo disegno */
+  S.avvio = true; applyHash(); S.avvio = false;
+  S.dirty = false; draw(); kick();
   setTimeout(() => $('#boot').classList.add('off'), 60);
   window.__map = { S, P, JR, byId, selectPlace, openJourney, flyTo, setChapter, setEra, setPanel, curFrame, draw: () => { S.dirty = true; draw(); }, setSheet, hits: () => hits, prefs };
 }
 boot();
 })();
 </script>
-<script src="../segpill.js"></script>
+<script src="../segpill.js?v=134"></script>
 </body>
 </html>

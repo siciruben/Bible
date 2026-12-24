@@ -7,7 +7,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'bibbia-shell-v76';
+const CACHE_NAME = 'bibbia-shell-v137';
 const RUNTIME_CACHE = 'bibbia-runtime-v1';
 
 const FILES_TO_CACHE = [
@@ -18,7 +18,11 @@ const FILES_TO_CACHE = [
   './icon-512.png',
   './apple-touch-icon.png',
   './mappa/index.html',
-  './segpill.js',
+  './segpill.js?v=134',
+  './barre.js?v=134',
+  './sfuma.js',
+  './home-g.js?v=137',
+  './data/meta.json',
   './fonts/inter-latin-wght-normal.woff2',
   './fonts/inter-latin-wght-italic.woff2',
   './fonts/inter-latin-ext-wght-normal.woff2',
@@ -26,6 +30,7 @@ const FILES_TO_CACHE = [
   './storia/index.html',
   './storia/data/people.json',
   './storia/data/events.json',
+  './storia/data/events_it.json',
   './storia/data/dictplaces.json',
   './storia/data/books.json',
   './storia/data/dict/index.json',
@@ -43,7 +48,8 @@ self.addEventListener('install', event => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(FILES_TO_CACHE);
+      // 'reload': scarica dal server, senza riusare copie vecchie rimaste nel browser.
+      await cache.addAll(FILES_TO_CACHE.map(url => new Request(url, { cache: 'reload' })));
     })()
   );
 
@@ -137,6 +143,16 @@ self.addEventListener('fetch', event => {
 
   if (/\/(storia|mappa)\/data\//.test(url.pathname)) {
     event.respondWith(cachedFirst(event, request, request.url));
+    return;
+  }
+
+  /* SCRIPT DELLE BARRE: fermano il disegno della pagina, quindi subito dalla copia salvata.
+     La chiave comprende ?v=: quando cambia, la pagina nuova non riceve lo script vecchio.
+     A ogni modifica di questi file va aumentato ?v= (nelle pagine e in FILES_TO_CACHE). */
+
+  const script = url.pathname.match(/\/(barre|segpill|home-g)\.js$/);
+  if (script) {
+    event.respondWith(cachedFirst(event, './' + script[1] + '.js' + url.search, request.url));
     return;
   }
 
