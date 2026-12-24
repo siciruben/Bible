@@ -17,6 +17,8 @@ Le date di nascita e morte di Theographic **non** sono usate: seguono la cronolo
 
 `Bibbia/home-g.js` (tutte le larghezze): linea delle epoche, testo del capitolo e una colonna scorrevole con mappa, «Prima e dopo», parola originale, personaggi, luoghi, contesto storico, libro, viaggi, passi paralleli e note personali. Per aggiungere una scheda: funzione `schede()`. Sul telefono le schede stanno una sotto l'altra. Per tornare alla home precedente, togliere lo script `home-g.js` da `index.html` (e dall'elenco in `sw.js`).
 
+La mappa della home mostra subito la sagoma, poi aggiunge rilievo e colori (quote Terrarium e ombreggiatura Esri). Le tessere restano nella cache `bibbia-tiles-v1`, al massimo 360.
+
 I titoli italiani degli eventi sono in `Bibbia/storia/data/events_it.json`, con la stessa licenza di `events.json`. Se si rigenera `events.json`, vanno aggiornati anche questi. Le note sulle parole sono scritte a mano in `NOTE`, dentro `home-g.js`.
 
 ## Storia: cronologia completa, libri e dizionario

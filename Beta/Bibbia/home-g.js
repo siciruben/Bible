@@ -61,6 +61,60 @@ function luogo(e){
   for(const n of e.l){const p=dati.v.places.get(e.lm&&e.lm[n]);if(p&&p.ll)return{p,n};}
   return null;
 }
+/* Rilievo della mappa: stesse fonti della mappa intera (quote "Terrarium" per i colori, ombreggiatura Esri).
+   La mappa piatta compare subito; il rilievo arriva dopo, e le tessere restano salvate per l'uso senza rete. */
+const TESSERE={
+  quote:(z,x,y)=>'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+z+'/'+x+'/'+y+'.png',
+  ombra:(z,x,y)=>'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/'+z+'/'+y+'/'+x
+};
+const CASSA='bibbia-tiles-v1',CASSA_MAX=360,memoria=new Map();
+async function scarica(url){
+  let cassa=null,r=null;
+  try{cassa=await caches.open(CASSA);r=await cassa.match(url);}catch(e){}
+  if(!r){
+    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),12000);
+    try{
+      r=await fetch(url,{mode:'cors',signal:stop.signal});
+      if(!r.ok)throw new Error(r.status);
+      const copia=new Response(await r.clone().blob(),{headers:r.headers});
+      if(cassa)cassa.put(url,copia).then(()=>cassa.keys()).then(k=>Promise.all(k.slice(0,Math.max(0,k.length-CASSA_MAX)).map(x=>cassa.delete(x)))).catch(()=>{});
+    }finally{clearTimeout(t);}
+  }
+  const img=new Image(),src=URL.createObjectURL(await r.blob());
+  try{img.src=src;await img.decode();}finally{URL.revokeObjectURL(src);}
+  return img;
+}
+/* quote -> due immagini: colori della terra per altitudine e profondita' del mare */
+const QUOTE=[[0,169,196,127],[150,195,208,140],[400,226,220,158],[800,230,205,150],[1300,217,178,127],[2000,196,152,114],[3000,169,121,91],[4000,207,195,184],[5000,242,239,236]];
+function colora(img,scuro){
+  const n=256,tela=()=>{const c=document.createElement('canvas');c.width=c.height=n;return c;};
+  const da=tela().getContext('2d',{willReadFrequently:true});da.drawImage(img,0,0,n,n);
+  const d=da.getImageData(0,0,n,n).data,terra=tela(),mare=tela();
+  const gt=terra.getContext('2d'),gm=mare.getContext('2d'),it=gt.createImageData(n,n),im=gm.createImageData(n,n);
+  for(let o=0;o<d.length;o+=4){
+    const q=d[o]*256+d[o+1]+d[o+2]/256-32768,e=Math.max(0,Math.min(5000,q));
+    let i=1;while(i<QUOTE.length-1&&e>QUOTE[i][0])i++;
+    const a=QUOTE[i-1],b=QUOTE[i],f=(e-a[0])/(b[0]-a[0]);
+    for(let k=0;k<3;k++)it.data[o+k]=(a[k+1]+(b[k+1]-a[k+1])*f)*(scuro?.5:1);
+    it.data[o+3]=255;
+    if(q<0){const fondo=Math.max(0,Math.min(1,(-q-100)/2000));
+      im.data.set(scuro?[0,0,0]:[47,95,125],o);im.data[o+3]=fondo*(scuro?110:95);}
+  }
+  gt.putImageData(it,0,0);gm.putImageData(im,0,0);
+  return{terra,mare};
+}
+/* restituisce la tessera se e' pronta; altrimenti la chiede. Se fallisce, riprova dopo 30 secondi. */
+function tessera(tipo,z,x,y){
+  const url=TESSERE[tipo](z,x,y);let t=memoria.get(url);
+  if(!t||(t.errore&&Date.now()-t.errore>30000)){
+    if(memoria.size>120)memoria.delete(memoria.keys().next().value);
+    t={img:null,errore:0};
+    t.attesa=scarica(url).then(img=>{t.img=img;},()=>{t.errore=Date.now();});
+    memoria.set(url,t);
+  }
+  return t;
+}
+const mercX=lon=>(lon+180)/360,mercY=lat=>.5-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/(2*Math.PI);
 function disegna(){
   const cv=document.getElementById('gmap');if(!cv||!ctx||!ctx.luogo)return;
   const w=cv.clientWidth,hh=cv.clientHeight;if(!w||!hh)return;
@@ -69,12 +123,42 @@ function disegna(){
   const scuro=document.documentElement.dataset.theme==='dark';
   const C=scuro?{mare:'#1f2b33',terra:'#34322d',riva:'#4d5a60',fiume:'#4f7486',ink:'#eae4d6',alone:'#34322d',punto:'#e08b6b'}
                :{mare:'#c9dce3',terra:'#f5f0e1',riva:'#9db8c2',fiume:'#7fa6b8',ink:'#3a3020',alone:'#f5f0e1',punto:'#a9492a'};
-  const [lon,lat]=ctx.luogo.p.ll,kx=hh/3.2,cos=Math.cos(lat*Math.PI/180);
-  const X=a=>(a-lon)*kx*cos+w/2,Y=a=>(lat-a)*kx+hh/2;
+  const [lon,lat]=ctx.luogo.p.ll,mondo=hh/3.2*360*Math.cos(lat*Math.PI/180),u0=mercX(lon),v0=mercY(lat);
+  const X=a=>(mercX(a)-u0)*mondo+w/2,Y=a=>(mercY(a)-v0)*mondo+hh/2;
   const tratto=r=>{r.forEach(([a,b],i)=>i?g.lineTo(X(a),Y(b)):g.moveTo(X(a),Y(b)));};
+  /* tessere che coprono il riquadro */
+  const z=Math.max(5,Math.min(9,Math.round(Math.log2(mondo/256)+.5))),n=2**z,lista=[];
+  for(let x=Math.floor((u0-w/2/mondo)*n);x<=Math.floor((u0+w/2/mondo)*n);x++)
+    for(let y=Math.max(0,Math.floor((v0-hh/2/mondo)*n));y<=Math.min(n-1,Math.floor((v0+hh/2/mondo)*n));y++){
+      const x0=Math.round(((x/n-u0)*mondo+w/2)*dpr)/dpr,x1=Math.round((((x+1)/n-u0)*mondo+w/2)*dpr)/dpr;
+      const y0=Math.round(((y/n-v0)*mondo+hh/2)*dpr)/dpr,y1=Math.round((((y+1)/n-v0)*mondo+hh/2)*dpr)/dpr;
+      const xx=((x%n)+n)%n;
+      lista.push({q:tessera('quote',z,xx,y),o:tessera('ombra',z,xx,y),r:[x0,y0,x1-x0,y1-y0]});
+    }
+  /* un livello si disegna solo se e' completo: niente mappe a chiazze */
+  const quote=lista.every(t=>t.q.img),ombra=lista.every(t=>t.o.img);
+  if(quote)lista.forEach(t=>{const k=scuro?'scuro':'chiaro';t.colori=(t.q[k]||=colora(t.q.img,scuro));});
+  const tracciaTerre=()=>{const p=new Path2D();dati.v.base.land.forEach(pol=>pol.forEach(r=>{r.forEach(([a,b],i)=>i?p.lineTo(X(a),Y(b)):p.moveTo(X(a),Y(b)));p.closePath();}));return p;};
+  const terre=tracciaTerre();
   g.fillStyle=C.mare;g.fillRect(0,0,w,hh);
+  if(quote)lista.forEach(t=>g.drawImage(t.colori.mare,...t.r));
+  g.save();g.clip(terre,'evenodd');g.fillStyle=C.terra;g.fillRect(0,0,w,hh);
+  const colori=()=>{if(!quote)return;g.globalCompositeOperation=scuro?'color':'multiply';g.globalAlpha=scuro?.75:.8;lista.forEach(t=>g.drawImage(t.colori.terra,...t.r));};
+  const rilievo=()=>{if(!ombra)return;g.globalCompositeOperation=scuro?'screen':'multiply';g.globalAlpha=scuro?.25:.55;lista.forEach(t=>g.drawImage(t.o.img,...t.r));};
+  if(scuro){rilievo();colori();}else{colori();rilievo();}
+  g.restore();
+  g.strokeStyle=C.riva;g.lineWidth=1;g.stroke(terre);
   const aree=(polys,fill)=>polys.forEach(p=>{g.beginPath();p.forEach(r=>{tratto(r);g.closePath();});g.fillStyle=fill;g.fill('evenodd');g.strokeStyle=C.riva;g.lineWidth=1;g.stroke();});
-  aree(dati.v.base.land,C.terra);aree(dati.v.base.lakes,C.mare);
+  aree(dati.v.base.lakes,C.mare);
+  /* avviso di caricamento; quando arriva qualcosa di nuovo si ridisegna */
+  const attese=lista.flatMap(t=>[t.q,t.o]).filter(t=>!t.img&&!t.errore);
+  const scatola=cv.parentElement;scatola.querySelector('.g-load')?.remove();
+  if(attese.length){
+    scatola.append(h('span',{class:'g-load',text:'Carico il rilievo…'}));
+    const giro=disegna.giro=(disegna.giro||0)+1;
+    Promise.all(attese.map(t=>t.attesa)).then(()=>{if(giro!==disegna.giro||!cv.isConnected)return;
+      if(attese.some(t=>t.img))disegna();else scatola.querySelector('.g-load')?.remove();});
+  }
   g.strokeStyle=C.fiume;g.lineWidth=1.2;dati.v.base.rivers.forEach(r=>{g.beginPath();tratto(r);g.stroke();});
   /* nomi dei luoghi vicini piu' citati, senza sovrapposizioni */
   const usati=[{x:w/2-70,y:hh/2-30,w:140,h:60},{x:0,y:hh-60,w:200,h:60}];
@@ -450,6 +534,8 @@ css.textContent=`
   #home#home #hj .g-side h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
   #hj .g-mapbox{position:relative;height:270px;padding:0;overflow:hidden;cursor:pointer}
   #hj .g-mapbox canvas{display:block;width:100%;height:100%}
+  #hj .g-load{position:absolute;right:12px;top:12px;padding:6px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font:500 12px var(--ui);opacity:0;animation:g-appare .2s .35s forwards}
+  @keyframes g-appare{to{opacity:.92}}
   #hj .g-pill{position:absolute;left:14px;bottom:14px;padding:9px 15px;border-radius:999px;background:var(--ink);color:var(--card);font:600 14px var(--ui)}
   #hj .g-extra{padding:18px 20px;font:400 14px/1.55 var(--ui);min-width:0}
   #home#home #hj .g-extra h2{margin-bottom:8px}
@@ -514,6 +600,7 @@ css.textContent=`
 }`;
 document.head.append(css);
 
+addEventListener('online',()=>{memoria.forEach((t,k)=>{if(t.errore)memoria.delete(k);});disegna();});
 addEventListener('resize',()=>{clearTimeout(disegna.t);disegna.t=setTimeout(()=>{disegna();if(innerWidth!==centra.w){centra.w=innerWidth;centra();}},120);});
 new MutationObserver(()=>requestAnimationFrame(disegna)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 /* se la home era gia' stata disegnata prima che questo file arrivasse */

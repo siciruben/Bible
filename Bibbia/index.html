@@ -5289,10 +5289,18 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   #home#home #hrecent .hrn{font:700 20px var(--ui);letter-spacing:-.02em}
   #home#home #hrecent .ex{font:400 17px/1.55 var(--serif);white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
+/* telefono: Recenti con lo stesso testo di tablet e computer, una scheda sotto l'altra */
+@media (max-width:760px){
+  #home#home #hrecent:has(.hrec){display:flex;flex-direction:column;gap:12px}
+  #home#home #hrecent .hrec{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;padding:20px 22px!important;border-radius:24px!important;text-align:left}
+  #home#home #hrecent .hrec::after{display:none}
+  #home#home #hrecent .hrn{font:700 20px var(--ui);letter-spacing:-.02em}
+  #home#home #hrecent .ex{font:400 17px/1.55 var(--serif);white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 <script src="barre.js?v=134"></script>
 <script src="sfuma.js"></script>
-<script src="home-g.js?v=137"></script>
+<script src="home-g.js?v=138"></script>
 <style>
 /* Piani di lettura: si aprono dal pulsante nella barra, non stanno piu' nella Home */
 #plpop#plpop{width:min(380px,calc(100vw - 24px));padding:18px}
