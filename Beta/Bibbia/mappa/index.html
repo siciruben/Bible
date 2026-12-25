@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mappa biblica</title>
-<meta name="theme-color" id="tc" content="#1c1c1e">
+<meta name="theme-color" id="tc" content="#f7f7f8">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
 var p=s.pal;if(p&&p.auto)p=p.auto[matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'];
 if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
@@ -96,8 +96,8 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
   /* tendina: altezza fissa, si muove solo con transform (scorre fluida) */
   #panel{left:0;right:0;top:calc(env(safe-area-inset-top) + 62px + var(--topx,0px));bottom:var(--bar);border-radius:22px 22px 0 0;border-bottom:0;
     background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
-    transform:translate3d(0,110%,0);transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s;will-change:transform}
-  body[data-sheet="hidden"] #panel{visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s .38s}
+    transform:translate3d(0,110%,0);transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s;will-change:transform}
+  body[data-sheet="hidden"] #panel{visibility:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s}
   #panel.dragging{transition:none!important}
   #panel .phead,#panel .tabs{display:none}
   #panel .grab,#panel .pbody{touch-action:none}
@@ -349,6 +349,9 @@ body{touch-action:manipulation}
   body:not(.phidden) #eraflag{display:none}
 }
 </style>
+<script>/* colore della barra della finestra: segue subito il tema, e viene rimesso quando si torna su una pagina rimasta in memoria */
+(()=>{const agg=()=>{const m=document.getElementById('tc'),c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!m||!c)return;m.content=c;m.remove();document.head.append(m);};
+agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventListener('focus',agg);document.addEventListener('visibilitychange',()=>{if(!document.hidden)agg();});})();</script>
 </head>
 <body>
 <div id="app">
@@ -2432,6 +2435,6 @@ async function boot() {
 boot();
 })();
 </script>
-<script src="../segpill.js?v=173"></script>
+<script src="../segpill.js?v=187"></script>
 </body>
 </html>

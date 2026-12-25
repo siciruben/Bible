@@ -314,7 +314,7 @@ addEventListener('message',e=>{
   }
 });
 /* apre Storia gia' posizionata sull'epoca */
-function apriEra(id){try{sessionStorage.removeItem('bibbia:punto');}catch(e){}location.href='storia/index.html'+(id?'#era-'+id:'');}
+function apriEra(id){try{sessionStorage.removeItem('bibbia:punto');}catch(e){}if(id)location.href='storia/index.html#era-'+id;else(window.vaiA||(u=>{location.href=u}))('storia/index.html');}
 const nomeRif=(c,v)=>B[ctx.last.bi].n+' '+c+(v?':'+v:'');
 function blocco(cls,...kids){return h('section',{class:'g-card '+cls},...kids);}
 function filo(attuale,incerto){

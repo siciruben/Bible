@@ -15,7 +15,7 @@ html.solo body #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,var
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Storia biblica</title>
-<meta name="theme-color" id="tc" content="#1c1c1e">
+<meta name="theme-color" id="tc" content="#f7f7f8">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
 var p=s.pal;if(p&&p.auto)p=p.auto[matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'];
 if(p&&p.base){t=p.base;for(var k in p.vars)d.style.setProperty(k,p.vars[k]);}
@@ -60,9 +60,7 @@ body{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 /* barra in alto: stesso vetro, stesse pillole della barra dell'app */
 header{position:sticky;top:0;z-index:10;padding:calc(env(safe-area-inset-top) + 8px + var(--topx,0px)) 14px 8px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto}
-.back{flex:none;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--bg2);color:var(--ink2);text-decoration:none}
-.back svg,.sico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.ttl{display:flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--bg2);font:600 14.5px var(--ui);color:var(--ink)}
+.sico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .srch{position:relative;max-width:720px;margin:10px auto 0}
 .sico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink2);display:grid;pointer-events:none}
 #q{width:100%;height:38px;padding:0 14px 0 38px;border:0;border-radius:999px;background:var(--bg2);color:var(--ink);font:500 15px var(--ui);outline:0;-webkit-appearance:none;appearance:none}
@@ -127,7 +125,7 @@ footer{max-width:720px;margin:24px auto 0;padding:0 18px;font-size:12px;line-hei
 .trb[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
 /* pannello: a destra su desktop, dal basso su mobile */
 #bd{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .25s}
-#panel{position:fixed;z-index:40;left:0;right:0;bottom:0;height:auto;max-height:78%;max-height:78dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;border:1px solid var(--line);box-shadow:0 -8px 40px rgba(0,0,0,.28);transform:translateY(104%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+#panel{position:fixed;z-index:40;left:0;right:0;bottom:0;height:auto;max-height:78%;max-height:78dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;border:1px solid var(--line);box-shadow:0 -8px 40px rgba(0,0,0,.28);transform:translateY(104%);transition:transform .5s cubic-bezier(.32,.72,0,1);visibility:hidden}
 body.p-open #panel{transform:none;visibility:visible}
 body.p-open #bd{opacity:1;pointer-events:auto}
 .ph{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 6px 16px;position:relative;touch-action:none}
@@ -148,7 +146,7 @@ body.p-open #bd{opacity:1;pointer-events:auto}
   .grab{display:none}.phl{padding-top:0}
   body.p-open{padding-right:440px}
 }
-@media(max-width:480px){.ttl{display:none}.trl{display:none}.trb{width:34px;padding:0;justify-content:center}.seg button{font-size:12.5px}}
+@media(max-width:480px){.trl{display:none}.trb{width:34px;padding:0;justify-content:center}.seg button{font-size:12.5px}}
 
 /* ===== restyling: card con immagine, dati in alto, barra epoche, tab bar ===== */
 body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -189,9 +187,6 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 :root[data-theme="pergamena"]{--gfill:rgba(90,64,28,.06);--gline:rgba(90,64,28,.15)}
 header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(env(safe-area-inset-top) + 8px + var(--topx,0px)) 8px 8px}
 .top{gap:6px}
-.back{width:40px;height:40px;background:var(--bg2)}
-.back svg{width:20px;height:20px}
-.ttl{height:40px;padding:0 15px;font:600 14px/1 var(--ui);color:var(--ink2)}
 .trb{height:40px;padding:0 15px;font-size:14px}
 .trb svg{width:20px;height:20px}
 .srch{margin-top:8px}
@@ -299,7 +294,6 @@ body.i-open #infbd,body.i-open #infp{display:block}
 .occs .occ .t .sk{margin:5px 0}
 
 /* ===== computer e iPad (da 761 px): due isole fluttuanti come Libri e Studio nella Bibbia; al centro lo stesso linguaggio del telefono ===== */
-.mapp{display:none;text-decoration:none}
 #side{display:none}
 @media(min-width:761px){
   :root{--hh:58px;--sw:250px;--pw:370px;--gap:12px;--isle:0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07)}
@@ -307,11 +301,9 @@ body.i-open #infbd,body.i-open #infp{display:block}
   /* barra in alto: senza riga, pillole chiare come nella Bibbia */
   header{position:fixed;left:0;right:0;top:0;height:var(--hh);padding:0 var(--gap);display:flex;align-items:center;gap:8px;border:0}
   .top{display:contents}
-  .back,.ttl,.mapp,.trb,#q{box-shadow:var(--isle)}
-  .back,.ttl,.mapp,#trb,#q{background:var(--card)}
-  .back{order:1;width:40px;height:40px}.ttl{order:2;height:40px}
+  .trb,#q{box-shadow:var(--isle)}
+  #trb,#q{background:var(--card)}
   .srch{order:3;flex:1;min-width:0;max-width:520px;margin:0 auto}
-  .mapp{order:5;display:inline-flex}
   #trb{order:6}#trb[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
   main,footer{max-width:820px;margin-left:auto;margin-right:auto}
   main,footer{padding:0 24px}
@@ -345,7 +337,6 @@ body.i-open #infbd,body.i-open #infp{display:block}
   #seg{order:4;position:static;flex:none;display:flex;gap:8px;width:auto;max-width:none;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
   #seg button{gap:7px;height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:var(--card);box-shadow:var(--isle);color:var(--ink2);opacity:1;font:600 14px/1 var(--ui)}
   #seg button svg{width:20px;height:20px}
-  header #back{color:var(--ink2)}
   #seg .aa{width:20px;font-size:15px;line-height:20px}
   #seg .tl{display:none;max-width:none;opacity:1;margin:0}
   #seg button.on{padding:0 16px 0 14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
@@ -373,8 +364,7 @@ body.i-open #infbd,body.i-open #infp{display:block}
   #ptr{display:none}
 }
 /* finestre strette: nome solo sulla sezione aperta, Mappa e Traduci solo icona */
-@media(min-width:761px) and (max-width:1279px){.ttl{display:none}}
-@media(min-width:761px) and (max-width:999px){.mapp,#trb{width:40px;padding:0;justify-content:center}.mapp .trl,#trb .trl{display:none}}
+@media(min-width:761px) and (max-width:999px){#trb{width:40px;padding:0;justify-content:center}#trb .trl{display:none}}
 @media(min-width:1280px){#seg .tl{display:block}}
 @media(min-width:1400px){
   :root{--sw:288px;--pw:430px}
@@ -383,7 +373,7 @@ body.i-open #infbd,body.i-open #infp{display:block}
 </style>
 <style>
 /* icone dei pulsanti nel colore dominante */
-#back,#inf,.tabbar button{color:var(--accent)}
+#inf,.tabbar button{color:var(--accent)}
 .tabbar button:not(.on){opacity:.75}
 </style>
 <style>
@@ -423,8 +413,8 @@ main .sp .nums span{display:inline;margin:0;font:500 12.5px var(--ui)}
 .inf{display:none!important}
 @media(max-width:899px){
   header{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
-  .top{display:contents}.ttl{display:none}
-  .back{order:1}.srch{order:2;flex:1;min-width:0;margin:0}#trb{order:3}
+  .top{display:contents}
+  .srch{order:2;flex:1;min-width:0;margin:0}#trb{order:3}
   #chips{order:4;flex-basis:100%;min-width:0}
 }
 @media(min-width:761px) and (max-width:899px){header{flex-wrap:nowrap}.srch{margin:0 auto}}
@@ -518,8 +508,7 @@ body[data-view=di] #main .tl>.ev.di{padding:12px 0}
 body[data-view=di] #main .ev.di h3{font:600 16px/1.35 var(--ui)}
 @media(max-width:760px){#q{background:var(--card)}body[data-view] #main{padding-left:20px;padding-right:20px}}
 @media(min-width:761px){
-  .back,.ttl,#q{font-weight:600}
-  .ttl{box-sizing:border-box}
+  #q{font-weight:600}
   #main .era:first-of-type{margin-top:8px}
   body[data-view=ev] #chips::before,body[data-view=pe] #chips::before,body[data-view=bk] #chips::before{display:none}
   #side{border-radius:24px;padding:12px}
@@ -531,25 +520,20 @@ body[data-view=di] #main .ev.di h3{font:600 16px/1.35 var(--ui)}
   body[data-view] #main,html.al body[data-view] #main{padding-left:28px;padding-right:28px}
   html.al body[data-view] footer{padding-left:32px;padding-right:32px}
 }
-header .ttl{display:none!important}
 /* isola destra e pulsanti in alto con le stesse misure della sezione Bibbia */
 @media(min-width:761px){
   :root:root{--iw:380px;--pw:var(--iw)}
   #panel,#side{top:calc(var(--hh) + 12px)}
-  .mapp,#seg.tabs{box-sizing:border-box;height:40px}
-  .mapp{width:101px;padding:0;justify-content:center}
+  #seg.tabs{box-sizing:border-box;height:40px}
   #seg.tabs{bottom:auto;top:0}
   /* contenitore alto 40 px come gli altri pulsanti; pillola colorata con 4 px di margine, come nel resto dell'app */
   #seg.tabs.tabs[role="tablist"]{padding:4px!important;box-shadow:var(--isle)!important}
   #seg.tabs button{height:32px}
 }
-@media(min-width:761px) and (max-width:999px){.mapp{width:40px}}
 @media(min-width:1181px){:root:root{--iw:430px}}
 /* barra in alto a tre colonne: nessuna posizione calcolata, quindi i pulsanti non si possono sovrapporre */
 @media(min-width:761px){
   header{display:grid;grid-template-columns:var(--sw) minmax(0,1fr) auto;column-gap:var(--gap);align-content:start;align-items:center}
-  header .back,header .ttl{grid-area:1/1;justify-self:start}
-  header .ttl{margin-left:48px}
   header .srch{grid-area:1/2;width:100%;max-width:none;margin:0}
   #tools{grid-area:1/3;display:flex;justify-content:flex-end;gap:8px;min-width:0}
   #tools>*{flex:none}
@@ -557,8 +541,7 @@ header .ttl{display:none!important}
   #tools .trl{white-space:nowrap}
   /* quando compare Traduci, lui e Mappa restano solo icona e le sezioni mantengono il loro spazio */
   #tools #trb{width:40px;padding:0;justify-content:center}
-  #tools #trb .trl,#tools #trb:not([hidden])~.mapp .trl{display:none}
-  #tools #trb:not([hidden])~.mapp{width:40px}
+  #tools #trb .trl{display:none}
   /* colonna centrale: tutto lo spazio tra le due isole */
   body,body.p-open{padding-left:calc(var(--sw) + var(--gap)*2);padding-right:var(--gap)}
   body[data-view] #main,body[data-view] footer{box-sizing:border-box;max-width:none!important;margin-left:0;margin-right:0}
@@ -594,19 +577,155 @@ header .ttl{display:none!important}
   html body:has(#psw) header .srch{grid-area:1/2!important}
 }
 </style>
+<script>/* colore della barra della finestra: segue subito il tema, e viene rimesso quando si torna su una pagina rimasta in memoria */
+(()=>{const agg=()=>{const m=document.getElementById('tc'),c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!m||!c)return;m.content=c;m.remove();document.head.append(m);};
+agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventListener('focus',agg);document.addEventListener('visibilitychange',()=>{if(!document.hidden)agg();});})();</script>
+<style>
+#mbar,#qx,#lente{display:none}
+@media(max-width:760px){
+  #mbar{display:flex}
+  #mbar button:not(.on){color:var(--ink2);opacity:1}
+  body.p-open #mbar,html.kb #mbar{display:none}
+  html body header{transition:clip-path .25s;clip-path:inset(0 0 0 0)}
+  html body header #seg{order:0;flex:1;min-width:0;display:flex;gap:2px;height:40px;padding:4px;box-sizing:border-box;border-radius:999px;background:var(--card)}
+  html body header #seg button{flex:1 1 auto;min-width:0;height:32px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:600 13px/1 var(--ui)}
+  html body header #seg button.on{background:var(--accent-soft);color:var(--accent)}
+  header #seg svg,header #seg .aa{display:none}
+  header #trb{order:1}
+  /* la ricerca sta dietro la lente: aperta, prende il posto delle sezioni */
+  header #lente{display:grid;place-items:center;order:1;flex:none;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--ink2)}
+  #lente svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  html body header .srch{display:none}
+  html.cerca body header .srch{display:block;order:0;flex:1;margin:0}
+  html.cerca body header #seg,html.cerca header #trb,html.cerca header #lente{display:none}
+  html body header #q{height:40px}
+  header #chips{order:3;flex:1 0 100%}
+  @media(max-width:360px){html body header #seg button{padding:0 3px;font-size:12px}}
+  #q~#qx{display:block;position:absolute;right:6px;top:4px;padding:0;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 22px/1 var(--ui)}
+  #q{padding-right:42px}
+  #q::-webkit-search-cancel-button{display:none}
+}
+</style>
+<style>
+/* scheda di dettaglio: il tipo (Evento, Personaggio...) fa da intestazione, con aria sopra; la riga sotto e' secondaria */
+#panel#panel .ph{box-sizing:border-box;min-height:64px;padding:18px 14px 6px 20px}
+/* Traduci: pulsante tondo con la sola icona, nella scheda, anche sui computer */
+#panel#panel #ptr{width:40px;height:40px;padding:0;justify-content:center}
+#panel#panel #ptr:not([hidden]){display:inline-flex}
+#panel#panel #ptr .trl{display:none}
+@media(min-width:1180px){#trb#trb#trb{display:none!important}}
+#panel#panel .phl{padding:0;font:600 22px/1.4 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:761px){#panel#panel .ph{align-items:flex-start;padding-top:16px}}
+#panel#panel #pb .eb{margin-top:8px;font:500 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink2)}
+#panel#panel #pb .eb>span:first-child::first-letter{text-transform:uppercase}
+</style>
+<style>
+/* schede: un solo fondo, sezioni separate da linee */
+#panel#panel #pb h3{margin:8px 0 0;font:700 32px/1.12 var(--ui);letter-spacing:-.02em}
+#panel#panel #pb .role{margin-top:6px;font-size:15.5px}
+#panel#panel #pb .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font:600 14px/1.3 var(--ui);color:var(--accent)}
+#panel#panel #pb .when>span:first-child::first-letter{text-transform:uppercase}
+#panel#panel #pb .more{gap:18px}
+#panel#panel #pb .more>div:not(.cta):not(#s-top):not(#s-ev):not(:empty),#panel#panel #s-top>div,#panel#panel #s-ev>div{border-top:1px solid var(--line);padding-top:14px}
+#panel#panel #pb #s-verse .verse,#panel#panel #pb .ext,#panel#panel #pb .alt,#panel#panel #pb .grp{margin:0;padding-left:0;padding-right:0;border:0;border-radius:0;background:none}
+#panel#panel #pb #s-verse>div,#panel#panel #pb .ext,#panel#panel #pb .alt{padding-top:0;padding-bottom:0}
+#panel#panel #pb .sec,#panel#panel #pb .verse small,#panel#panel #pb .ext>b,#panel#panel #pb .alt>b{display:block;margin:0 0 10px;font:650 15px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+#panel#panel #pb .verse p{font-size:17.5px;line-height:1.65}
+#panel#panel #pb .fr{justify-content:flex-start;align-items:flex-start;border:0;padding:4px 0}
+#panel#panel #pb .fr>span{flex:none;width:72px;line-height:34px}
+#panel#panel #pb .grp .fr>span{width:auto;flex:1;line-height:1.4}
+#panel#panel #pb .fr .chs{flex:1;justify-content:flex-start}
+#panel#panel #pb .rel{height:36px;background:transparent;border:1px solid var(--line)}
+#pb .bar{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 13px var(--ui)}
+#pb .bar span{width:92px}#pb .bar i{flex:1}#pb .bar u{display:block;height:6px;border-radius:3px;background:var(--accent)}
+#pb .bar em{width:32px;text-align:right;font-style:normal;color:var(--ink2)}
+#pb .tli{display:grid;grid-template-columns:80px 1fr;gap:18px;font:500 14px/22px var(--ui)}
+#pb .tli span{color:var(--ink2)}#panel#panel #pb .tli p{position:relative;padding-bottom:8px;line-height:22px}
+#pb .tli p::before{content:"";position:absolute;left:-13px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#pb .more-l{display:flex;flex-wrap:wrap;gap:6px 16px}#pb .more-l a{color:var(--accent);font-weight:600;text-decoration:none;line-height:32px}
+#panel#panel #pb .cta{position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;padding:12px 0;background:var(--card);border-top:1px solid var(--line)}
+#panel#panel #pb .cta a{flex:1;height:40px;padding:0 12px;border-radius:999px;font:600 13px/1.2 var(--ui);text-align:center}
+/* pulsanti: sempre in fondo, stesso margine ai lati e sotto; intestazione sulla stessa linea */
+#panel#panel .ph{padding-left:var(--px,18px);padding-right:var(--px,18px)}
+#panel#panel #pb{padding-left:var(--px,18px);padding-right:var(--px,18px)}
+#panel#panel #pb:has(.cta){display:flex;flex-direction:column;padding-bottom:0}
+#panel#panel #pb:has(.cta)>*{flex:none}
+#panel#panel #pb:has(.cta)>.more{flex:1 0 auto}
+/* il piede ha lo stesso fondo della scheda e la occupa da bordo a bordo: niente riquadro */
+#panel#panel #pb .cta{margin:auto calc(-1 * var(--px,18px)) 0;gap:8px;padding:12px var(--px,18px) max(16px,env(safe-area-inset-bottom,0px));background:inherit;box-shadow:0 48px 0 0 var(--bg)}
+#panel#panel #pb,#panel#panel #pb:has(.cta)>.more{background:inherit}
+/* chiudi e traduci: stessa misura delle X delle altre finestre */
+#panel#panel #px,#panel#panel #ptr{flex:none;width:44px;height:44px}
+#panel#panel #px svg,#panel#panel #ptr svg{width:20px;height:20px}
+/* telefono: niente tagli netti, il contenuto si dissolve come nel resto dell'app */
+@media(max-width:760px){
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom,0px));z-index:8;pointer-events:none;background:linear-gradient(transparent,var(--bg) 80%)}
+  #panel#panel .ph{position:relative;z-index:3}
+  #panel#panel .ph::after,#panel#panel #pb .cta::before{content:"";position:absolute;left:0;right:0;height:56px;pointer-events:none}
+  #panel#panel .ph::after{top:100%;height:20px;background:linear-gradient(var(--bg),transparent)}
+  #panel#panel #pb .cta{border-top:0}
+  #panel#panel #pb .cta::before{bottom:calc(100% - 1px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 70%,transparent) 50%,var(--bg) 82%)}
+  /* in fondo resta spazio perche' l'ultima riga esca dalla sfumatura */
+  #panel#panel #pb:has(.cta)>.more{padding-bottom:44px}
+}
+@media(max-width:760px){
+  /* sezioni in alto: la pillola scorre come negli altri selettori, le voci restano larghe quanto il nome */
+  html body header #seg#seg{margin:0;align-self:center;max-width:none}
+  html body header #seg#seg button{flex:1 1 auto}
+  /* pulsanti della scheda: fuori dallo scorrimento, attaccati al fondo. Il testo finisce sopra di loro */
+  #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,env(safe-area-inset-bottom,0px)));min-height:0}
+  #panel#panel #pb .cta{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--bg);box-shadow:none}
+}
+/* computer e tablet: le stesse sfumature del telefono */
+@media(min-width:761px){
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:64px;z-index:8;pointer-events:none;background:linear-gradient(transparent,var(--bg) 90%)}
+  #panel#panel .ph{position:relative;z-index:3}
+  #panel#panel .ph::after,#panel#panel #pb .cta::before{content:"";position:absolute;left:0;right:0;pointer-events:none}
+  #panel#panel .ph::after{top:100%;height:20px;background:linear-gradient(var(--card),transparent)}
+  #panel#panel #pb .cta{border-top:0}
+  #panel#panel #pb .cta::before{bottom:calc(100% - 1px);height:56px;background:linear-gradient(transparent,var(--card))}
+  #panel#panel #pb:has(.cta)>.more{padding-bottom:44px}
+}
+/* dizionario: la voce sta direttamente sul fondo, divisa da una linea come le altre sezioni */
+#panel#panel #pb .more>.verse.dtx{margin:0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#pb .tli[hidden]{display:none}
+#pb .altri{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 14px var(--ui);cursor:pointer}
+</style>
+<style>
+#main .mseg.mseg button{background:transparent;box-shadow:none}
+@media(max-width:760px){
+  /* stesse misure che poi mette tabbar.js */
+  nav#mbar{width:calc(100vw - 28px);max-width:370px;height:64px;padding:0 6px;gap:0}
+  nav#mbar button,nav#mbar button.on{position:relative;z-index:1;flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-width:0;height:52px;padding:0}
+  nav#mbar .tl,nav#mbar button.on .tl{max-width:none;margin:0;opacity:1;font:600 11px/13px var(--ui);transition:none}
+  /* arrivo da un'altra pagina: il segno parte dalla voce di prima, come poi la bolla, senza andare avanti e indietro */
+  html[data-da] nav#mbar:not(.tbx) button,html[data-da] nav#mbar:not(.tbx) button.on{background:transparent;color:var(--ink2)}
+  html[data-da] nav#mbar:not(.tbx)::before{content:"";position:absolute;top:50%;margin-top:-26px;height:52px;width:calc((100% - 12px)/5);left:calc(6px + var(--da)*(100% - 12px)/5);border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+}
+</style>
+<script>try{var d=sessionStorage.getItem('bibbia:tab');if(/^[0-4]$/.test(d)){document.documentElement.setAttribute('data-da',d);document.documentElement.style.setProperty('--da',d)}}catch(e){}</script>
+<script src="../scorri.js?v=193"></script>
 </head>
 <body data-view="ev">
 <header>
-  <div class="top"><a class="back" href="../index.html" aria-label="Torna alla Bibbia"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><span class="ttl">Storia</span><button class="trb" id="trb" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><a class="trb mapp" href="../mappa/index.html?back=storia" aria-label="Mappa biblica"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="trl">Mappa</span></a><button class="trb inf" id="inf" type="button" aria-expanded="false" aria-controls="infp" aria-label="Informazioni su questa sezione"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></div>
-  <div class="srch"><span class="sico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input id="q" type="search" placeholder="Cerca evento, persona o anno" autocomplete="off"></div>
+  <div class="top"><button class="trb" id="trb" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><button class="trb inf" id="inf" type="button" aria-expanded="false" aria-controls="infp" aria-label="Informazioni su questa sezione"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></div>
+  <nav class="mseg" id="seg" role="group" aria-label="Sezione"><button type="button" data-v="ev" class="on" aria-pressed="true" aria-label="Eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Eventi</span></button><button type="button" data-v="pe" aria-pressed="false" aria-label="Personaggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6"/></svg><span class="tl">Persone</span></button><button type="button" data-v="bk" aria-pressed="false" aria-label="Libri"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button><button type="button" data-v="di" aria-pressed="false" aria-label="Dizionario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18L8 5.5 13.5 18M4.6 13.5h6.8M21.5 11v7M21.5 14.5a3.2 3.5 0 1 0-6.4 0 3.2 3.5 0 0 0 6.4 0"/></svg><span class="tl">Dizionario</span></button></nav>
+  <button id="lente" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+  <div class="srch"><span class="sico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input id="q" type="search" placeholder="Cerca evento, persona o anno" autocomplete="off"><button id="qx" type="button" aria-label="Chiudi la ricerca">×</button></div>
   <div class="chips" id="chips"></div>
 </header>
 <aside id="side" aria-label="Navigazione"></aside>
 <main id="main"></main>
-<nav class="tabbar" id="seg" role="group" aria-label="Sezione"><button type="button" data-v="ev" class="on" aria-pressed="true" aria-label="Eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Eventi</span></button><button type="button" data-v="pe" aria-pressed="false" aria-label="Personaggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6"/></svg><span class="tl">Personaggi</span></button><button type="button" data-v="bk" aria-pressed="false" aria-label="Libri"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button><button type="button" data-v="di" aria-pressed="false" aria-label="Dizionario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18L8 5.5 13.5 18M4.6 13.5h6.8M21.5 11v7M21.5 14.5a3.2 3.5 0 1 0-6.4 0 3.2 3.5 0 0 0 6.4 0"/></svg><span class="tl">Dizionario</span></button></nav>
 <div id="bd"></div><div id="infbd"></div><div id="infp" role="dialog" aria-label="Informazioni"></div>
 <aside id="panel" role="dialog" aria-label="Dettaglio"><div class="ph"><i class="grab"></i><span class="phl" id="phl"></span><button class="trb" id="ptr" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><button id="px" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pb" id="pb"></div></aside>
 <footer>Date in cronologia: dove gli studiosi non concordano sono mostrate entrambe le ipotesi.<br>Personaggi: parentele, numero di versetti e prima menzione da <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener" style="color:var(--accent)">Theographic Bible Metadata</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent)">CC BY-SA 4.0</a>; le date di Theographic non sono usate. Nomi, riassunti, epoche e date sono scritti per questo portale.<br>Cronologia completa: eventi e collegamenti da Theographic (CC BY-SA 4.0), con le date di Ussher e F. N. Jones. Dizionario: <i>Easton’s Bible Dictionary</i> (1897, pubblico dominio) nella versione di Theographic, CC BY-SA 4.0. Libri: autori e datazioni scritti per questo portale.</footer>
+<nav class="tabbar" id="mbar" aria-label="Menu principale">
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></svg><span class="tl">Home</span></button>
+  <button type="button" data-go="books"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button>
+  <button type="button" data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="tl">Cerca</span></button>
+  <button type="button" data-go="sto" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7"/><path d="M4 4v4.7h4.7"/><path d="M12 8v4.3l3 1.8"/></svg><span class="tl">Storia</span></button>
+  <button type="button" data-go="map"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="tl">Mappa</span></button>
+</nav>
 <script>
 const ERAS=[
 ['ori','Le origini','Genesi 1–11','Adamo, Noè e i primi popoli.'],
@@ -1481,8 +1600,10 @@ function placeNav(){
   let tools=$('#tools');
   if(mqD.matches){side.append(chips);
     if(!tools){tools=document.createElement('div');tools.id='tools';$('header').append(tools);}
-    tools.append($('#trb'),$('.mapp'),seg);seg.classList.add('tabs');seg.setAttribute('role','tablist');}
-  else if(side.contains(chips)){$('header').append(chips);$('.top').insertBefore($('#trb'),$('#inf'));$('.top').insertBefore($('.mapp'),$('#inf'));if(tools)tools.remove();seg.classList.remove('tabs');seg.setAttribute('role','group');document.body.insertBefore(seg,$('#bd'));}
+    tools.append($('#trb'),seg);seg.className='tabbar tabs';seg.setAttribute('role','tablist');
+    seg.querySelector('[data-v=pe] .tl').textContent='Personaggi';document.documentElement.classList.remove('cerca','kb');}
+  else if(side.contains(chips)){$('header').append(chips);$('.top').insertBefore($('#trb'),$('#inf'));if(tools)tools.remove();seg.className='mseg';seg.setAttribute('role','group');
+    seg.querySelector('[data-v=pe] .tl').textContent='Persone';$('#lente').before(seg);}
 }
 mqD.addEventListener('change',placeNav);
 function goEra(id){const t=document.getElementById('e-'+id);if(!t)return;spyLock=Date.now()+900;markEra(id);
@@ -1494,15 +1615,6 @@ addEventListener('scroll',()=>{
   if(eras.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=eras[eras.length-1].id.slice(2);
   markEra(cur);},{passive:true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
-</script>
-<script>
-/* se si arriva dalla Bibbia, la freccia torna indietro nella cronologia: la pagina non va ricaricata */
-document.querySelector('a.back').addEventListener('click',e=>{
-  const home=new URL('../',location.href).pathname;let from='';
-  try{from=new URL(document.referrer).pathname;}catch(_){}
-  if(history.length>1&&(from===home||from===home+'index.html')){e.preventDefault();history.back();}
-  else if(window.vaiA){e.preventDefault();vaiA('../index.html');}
-});
 </script>
 <style id="side-extra">
 /* isola sinistra: voci dell'indice piu' basse e riquadro di collegamenti rapidi */
@@ -1585,7 +1697,7 @@ mqD.addEventListener('change',poi);
 poi();
 })();
 </script>
-<script src="../segpill.js?v=173"></script>
+<script src="../segpill.js?v=187"></script>
 <script>
 /* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
 (function(){
@@ -1607,7 +1719,7 @@ poi();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 })();
 </script>
-<script src="../barre.js?v=158"></script>
+<script src="../barre.js?v=159"></script>
 <script>
 /* quando cambia il contenuto del menu a sinistra, l'altezza si adatta con un'animazione */
 (()=>{const side=document.getElementById('side'),list=document.getElementById('chips');
@@ -1627,7 +1739,7 @@ new ResizeObserver(()=>{
 /* Storia ricorda sezione, punto e scheda aperta: tornando si ritrova tutto com'era */
 (()=>{
 const K='storia:dove';
-const salva=()=>{if(window.daCapoStoria||document.documentElement.classList.contains('riprendo'))return;
+const salva=()=>{if(window.scorrendo||window.daCapoStoria||document.documentElement.classList.contains('riprendo'))return;
   const c=document.body.classList.contains('p-open')||mqD.matches?curCard:null;
   const sel=c&&c.isConnected?['i','j','id','b'].filter(k=>c.dataset[k]!==undefined).map(k=>`.ev[data-${k}="${c.dataset[k]}"]`)[0]:null;
   try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:scrollY,sel}));}catch(e){}};
@@ -1643,65 +1755,17 @@ if(!s||/^#(era|p)-/.test(location.hash)||window.soloScheda)return;
 history.scrollRestoration='manual';
 (async()=>{
   evMode=s.evMode;await setView(s.view);
-  let n=0,fermo=false;['wheel','touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{fermo=true;},{once:true,passive:true}));
+  let fermo=false;['wheel','touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{fermo=true;},{once:true,passive:true}));
   const mostra=()=>document.documentElement.classList.remove('riprendo');
-  const prova=()=>{if(fermo)return mostra();scrollTo({top:s.y,behavior:'instant'});
-    if(Math.abs(scrollY-s.y)>2&&++n<30)return setTimeout(prova,100);
-    const c=s.sel&&document.querySelector(s.sel);if(c)openPanel(c);requestAnimationFrame(mostra);};
+  const prova=()=>{mostra();if(fermo)return;scorri(document.scrollingElement,s.y);
+    const c=s.sel&&document.querySelector(s.sel);if(c)openPanel(c);};
   setTimeout(prova,0);
 })();
 })();
 </script>
-<!-- telefono: in Storia resta la barra principale, le sezioni stanno in alto -->
-<style>
-#mbar,#qx,#lente{display:none}
-@media(max-width:760px){
-  #mbar{display:flex}
-  #mbar button:not(.on){color:var(--ink2);opacity:1}
-  body.p-open #mbar,html.kb #mbar{display:none}
-  header .back,header .mapp{display:none!important}
-  html body header{transition:clip-path .25s;clip-path:inset(0 0 0 0)}
-  html body header #seg{order:0;flex:1;min-width:0;display:flex;gap:2px;height:40px;padding:4px;box-sizing:border-box;border-radius:999px;background:var(--card)}
-  html body header #seg button{flex:1 1 auto;min-width:0;height:32px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:600 13px/1 var(--ui)}
-  html body header #seg button.on{background:var(--accent-soft);color:var(--accent)}
-  header #seg svg,header #seg .aa{display:none}
-  header #trb{order:1}
-  /* la ricerca sta dietro la lente: aperta, prende il posto delle sezioni */
-  header #lente{display:grid;place-items:center;order:1;flex:none;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--ink2)}
-  #lente svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-  html body header .srch{display:none}
-  html.cerca body header .srch{display:block;order:0;flex:1;margin:0}
-  html.cerca body header #seg,html.cerca header #trb,html.cerca header #lente{display:none}
-  html body header #q{height:40px}
-  header #chips{order:3;flex:1 0 100%}
-  @media(max-width:360px){html body header #seg button{padding:0 3px;font-size:12px}}
-  #q~#qx{display:block;position:absolute;right:6px;top:4px;padding:0;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 22px/1 var(--ui)}
-  #q{padding-right:42px}
-  #q::-webkit-search-cancel-button{display:none}
-}
-</style>
-<nav class="tabbar" id="mbar" aria-label="Menu principale">
-  <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></svg><span class="tl">Home</span></button>
-  <button type="button" data-go="books"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button>
-  <button type="button" data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="tl">Cerca</span></button>
-  <button type="button" data-go="sto" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7"/><path d="M4 4v4.7h4.7"/><path d="M12 8v4.3l3 1.8"/></svg><span class="tl">Storia</span></button>
-  <button type="button" data-go="map"><svg viewBox="0 0 24 24"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/></svg><span class="tl">Mappa</span></button>
-</nav>
 <script>
 (()=>{
-const tel=matchMedia('(max-width:760px)'),R=document.documentElement,seg=document.getElementById('seg'),q=document.getElementById('q'),
-  head=document.querySelector('header'),casa=seg.nextElementSibling,
-  pe=seg.querySelector('[data-v=pe] .tl'),nomePe=pe&&pe.textContent;
-const x=document.createElement('button');x.id='qx';x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Cancella la ricerca');q.after(x);
-const disponi=()=>{
-  if(tel.matches){seg.classList.remove('tabbar');seg.classList.add('mseg');head.querySelector('.srch').before(seg);if(pe)pe.textContent='Persone';}
-  else if(seg.parentElement===head&&!seg.classList.contains('tabbar')){seg.classList.add('tabbar');seg.classList.remove('mseg');R.classList.remove('cerca');casa.before(seg);if(pe)pe.textContent=nomePe;R.classList.remove('kb');}
-};
-disponi();tel.addEventListener('change',disponi);
-const lente=document.createElement('button');lente.id='lente';lente.type='button';lente.setAttribute('aria-label','Cerca');
-lente.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
-seg.after(lente);
-x.setAttribute('aria-label','Chiudi la ricerca');
+const tel=matchMedia('(max-width:760px)'),R=document.documentElement,q=document.getElementById('q'),x=document.getElementById('qx'),lente=document.getElementById('lente');
 /* il focus parte dentro il tocco, altrimenti su iPhone la tastiera non si apre */
 lente.onclick=()=>{R.classList.add('cerca');q.focus({preventScroll:true});};
 const chiudi=()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}q.blur();R.classList.remove('cerca');};
@@ -1718,6 +1782,18 @@ q.addEventListener('blur',()=>R.classList.remove('kb'));
 /* scrivendo da metà pagina si torna in cima, dove stanno i risultati */
 q.addEventListener('input',()=>{if(tel.matches&&q.value)scrollTo({top:0});});
 const segno=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+/* Cerca si apre sopra Storia: la pagina di ricerca e' gia' pronta, cosi' la tastiera si apre nello stesso tocco */
+let cr=null;
+const prepara=()=>{if(cr||!tel.matches||window.soloScheda)return;cr=document.createElement('iframe');cr.title='Cerca';cr.src='../index.html#cerca';
+  cr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;visibility:hidden;background:var(--bg)';document.body.append(cr);};
+const togli=()=>{if(cr){const f=cr;cr=null;f.remove();}};
+window.chiudiCerca=()=>{if(cr)cr.style.visibility='hidden';};
+window.apriDaCerca=(hash,apri)=>{segno('bibbia:lettura','1');if(apri)segno('bibbia:apri',apri);location.href='../index.html'+hash;};
+function cerca(){const w=cr&&cr.contentWindow;
+  if(w&&w.cercaPronta){cr.style.visibility='visible';w.openSearch();return;}
+  /* non ancora pronta: si apre la pagina, e Chiudi riporta qui */
+  segno('bibbia:ritorno','1');segno('bibbia:lettura','1');segno('bibbia:apri','search');location.href='../index.html';}
+addEventListener('pageshow',()=>{togli();setTimeout(prepara,600);});
 /* vero solo se la pagina precedente e' la Bibbia ed e' stata lasciata sulla Home */
 function daHome(){try{const casa=new URL('../',location.href).pathname,da=new URL(document.referrer).pathname;
   return history.length>1&&(da===casa||da===casa+'index.html')&&JSON.parse(sessionStorage.getItem('bibbia:vista')).home===true}catch(e){return false}}
@@ -1727,89 +1803,14 @@ document.getElementById('mbar').addEventListener('click',e=>{
     /* venendo dalla Home la pagina e' ancora in memoria: si torna li' senza ricaricarla */
     if(daHome())history.back();else (window.vaiA||(u=>{location.href=u}))('../index.html');}
   else if(g==='books'){segno('bibbia:lettura','1');segno('bibbia:apri','books');vaiA('../index.html');}
-  else if(g==='search'){segno('bibbia:lettura','1');segno('bibbia:apri','search');vaiA('../index.html');}
+  else if(g==='search')cerca();
   else if(g==='map'){location.href='../mappa/index.html?back=storia';}
   /* gia' in Storia: non succede nulla */
 });
 })();
 </script>
-<script src="../tabbar.js?v=179"></script>
-<script src="../sfuma.js?v=176"></script>
-<style>
-/* scheda di dettaglio: il tipo (Evento, Personaggio...) fa da intestazione, con aria sopra; la riga sotto e' secondaria */
-#panel#panel .ph{box-sizing:border-box;min-height:64px;padding:18px 14px 6px 20px}
-/* Traduci: pulsante tondo con la sola icona, nella scheda, anche sui computer */
-#panel#panel #ptr{width:40px;height:40px;padding:0;justify-content:center}
-#panel#panel #ptr:not([hidden]){display:inline-flex}
-#panel#panel #ptr .trl{display:none}
-@media(min-width:1180px){#trb#trb#trb{display:none!important}}
-#panel#panel .phl{padding:0;font:600 22px/1.4 var(--ui);letter-spacing:-.01em;color:var(--ink)}
-@media (min-width:761px){#panel#panel .ph{align-items:flex-start;padding-top:16px}}
-#panel#panel #pb .eb{margin-top:8px;font:500 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink2)}
-#panel#panel #pb .eb>span:first-child::first-letter{text-transform:uppercase}
-</style>
-<style>
-/* schede: un solo fondo, sezioni separate da linee */
-#panel#panel #pb h3{margin:8px 0 0;font:700 32px/1.12 var(--ui);letter-spacing:-.02em}
-#panel#panel #pb .role{margin-top:6px;font-size:15.5px}
-#panel#panel #pb .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font:600 14px/1.3 var(--ui);color:var(--accent)}
-#panel#panel #pb .when>span:first-child::first-letter{text-transform:uppercase}
-#panel#panel #pb .more{gap:18px}
-#panel#panel #pb .more>div:not(.cta):not(#s-top):not(#s-ev):not(:empty),#panel#panel #s-top>div,#panel#panel #s-ev>div{border-top:1px solid var(--line);padding-top:14px}
-#panel#panel #pb #s-verse .verse,#panel#panel #pb .ext,#panel#panel #pb .alt,#panel#panel #pb .grp{margin:0;padding-left:0;padding-right:0;border:0;border-radius:0;background:none}
-#panel#panel #pb #s-verse>div,#panel#panel #pb .ext,#panel#panel #pb .alt{padding-top:0;padding-bottom:0}
-#panel#panel #pb .sec,#panel#panel #pb .verse small,#panel#panel #pb .ext>b,#panel#panel #pb .alt>b{display:block;margin:0 0 10px;font:650 15px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink)}
-#panel#panel #pb .verse p{font-size:17.5px;line-height:1.65}
-#panel#panel #pb .fr{justify-content:flex-start;align-items:flex-start;border:0;padding:4px 0}
-#panel#panel #pb .fr>span{flex:none;width:72px;line-height:34px}
-#panel#panel #pb .grp .fr>span{width:auto;flex:1;line-height:1.4}
-#panel#panel #pb .fr .chs{flex:1;justify-content:flex-start}
-#panel#panel #pb .rel{height:36px;background:transparent;border:1px solid var(--line)}
-#pb .bar{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 13px var(--ui)}
-#pb .bar span{width:92px}#pb .bar i{flex:1}#pb .bar u{display:block;height:6px;border-radius:3px;background:var(--accent)}
-#pb .bar em{width:32px;text-align:right;font-style:normal;color:var(--ink2)}
-#pb .tli{display:grid;grid-template-columns:80px 1fr;gap:18px;font:500 14px/22px var(--ui)}
-#pb .tli span{color:var(--ink2)}#panel#panel #pb .tli p{position:relative;padding-bottom:8px;line-height:22px}
-#pb .tli p::before{content:"";position:absolute;left:-13px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-#pb .more-l{display:flex;flex-wrap:wrap;gap:6px 16px}#pb .more-l a{color:var(--accent);font-weight:600;text-decoration:none;line-height:32px}
-#panel#panel #pb .cta{position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;padding:12px 0;background:var(--card);border-top:1px solid var(--line)}
-#panel#panel #pb .cta a{flex:1;height:40px;padding:0 12px;border-radius:999px;font:600 13px/1.2 var(--ui);text-align:center}
-/* pulsanti: sempre in fondo, stesso margine ai lati e sotto; intestazione sulla stessa linea */
-#panel#panel .ph{padding-left:var(--px,18px);padding-right:var(--px,18px)}
-#panel#panel #pb{padding-left:var(--px,18px);padding-right:var(--px,18px)}
-#panel#panel #pb:has(.cta){display:flex;flex-direction:column;padding-bottom:0}
-#panel#panel #pb:has(.cta)>*{flex:none}
-#panel#panel #pb:has(.cta)>.more{flex:1 0 auto}
-/* il piede ha lo stesso fondo della scheda e la occupa da bordo a bordo: niente riquadro */
-#panel#panel #pb .cta{margin:auto calc(-1 * var(--px,18px)) 0;gap:8px;padding:12px var(--px,18px) max(16px,env(safe-area-inset-bottom,0px));background:inherit;box-shadow:0 48px 0 0 var(--bg)}
-#panel#panel #pb,#panel#panel #pb:has(.cta)>.more{background:inherit}
-/* chiudi e traduci: stessa misura delle X delle altre finestre */
-#panel#panel #px,#panel#panel #ptr{flex:none;width:44px;height:44px}
-#panel#panel #px svg,#panel#panel #ptr svg{width:20px;height:20px}
-/* telefono: niente tagli netti, il contenuto si dissolve come nel resto dell'app */
-@media(max-width:760px){
-  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom,0px));z-index:8;pointer-events:none;background:linear-gradient(transparent,var(--bg) 80%)}
-  #panel#panel .ph{position:relative;z-index:3}
-  #panel#panel .ph::after,#panel#panel #pb .cta::before{content:"";position:absolute;left:0;right:0;height:56px;pointer-events:none}
-  #panel#panel .ph::after{top:100%;height:20px;background:linear-gradient(var(--bg),transparent)}
-  #panel#panel #pb .cta{border-top:0}
-  #panel#panel #pb .cta::before{bottom:calc(100% - 1px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 70%,transparent) 50%,var(--bg) 82%)}
-  /* in fondo resta spazio perche' l'ultima riga esca dalla sfumatura */
-  #panel#panel #pb:has(.cta)>.more{padding-bottom:44px}
-}
-@media(max-width:760px){
-  /* sezioni in alto: la pillola scorre come negli altri selettori, le voci restano larghe quanto il nome */
-  html body header #seg#seg{margin:0;align-self:center;max-width:none}
-  html body header #seg#seg button{flex:1 1 auto}
-  /* pulsanti della scheda: fuori dallo scorrimento, attaccati al fondo. Il testo finisce sopra di loro */
-  #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,env(safe-area-inset-bottom,0px)));min-height:0}
-  #panel#panel #pb .cta{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--bg);box-shadow:none}
-}
-/* dizionario: la voce sta direttamente sul fondo, divisa da una linea come le altre sezioni */
-#panel#panel #pb .more>.verse.dtx{margin:0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
-#pb .tli[hidden]{display:none}
-#pb .altri{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 14px var(--ui);cursor:pointer}
-</style>
+<script src="../tabbar.js?v=192"></script>
+<script src="../sfuma.js?v=195"></script>
 
 <script>
 if(window.soloScheda){

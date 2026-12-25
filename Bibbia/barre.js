@@ -4,8 +4,10 @@ if(innerWidth<761)return;
 const storia=location.pathname.includes('/storia/');
 const $=s=>document.querySelector(s);
 const css=document.createElement('style');document.head.append(css);
-function daBibbia(){try{const home=new URL('../',location.href).pathname,from=new URL(document.referrer).pathname;
- return history.length>1&&(from===home||from===home+'index.html')}catch(e){return false}}
+/* vero se la pagina subito precedente nella cronologia e' quella della Bibbia */
+function daBibbia(){try{const home=new URL('../',location.href).pathname,n=window.navigation;
+ let u='';if(n&&n.currentEntry){const e=n.entries()[n.currentEntry.index-1];u=e&&e.url}else if(history.length>1)u=document.referrer;
+ const p=u&&new URL(u).pathname;return p===home||p===home+'index.html'}catch(e){return false}}
 const sw=document.createElement('nav');sw.id='psw';
 const up=storia?'../':'';
 sw.className='mseg';
@@ -26,10 +28,8 @@ const cur=()=>storia?2:(document.body.classList.contains('home-on')?0:1);
   if(i<3)try{sessionStorage.setItem('bibbia:pill',cur())}catch(e){}
   /* arrivati dalla Bibbia: la pagina e' ancora in memoria, si torna li' invece di ricaricarla */
   if(storia&&i===0)try{sessionStorage.setItem('bibbia:home','1')}catch(e){}
-  /* Home: si apre nuova. Tornando alla pagina in memoria si vedrebbe per un attimo la lettura lasciata li' */
-  if(storia&&i===0){setTimeout(()=>location.href=h,0);return}
-  /* Bibbia: l'ultima pagina visitata, non per forza la precedente */
-  if(storia&&i===1&&!window.navigation&&daBibbia()){history.back();return}
+  /* come sul telefono: la pagina della Bibbia e' ancora in memoria, si torna li' senza ricaricarla */
+  if(storia&&i<2&&daBibbia()){history.back();return}
   setTimeout(()=>vaiA(h),0)};
  sw.append(x)});
 let da=null;

@@ -7,7 +7,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'bibbia-shell-v183';
+const CACHE_NAME = 'bibbia-shell-v197';
 const RUNTIME_CACHE = 'bibbia-runtime-v1';
 
 const FILES_TO_CACHE = [
@@ -18,17 +18,19 @@ const FILES_TO_CACHE = [
   './icon-512.png',
   './apple-touch-icon.png',
   './mappa/index.html',
-  './segpill.js?v=173',
-  './tabbar.js?v=179',
-  './barre.js?v=158',
-  './sfuma.js?v=176',
-  './home-g.js?v=179',
+  './segpill.js?v=187',
+  './tabbar.js?v=192',
+  './scorri.js?v=193',
+  './barre.js?v=159',
+  './sfuma.js?v=195',
+  './home-g.js?v=187',
   './data/meta.json',
   './fonts/inter-latin-wght-normal.woff2',
   './fonts/inter-latin-wght-italic.woff2',
   './fonts/inter-latin-ext-wght-normal.woff2',
   './fonts/inter-latin-ext-wght-italic.woff2',
   './storia/index.html',
+  './fonts/web.css',
   './storia/data/people.json',
   './storia/data/events.json',
   './storia/data/events_it.json',
@@ -95,6 +97,9 @@ self.addEventListener('fetch', event => {
   // Non intercettare richieste verso altri siti.
   if (url.origin !== self.location.origin) return;
 
+  // I contenuti scaricabili li salva l'app stessa: qui non si tiene una seconda copia.
+  if (url.pathname.includes('/contenuti/')) return;
+
   /* PAGINA PRINCIPALE */
 
   if (request.mode === 'navigate') {
@@ -151,7 +156,7 @@ self.addEventListener('fetch', event => {
      La chiave comprende ?v=: quando cambia, la pagina nuova non riceve lo script vecchio.
      A ogni modifica di questi file va aumentato ?v= (nelle pagine e in FILES_TO_CACHE). */
 
-  const script = url.pathname.match(/\/(barre|segpill|home-g)\.js$/);
+  const script = url.pathname.match(/\/(barre|segpill|home-g|tabbar|sfuma|scorri)\.js$/);
   if (script) {
     event.respondWith(cachedFirst(event, './' + script[1] + '.js' + url.search, request.url));
     return;

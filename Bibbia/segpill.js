@@ -44,7 +44,24 @@ const via=u=>new URL(u,location.href).pathname.replace(/index\.html$/,'');
 const chiave=p=>'bibbia:voce:'+p;
 const segna=()=>{try{if(window.navigation)sessionStorage.setItem(chiave(via(location.href)),navigation.currentEntry.key)}catch(e){}};
 addEventListener('pageshow',segna);addEventListener('pagehide',segna);
-/* si apre sempre la pagina: tornare indietro nella cronologia su iPhone a volte non faceva nulla
-   e il pulsante restava muto. Il punto in cui si era lo ricordano le pagine stesse. */
-window.vaiA=u=>{location.href=u};
+/* Telefono e tablet: si apre sempre la pagina, perche' su iPhone tornare indietro nella cronologia a volte non faceva nulla.
+   PC (mouse o trackpad): se la pagina e' nella cronologia si va a quella voce, avanti o indietro, e resta com'era in memoria.
+   Se il salto non parte, dopo poco si apre la pagina normalmente. */
+const pc=matchMedia('(min-width:761px) and (hover:hover) and (pointer:fine)');
+window.vaiA=u=>{
+  try{
+    const n=window.navigation,p=via(u);
+    /* un collegamento a un punto preciso (#...) va aperto davvero */
+    if(pc.matches&&n&&n.currentEntry&&p!==via(location.href)&&!new URL(u,location.href).hash){
+      const k=sessionStorage.getItem(chiave(p)),e=n.entries().find(x=>x.key===k);
+      if(e&&via(e.url)===p){
+        const riserva=setTimeout(()=>{location.href=u},800),fatto=()=>clearTimeout(riserva);
+        /* beforeunload arriva appena il salto parte, anche se poi la rete e' lenta */
+        addEventListener('beforeunload',fatto,{once:true});addEventListener('pagehide',fatto,{once:true});
+        history.go(e.index-n.currentEntry.index);return;
+      }
+    }
+  }catch(e){}
+  location.href=u;
+};
 })();

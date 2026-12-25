@@ -1,0 +1,102 @@
+[
+ {
+  "id": "matthew-henry",
+  "name": "Matthew Henry Bible Commentary",
+  "website": "https://en.wikipedia.org/wiki/Matthew_Henry",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "licenseNotes": null,
+  "licenseNotice": null,
+  "englishName": "Matthew Henry Bible Commentary",
+  "language": "eng",
+  "textDirection": "rtl",
+  "sha256": "dd7ed69db2c66469328b6b397f352ad9b8de7b693e33fd848ef2cfb57a97f967",
+  "availableFormats": [
+   "json"
+  ],
+  "listOfBooksApiLink": "/api/c/matthew-henry/books.json",
+  "listOfProfilesApiLink": "/api/c/matthew-henry/profiles.json",
+  "completeCommentaryApiLink": "/api/c/matthew-henry/complete.json",
+  "simpleCompleteCommentaryApiLink": "/api/c/matthew-henry/complete.simple.json",
+  "numberOfBooks": 65,
+  "totalNumberOfChapters": 1167,
+  "totalNumberOfVerses": 4124,
+  "totalNumberOfProfiles": 0,
+  "languageName": "English",
+  "languageEnglishName": "English"
+ },
+ {
+  "id": "john-gill",
+  "name": "John Gill Bible Commentary",
+  "website": "https://en.wikipedia.org/wiki/John_Gill_(theologian)",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "licenseNotes": null,
+  "licenseNotice": null,
+  "englishName": "John Gill Bible Commentary",
+  "language": "eng",
+  "textDirection": "rtl",
+  "sha256": "0e81a2501864d62b751403c475ab1e7392f1526eb4eebca09faeab3b36c1949c",
+  "availableFormats": [
+   "json"
+  ],
+  "listOfBooksApiLink": "/api/c/john-gill/books.json",
+  "listOfProfilesApiLink": "/api/c/john-gill/profiles.json",
+  "completeCommentaryApiLink": "/api/c/john-gill/complete.json",
+  "simpleCompleteCommentaryApiLink": "/api/c/john-gill/complete.simple.json",
+  "numberOfBooks": 66,
+  "totalNumberOfChapters": 1189,
+  "totalNumberOfVerses": 29707,
+  "totalNumberOfProfiles": 0,
+  "languageName": "English",
+  "languageEnglishName": "English"
+ },
+ {
+  "id": "john-calvin",
+  "name": "John Calvin's Commentaries",
+  "website": "https://www.ccel.org/ccel/calvin/commentaries.html",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "licenseNotes": "Calvin Translation Society English texts. CCEL identifies its electronic Calvin commentaries as public domain and usable for any purpose.",
+  "licenseNotice": null,
+  "englishName": "John Calvin's Commentaries",
+  "language": "eng",
+  "textDirection": "ltr",
+  "sha256": "268e90d2dd6521801f9f8701cb5f8da858471fd501f7205e1624f4f60315a763",
+  "availableFormats": [
+   "json"
+  ],
+  "listOfBooksApiLink": "/api/c/john-calvin/books.json",
+  "listOfProfilesApiLink": "/api/c/john-calvin/profiles.json",
+  "completeCommentaryApiLink": "/api/c/john-calvin/complete.json",
+  "simpleCompleteCommentaryApiLink": "/api/c/john-calvin/complete.simple.json",
+  "numberOfBooks": 48,
+  "totalNumberOfChapters": 817,
+  "totalNumberOfVerses": 7332,
+  "totalNumberOfProfiles": 0,
+  "languageName": "English",
+  "languageEnglishName": "English"
+ },
+ {
+  "id": "jamieson-fausset-brown",
+  "name": "Jamieson-Fausset-Brown Bible Commentary",
+  "website": "https://en.wikipedia.org/wiki/Jamieson-Fausset-Brown_Bible_Commentary",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "licenseNotes": null,
+  "licenseNotice": null,
+  "englishName": "Jamieson-Fausset-Brown Bible Commentary",
+  "language": "eng",
+  "textDirection": "rtl",
+  "sha256": "78842acc823df6b2808ce8adbd6c42af6599fe207b21ece904493336a30deefc",
+  "availableFormats": [
+   "json"
+  ],
+  "listOfBooksApiLink": "/api/c/jamieson-fausset-brown/books.json",
+  "listOfProfilesApiLink": "/api/c/jamieson-fausset-brown/profiles.json",
+  "completeCommentaryApiLink": "/api/c/jamieson-fausset-brown/complete.json",
+  "simpleCompleteCommentaryApiLink": "/api/c/jamieson-fausset-brown/complete.simple.json",
+  "numberOfBooks": 66,
+  "totalNumberOfChapters": 1187,
+  "totalNumberOfVerses": 17056,
+  "totalNumberOfProfiles": 0,
+  "languageName": "English",
+  "languageEnglishName": "English"
+ }
+]

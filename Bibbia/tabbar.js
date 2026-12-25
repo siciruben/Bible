@@ -3,6 +3,8 @@
 (()=>{
 /* nella scheda ospitata dalla Home la barra non serve */
 if(window.soloScheda)return;
+/* nemmeno nella ricerca nascosta dentro Storia: consumerebbe il segno che serve alla bolla della pagina vera */
+if(location.hash==='#cerca'&&window.parent!==window)return;
 const bar=document.querySelector('#tabbar,#mbar');
 if(!bar)return;
 const tel=matchMedia('(max-width:760px)'),tasti=[...bar.querySelectorAll(':scope>button')];
@@ -16,6 +18,8 @@ ${B}>#tbb{display:block;position:absolute;left:0;top:50%;height:${ALTO}px;margin
 ${B} button,${B} button.on{position:relative;z-index:1;display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:auto;min-width:0;height:${ALTO}px;padding:0;background:transparent}
 ${B} button .tl,${B} button.on .tl{display:block;flex:none;max-width:none;margin:0;opacity:1;overflow:visible;font:600 11px/13px var(--ui);white-space:nowrap}
 ${B},${B}>#tbb,${B} button,${B} button .tl{transition:none!important}
+${B}.tbw button.on{color:var(--ink2)!important}
+${B}.tbw button.tbd{color:var(--accent)!important}
 }`;
 document.head.append(css);
 const bolla=document.createElement('span');bolla.id='tbb';bolla.setAttribute('aria-hidden','true');bar.prepend(bolla);
@@ -32,7 +36,9 @@ function scivola(da,i){
  const moto=bolla.animate([{transform:x(da)},{transform:x(i)}],{duration:460,easing:'cubic-bezier(.45,.05,.25,1)',fill:'backwards'});
  /* si parte solo dopo che la schermata e' stata disegnata: altrimenti il movimento si perde nel caricamento */
  moto.pause();
- requestAnimationFrame(()=>requestAnimationFrame(()=>moto.play()));
+ /* finche' la bolla e' ferma, il colore resta sulla voce di partenza: cambiano insieme */
+ const prima=tasti[da];bar.classList.add('tbw');prima.classList.add('tbd');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{moto.play();bar.classList.remove('tbw');prima.classList.remove('tbd')}));
 }
 function disponi(){
  if(!tel.matches){bar.classList.remove('tbx');return}
