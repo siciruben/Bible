@@ -1884,7 +1884,7 @@ function renderPlaces() {
   }
   root.append(chips);
   const ec = eraCard(); if (ec) root.append(ec);
-  if (S.chapter) root.append(h('div', { class: 'banner' }, h('span', { html: `<b>${S.chapter.set.size}</b> luoghi in <b>${esc(S.chapter.label)}</b>` }), h('button', { onclick: () => { setChapter(null); } }, 'Mostra tutti')));
+  if (S.chapter) root.append(h('div', { class: 'banner', id: 'chbanner' }, h('span', { html: `<b>${S.chapter.set.size}</b> luoghi in <b>${esc(S.chapter.label)}</b>` }), h('button', { onclick: () => { setChapter(null); } }, 'Mostra tutti')));
   root.append(h('div', { id: 'plist' }));
   renderList();
 }
@@ -1915,6 +1915,9 @@ function renderList() {
   const q = norm(S.q);
   let list, note = null;
   const ref = q ? parseChapterQuery(S.q) : null;
+  // mentre si cerca, l'avviso del capitolo lascia il posto a quello dei risultati
+  const chb = $('#chbanner'); if (chb) chb.style.display = q ? 'none' : '';
+  if (!q) S.qAll = false;
   if (ref) {
     list = placesInChapter(ref.b, ref.c).sort((a, b) => a.rank - b.rank);
     note = h('div', { class: 'banner' }, h('span', { html: `<b>${list.length}</b> luoghi in <b>${esc(ref.label)}</b>` }),
@@ -1926,6 +1929,15 @@ function renderList() {
       const s = (n === q ? 100 : n.startsWith(q) ? 60 : e.startsWith(q) ? 50 : n.includes(' ' + q) ? 30 : 10) + Math.min(20, p.vc / 10);
       return [p, s];
     }).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    if (S.chapter) {       // con un capitolo aperto si cerca li' dentro; il resto solo su richiesta
+      const all = list, here = all.filter(p => S.chapter.set.has(p.id));
+      const flip = () => { S.qAll = !S.qAll; listLimit = 60; renderList(); };
+      if (!S.qAll) list = here;
+      note = h('div', { class: 'banner' },
+        h('span', { html: `<b>${list.length}</b> ${list.length === 1 ? 'risultato' : 'risultati'} in <b>${S.qAll ? 'tutta la Bibbia' : esc(S.chapter.label)}</b>` }),
+        S.qAll ? h('button', { onclick: flip }, 'Solo ' + S.chapter.label)
+          : all.length > here.length ? h('button', { onclick: flip }, `Mostra tutti (${all.length})`) : null);
+    }
   } else {
     list = P.filter(p => p.ll && placeVisible(p) && (!S.chapter || S.chapter.set.has(p.id))).sort((a, b) => a.rank - b.rank);
     if (!S.chapter) list = list.slice(0);
@@ -1946,7 +1958,7 @@ function placeItem(p) {
 }
 
 function setChapter(ch, fit) {
-  S.chapter = ch; S.q = '';
+  S.chapter = ch; S.q = ''; S.qAll = false;
   if (ch) {
     const ps = [...ch.set].map(id => byId.get(id)).filter(p => p && p.ll);
     if (fit && ps.length) { const xs = ps.map(p => p.x), ys = ps.map(p => p.y); fitBounds([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 900, 40); }
@@ -2277,7 +2289,17 @@ function setHash(s) { try { history.replaceState(null, '', s ? '#' + s : locatio
 function applyHash() {
   const hs = decodeURIComponent(location.hash.slice(1)); if (!hs) return false;
   let m;
-  if ((m = /^p=([a-z0-9]+)$/i.exec(hs))) { const p = byId.get(m[1]); if (p) { selectPlace(p, { fly: true }); return true; } }
+  if ((m = /^p=([a-z0-9]+)$/i.exec(hs))) {
+    const p = byId.get(m[1]);
+    if (p) {
+      // arrivati da un capitolo (schede della Home): l'elenco e la mappa restano su quel capitolo
+      const f = S.avvio && /^([a-z0-9]{3})-(\d+)/i.exec(new URLSearchParams(location.search).get('from') || '');
+      const bi = f ? books.findIndex(b => b.id.toLowerCase() === f[1].toLowerCase()) : -1;
+      const ps = bi >= 0 ? placesInChapter(bi + 1, +f[2]) : [];
+      if (ps.length) S.chapter = { set: new Set(ps.map(q => q.id)), label: `${books[bi].n} ${+f[2]}`, b: bi + 1, c: +f[2] };
+      selectPlace(p, { fly: true }); return true;
+    }
+  }
   if ((m = /^j=([a-z0-9]+)$/i.exec(hs))) { const j = JR.find(x => x.id === m[1]); if (j) { openJourney(j); return true; } }
   if ((m = /^(?:ch|v)=([a-z0-9]{3})-(\d+)/i.exec(hs))) {
     const bi = books.findIndex(b => b.id.toLowerCase() === m[1].toLowerCase());
@@ -2410,6 +2432,6 @@ async function boot() {
 boot();
 })();
 </script>
-<script src="../segpill.js?v=134"></script>
+<script src="../segpill.js?v=173"></script>
 </body>
 </html>

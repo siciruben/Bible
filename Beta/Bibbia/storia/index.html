@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<script>try{if(sessionStorage.getItem('storia:dove')&&!/^#(era|p)-/.test(location.hash))document.documentElement.classList.add('riprendo')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('storia:dove')&&!/^#(era|p|scheda)/.test(location.hash))document.documentElement.classList.add('riprendo')}catch(e){}</script>
 <style>html.riprendo body{opacity:0}</style>
+<script>if(location.hash==='#scheda'&&window.parent!==window){window.soloScheda=window.daCapoStoria=true;document.documentElement.classList.add('solo')}</script>
+<style>
+html.solo,html.solo body{background:transparent!important;overflow:hidden}
+html.solo body{visibility:hidden}
+html.solo #panel,html.solo #bd{visibility:visible}
+html.solo header,html.solo #mbar{display:none!important}
+@media(max-width:760px){html.solo#solo #panel#panel #pb .cta,html.solo body #panel#panel #pb .cta{padding-bottom:max(16px,var(--sab,0px))}
+html.solo body #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,var(--sab,0px)))}}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Storia biblica</title>
@@ -1166,8 +1175,8 @@ async function showDict(c){
     if(curCard!==c||!TR.on)return;
     const bad=r.tot&&r.fail>=r.tot,note=bad?'Traduzione non disponibile: mostro il testo originale. <button type="button" class="rel" id="trretry">Riprova</button>':r.fail?'Traduzione automatica dall’inglese: alcune parti sono rimaste in originale. <button type="button" class="rel" id="trretry">Riprova</button>':'Traduzione automatica dall’inglese';
     m.innerHTML='<div class="trnote">'+note+'</div>'+dbox(r.h)+dmap(c);role(!bad&&!r.fail);
-    const rb=m.querySelector('#trretry');if(rb)rb.onclick=()=>showDict(c);}
-  catch(e){if(curCard===c){const n=m.querySelector('.trnote');if(n){n.classList.remove('tring');n.innerHTML='Traduzione non disponibile: mostro il testo originale. <button type="button" class="rel" id="trretry">Riprova</button>';const rb=n.querySelector('#trretry');if(rb)rb.onclick=()=>showDict(c);}}}
+    const rb=m.querySelector('#trretry');if(rb)rb.onclick=()=>{gDown=0;showDict(c);};}
+  catch(e){if(curCard===c){const n=m.querySelector('.trnote');if(n){n.classList.remove('tring');n.innerHTML='Traduzione non disponibile: mostro il testo originale. <button type="button" class="rel" id="trretry">Riprova</button>';const rb=n.querySelector('#trretry');if(rb)rb.onclick=()=>{gDown=0;showDict(c);};}}}
 }
 async function loadPeople(){
   if(PE)return true;
@@ -1247,7 +1256,7 @@ async function enrich(c){
     const st=$('#s-top');if(st&&top)st.innerHTML=secH('Dove compare di più',top);
     if(!EA){try{const r=await fetch('data/events.json');if(r.ok)EA=(await r.json()).events;}catch(e){}}
     const ev=(EA||[]).filter(q=>(q.p||[]).some(z=>z[1]===p.id)).sort((u,w)=>u.y-w.y);
-    const se=$('#s-ev');if(curCard===c&&se&&!ev.length)se.innerHTML='';if(curCard===c&&se&&ev.length){se.innerHTML=secH('Nella sua vita',ev.slice(0,10).map(q=>`<div class="tli"><span>${esc(q.d)}</span><p data-n="${esc(q.n)}">${esc(TR.t[q.n]||q.n)}</p></div>`).join('')+(ev.length>10?`<p class="aka">e altri ${ev.length-10}</p>`:''));trLife(se);}
+    const se=$('#s-ev');if(curCard===c&&se&&!ev.length)se.innerHTML='';if(curCard===c&&se&&ev.length){se.innerHTML=secH('Nella sua vita',ev.map((q,i)=>`<div class="tli"${i>9?' hidden':''}><span>${esc(q.d)}</span><p data-n="${esc(q.n)}">${esc(TR.t[q.n]||q.n)}</p></div>`).join('')+(ev.length>10?`<button type="button" class="altri">${ev.length===11?'Mostra un altro evento':`Mostra altri ${ev.length-10} eventi`}</button>`:''));const altri=se.querySelector('.altri');if(altri)altri.onclick=()=>{se.querySelectorAll('.tli[hidden]').forEach(r=>r.hidden=false);altri.remove();};trLife(se);}
     return;
   }else return;
   if(a){try{const t=await passage(a,5);const sv=$('#s-verse');if(!t&&curCard===c&&sv)sv.remove();if(t&&curCard===c&&sv)sv.innerHTML=`<div class="verse"><small>Il racconto biblico <i>${esc(VERS[curVer()][0])}</i></small><p class="pass">${t}</p></div>`;}catch(e){const sv=$('#s-verse');if(curCard===c&&sv)sv.remove();}}
@@ -1335,8 +1344,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const same=(a,b)=>a.replace(/\W+/g,'').toLowerCase()===b.replace(/\W+/g,'').toLowerCase();
 let gDown=0;/* se Google non risponde, per un minuto si passa subito a MyMemory */
 const tOne=async s=>{
-  for(let k=0;k<3&&Date.now()>gDown;k++){try{const t=(await tGoogle(s)).trim();if(t&&!(s.length>40&&same(t,s))){gDown=0;return t;}}catch(e){}if(k===2)gDown=Date.now()+60000;else await sleep(400*(k+1));}
-  const t=(await tMyMem(s)).trim();if(!t||(s.length>40&&same(t,s)))throw 0;return t;};
+  const words=s.replace(/\[\[\d+\]\]/g,'').replace(/[^a-z]/gi,'').length>40;/* i pezzi fatti quasi solo di riferimenti restano uguali: e' normale */
+  for(let k=0;k<3&&Date.now()>gDown;k++){try{const t=(await tGoogle(s)).trim();if(t){gDown=0;if(words&&same(t,s))break;return t;}}catch(e){}if(k===2)gDown=Date.now()+60000;else await sleep(400*(k+1));}
+  const t=(await tMyMem(s)).trim();if(!t||(words&&same(t,s)))throw 0;return t;};
 async function tPool(items,fn,n=4){const out=Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;out[k]=await fn(items[k]);}}));return out;}
 async function trTitles(){
   const cards=[...document.querySelectorAll('.ea')];
@@ -1366,6 +1376,7 @@ function trSplitTxt(t,max){
   }
   if(rest)out.push(rest);return out;
 }
+const TP=new Map();/* pezzi gia' tradotti in questa sessione */
 async function trDict(key,html){
   if(TR.d[key])return {h:TR.d[key],fail:0,tot:1};
   const box=document.createElement('div');box.innerHTML=html;
@@ -1376,22 +1387,21 @@ async function trDict(key,html){
   /* unità = pezzi di testo; ognuna ricorda il paragrafo di appartenenza */
   const units=[];items.forEach((it,i)=>it.pieces.forEach((t,k)=>units.push({i,k,t})));
   const batches=[];let cur=[],len=0;
-  units.forEach((u,n)=>{if(cur.length&&len+u.t.length>1200){batches.push(cur);cur=[];len=0;}cur.push(n);len+=u.t.length+1;});
+  units.forEach((u,n)=>{if(TP.has(u.t))return;if(cur.length&&len+u.t.length>1200){batches.push(cur);cur=[];len=0;}cur.push(n);len+=u.t.length+1;});
   if(cur.length)batches.push(cur);
-  const got=Array(units.length);
+  const got=units.map(u=>TP.get(u.t));
   await tPool(batches,async g=>{
     let out=null;
     if(g.length>1){try{const o=(await tOne(g.map(n=>units[n].t).join('\n'))).split('\n').map(x=>x.trim());if(o.length===g.length&&o.every(Boolean))out=o;}catch(e){}}
     else{try{out=[await tOne(units[g[0]].t)];}catch(e){}}
     if(!out)out=await tPool(g,async n=>{try{return await tOne(units[n].t);}catch(e){return '';}},2);
-    g.forEach((n,k)=>{if(out[k])got[n]=out[k];});
+    g.forEach((n,k)=>{if(out[k]){got[n]=out[k];TP.set(units[n].t,out[k]);}});
   },2);
-  let fail=0,tot=0;
+  const tot=units.length,fail=units.filter((u,n)=>!got[n]).length;
   const h=items.map((it,i)=>{
-    if(!it.pieces.length)return it.orig;
-    tot++;
-    const parts=it.pieces.map((_,k)=>got[units.findIndex(u=>u.i===i&&u.k===k)]);
-    if(parts.some(x=>!x)){fail++;return it.orig;}
+    const ids=units.map((u,n)=>u.i===i?n:-1).filter(n=>n>=0);
+    if(!ids.some(n=>got[n]))return it.orig;
+    const parts=ids.map(n=>got[n]||units[n].t);
     const used=new Set();
     let t=esc(parts.join(' ')).replace(/\[\s*\[\s*(\d+)\s*\]\s*\]/g,(m,n)=>{used.add(n-1);return it.links[n-1]||'';});
     const rest=it.links.filter((l,k)=>!used.has(k));
@@ -1575,7 +1585,7 @@ mqD.addEventListener('change',poi);
 poi();
 })();
 </script>
-<script src="../segpill.js?v=161"></script>
+<script src="../segpill.js?v=173"></script>
 <script>
 /* La barra in alto (app installata e browser) segue il tema, come in Bibbia e Mappa */
 (function(){
@@ -1597,7 +1607,7 @@ poi();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 })();
 </script>
-<script src="../barre.js?v=161"></script>
+<script src="../barre.js?v=158"></script>
 <script>
 /* quando cambia il contenuto del menu a sinistra, l'altezza si adatta con un'animazione */
 (()=>{const side=document.getElementById('side'),list=document.getElementById('chips');
@@ -1617,15 +1627,19 @@ new ResizeObserver(()=>{
 /* Storia ricorda sezione, punto e scheda aperta: tornando si ritrova tutto com'era */
 (()=>{
 const K='storia:dove';
-addEventListener('pagehide',()=>{if(window.daCapoStoria)return;
+const salva=()=>{if(window.daCapoStoria||document.documentElement.classList.contains('riprendo'))return;
   const c=document.body.classList.contains('p-open')||mqD.matches?curCard:null;
   const sel=c&&c.isConnected?['i','j','id','b'].filter(k=>c.dataset[k]!==undefined).map(k=>`.ev[data-${k}="${c.dataset[k]}"]`)[0]:null;
-  try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:scrollY,sel}));}catch(e){}});
+  try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:scrollY,sel}));}catch(e){}};
+addEventListener('pagehide',salva);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)salva();});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mbar'))salva();},true);
+let attesa=0;addEventListener('scroll',()=>{clearTimeout(attesa);attesa=setTimeout(salva,150);},{passive:true});
 let s=null;try{s=JSON.parse(sessionStorage.getItem(K));}catch(e){}
 /* la pagina non resta mai nascosta, nemmeno se qualcosa va storto */
 setTimeout(()=>document.documentElement.classList.remove('riprendo'),1500);
 /* un collegamento a un'epoca o a una persona precisa ha la precedenza */
-if(!s||/^#(era|p)-/.test(location.hash))return;
+if(!s||/^#(era|p)-/.test(location.hash)||window.soloScheda)return;
 history.scrollRestoration='manual';
 (async()=>{
   evMode=s.evMode;await setView(s.view);
@@ -1640,7 +1654,7 @@ history.scrollRestoration='manual';
 </script>
 <!-- telefono: in Storia resta la barra principale, le sezioni stanno in alto -->
 <style>
-#mbar,#qx{display:none}
+#mbar,#qx,#lente{display:none}
 @media(max-width:760px){
   #mbar{display:flex}
   #mbar button:not(.on){color:var(--ink2);opacity:1}
@@ -1652,15 +1666,18 @@ history.scrollRestoration='manual';
   html body header #seg button.on{background:var(--accent-soft);color:var(--accent)}
   header #seg svg,header #seg .aa{display:none}
   header #trb{order:1}
-  header .srch{display:none}
-  html.cerca header .srch{display:block;order:2;flex:1 0 100%;margin-top:8px}
-  html.cerca #qx{display:block;position:absolute;right:6px;top:4px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 22px/1 var(--ui)}
-  html.cerca #q{padding-right:42px}
-  html.cerca #q::-webkit-search-cancel-button{display:none}
-  header #chips{transition:opacity .2s}
-  html.giu #chips{opacity:0;pointer-events:none}
-  html.giu body header{clip-path:inset(0 0 var(--via,0px) 0);pointer-events:none}
-  html.giu header #seg,html.giu header #trb{pointer-events:auto}
+  /* la ricerca sta dietro la lente: aperta, prende il posto delle sezioni */
+  header #lente{display:grid;place-items:center;order:1;flex:none;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--ink2)}
+  #lente svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  html body header .srch{display:none}
+  html.cerca body header .srch{display:block;order:0;flex:1;margin:0}
+  html.cerca body header #seg,html.cerca header #trb,html.cerca header #lente{display:none}
+  html body header #q{height:40px}
+  header #chips{order:3;flex:1 0 100%}
+  @media(max-width:360px){html body header #seg button{padding:0 3px;font-size:12px}}
+  #q~#qx{display:block;position:absolute;right:6px;top:4px;padding:0;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 22px/1 var(--ui)}
+  #q{padding-right:42px}
+  #q::-webkit-search-cancel-button{display:none}
 }
 </style>
 <nav class="tabbar" id="mbar" aria-label="Menu principale">
@@ -1673,39 +1690,51 @@ history.scrollRestoration='manual';
 <script>
 (()=>{
 const tel=matchMedia('(max-width:760px)'),R=document.documentElement,seg=document.getElementById('seg'),q=document.getElementById('q'),
-  head=document.querySelector('header'),chips=document.getElementById('chips'),casa=seg.nextElementSibling,
+  head=document.querySelector('header'),casa=seg.nextElementSibling,
   pe=seg.querySelector('[data-v=pe] .tl'),nomePe=pe&&pe.textContent;
-const x=document.createElement('button');x.id='qx';x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Chiudi la ricerca');q.after(x);
+const x=document.createElement('button');x.id='qx';x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Cancella la ricerca');q.after(x);
 const disponi=()=>{
-  if(tel.matches){seg.classList.remove('tabbar');head.querySelector('.srch').before(seg);if(pe)pe.textContent='Persone';}
-  else if(seg.parentElement===head&&!seg.classList.contains('tabbar')){seg.classList.add('tabbar');casa.before(seg);if(pe)pe.textContent=nomePe;R.classList.remove('cerca','giu','kb');}
+  if(tel.matches){seg.classList.remove('tabbar');seg.classList.add('mseg');head.querySelector('.srch').before(seg);if(pe)pe.textContent='Persone';}
+  else if(seg.parentElement===head&&!seg.classList.contains('tabbar')){seg.classList.add('tabbar');seg.classList.remove('mseg');R.classList.remove('cerca');casa.before(seg);if(pe)pe.textContent=nomePe;R.classList.remove('kb');}
 };
 disponi();tel.addEventListener('change',disponi);
-const chiudi=()=>{R.classList.remove('cerca');if(q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}q.blur();};
+const lente=document.createElement('button');lente.id='lente';lente.type='button';lente.setAttribute('aria-label','Cerca');
+lente.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
+seg.after(lente);
+x.setAttribute('aria-label','Chiudi la ricerca');
+/* il focus parte dentro il tocco, altrimenti su iPhone la tastiera non si apre */
+lente.onclick=()=>{R.classList.add('cerca');q.focus({preventScroll:true});};
+const chiudi=()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}q.blur();R.classList.remove('cerca');};
+x.onpointerdown=e=>e.preventDefault();
 x.onclick=chiudi;
+q.addEventListener('keydown',e=>{if(e.key==='Escape')chiudi();});
+/* uscendo senza aver scritto nulla tornano le sezioni */
+q.addEventListener('blur',()=>{if(!q.value)R.classList.remove('cerca');});
+if(q.value)R.classList.add('cerca');
+/* scegliendo un'epoca la ricerca si azzera: si richiude */
+document.getElementById('chips').addEventListener('click',e=>{if(e.target.closest('.chip'))R.classList.remove('cerca');});
 q.addEventListener('focus',()=>R.classList.add('kb'));
 q.addEventListener('blur',()=>R.classList.remove('kb'));
-addEventListener('pageshow',()=>{if(q.value&&tel.matches)R.classList.add('cerca')});
-/* scendendo restano solo le sezioni; risalendo tornano le epoche */
-let prima=scrollY;
-addEventListener('scroll',()=>{
-  const y=scrollY,d=y-prima;if(Math.abs(d)<8)return;prima=y;
-  const giu=tel.matches&&d>0&&y>90&&!R.classList.contains('cerca');
-  if(giu)R.style.setProperty('--via',Math.max(0,head.getBoundingClientRect().bottom-seg.getBoundingClientRect().bottom-8)+'px');
-  R.classList.toggle('giu',giu);
-},{passive:true});
+/* scrivendo da metà pagina si torna in cima, dove stanno i risultati */
+q.addEventListener('input',()=>{if(tel.matches&&q.value)scrollTo({top:0});});
 const segno=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+/* vero solo se la pagina precedente e' la Bibbia ed e' stata lasciata sulla Home */
+function daHome(){try{const casa=new URL('../',location.href).pathname,da=new URL(document.referrer).pathname;
+  return history.length>1&&(da===casa||da===casa+'index.html')&&JSON.parse(sessionStorage.getItem('bibbia:vista')).home===true}catch(e){return false}}
 document.getElementById('mbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
-  if(g==='home'){segno('bibbia:home','1');location.href='../index.html';}
+  if(g==='home'){segno('bibbia:home','1');
+    /* venendo dalla Home la pagina e' ancora in memoria: si torna li' senza ricaricarla */
+    if(daHome())history.back();else (window.vaiA||(u=>{location.href=u}))('../index.html');}
   else if(g==='books'){segno('bibbia:lettura','1');segno('bibbia:apri','books');vaiA('../index.html');}
-  else if(g==='search'){R.classList.add('cerca');R.classList.remove('giu');q.focus();scrollTo({top:0});}
+  else if(g==='search'){segno('bibbia:lettura','1');segno('bibbia:apri','search');vaiA('../index.html');}
   else if(g==='map'){location.href='../mappa/index.html?back=storia';}
-  else{window.daCapoStoria=true;try{sessionStorage.removeItem('storia:dove')}catch(e){}location.replace(location.pathname);}
+  /* gia' in Storia: non succede nulla */
 });
 })();
 </script>
-<script src="../sfuma.js"></script>
+<script src="../tabbar.js?v=179"></script>
+<script src="../sfuma.js?v=176"></script>
 <style>
 /* scheda di dettaglio: il tipo (Evento, Personaggio...) fa da intestazione, con aria sopra; la riga sotto e' secondaria */
 #panel#panel .ph{box-sizing:border-box;min-height:64px;padding:18px 14px 6px 20px}
@@ -1751,8 +1780,45 @@ document.getElementById('mbar').addEventListener('click',e=>{
 #panel#panel #pb:has(.cta){display:flex;flex-direction:column;padding-bottom:0}
 #panel#panel #pb:has(.cta)>*{flex:none}
 #panel#panel #pb:has(.cta)>.more{flex:1 0 auto}
-#panel#panel #pb .cta{margin-top:auto;gap:8px;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+/* il piede ha lo stesso fondo della scheda e la occupa da bordo a bordo: niente riquadro */
+#panel#panel #pb .cta{margin:auto calc(-1 * var(--px,18px)) 0;gap:8px;padding:12px var(--px,18px) max(16px,env(safe-area-inset-bottom,0px));background:inherit;box-shadow:0 48px 0 0 var(--bg)}
+#panel#panel #pb,#panel#panel #pb:has(.cta)>.more{background:inherit}
+/* chiudi e traduci: stessa misura delle X delle altre finestre */
+#panel#panel #px,#panel#panel #ptr{flex:none;width:44px;height:44px}
+#panel#panel #px svg,#panel#panel #ptr svg{width:20px;height:20px}
+/* telefono: niente tagli netti, il contenuto si dissolve come nel resto dell'app */
+@media(max-width:760px){
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom,0px));z-index:8;pointer-events:none;background:linear-gradient(transparent,var(--bg) 80%)}
+  #panel#panel .ph{position:relative;z-index:3}
+  #panel#panel .ph::after,#panel#panel #pb .cta::before{content:"";position:absolute;left:0;right:0;height:56px;pointer-events:none}
+  #panel#panel .ph::after{top:100%;height:20px;background:linear-gradient(var(--bg),transparent)}
+  #panel#panel #pb .cta{border-top:0}
+  #panel#panel #pb .cta::before{bottom:calc(100% - 1px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 70%,transparent) 50%,var(--bg) 82%)}
+  /* in fondo resta spazio perche' l'ultima riga esca dalla sfumatura */
+  #panel#panel #pb:has(.cta)>.more{padding-bottom:44px}
+}
+@media(max-width:760px){
+  /* sezioni in alto: la pillola scorre come negli altri selettori, le voci restano larghe quanto il nome */
+  html body header #seg#seg{margin:0;align-self:center;max-width:none}
+  html body header #seg#seg button{flex:1 1 auto}
+  /* pulsanti della scheda: fuori dallo scorrimento, attaccati al fondo. Il testo finisce sopra di loro */
+  #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,env(safe-area-inset-bottom,0px)));min-height:0}
+  #panel#panel #pb .cta{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--bg);box-shadow:none}
+}
+/* dizionario: la voce sta direttamente sul fondo, divisa da una linea come le altre sezioni */
+#panel#panel #pb .more>.verse.dtx{margin:0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#pb .tli[hidden]{display:none}
+#pb .altri{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 14px var(--ui);cursor:pointer}
 </style>
 
+<script>
+if(window.soloScheda){
+  let aperta=false;const casa=window.parent;
+  new MutationObserver(()=>{const on=document.body.classList.contains('p-open');if(aperta&&!on)casa.postMessage({scheda:'chiusa'},location.origin);aperta=on;}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  /* i collegamenti della scheda (leggi il versetto, mappa) li apre la pagina che ospita */
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.target==='_blank')return;e.preventDefault();casa.postMessage({scheda:'vai',href:a.href},location.origin);});
+  window.apriScheda=id=>openPerson(id);
+}
+</script>
 </body>
 </html>

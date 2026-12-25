@@ -1917,7 +1917,7 @@ body.home-on #navpill{visibility:hidden}
 </head>
 <body>
 <style>@media (max-width:760px){#bar #plansbtn,#bar #stobtn{display:none!important}}</style>
-<script>try{if(sessionStorage.getItem('bibbia:home')){document.documentElement.classList.add('arrivo');setTimeout(mostraArrivo,2500)}}catch(e){}
+<script>try{if(sessionStorage.getItem('bibbia:home')||sessionStorage.getItem('bibbia:apri')||!location.hash){document.documentElement.classList.add('arrivo');setTimeout(mostraArrivo,2500)}}catch(e){}
 function mostraArrivo(){document.documentElement.classList.remove('arrivo')}</script>
 <style>html.arrivo body{opacity:0}</style>
 <div id="sbscrim" aria-hidden="true"></div>
@@ -1945,12 +1945,7 @@ function mostraArrivo(){document.documentElement.classList.remove('arrivo')}</sc
   <div id="body">
     <section id="home" aria-label="Home"><div class="hwrap">
       <div class="htop"><div class="hid"><svg class="hlogo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="15" fill="#1c1c1e"/><text x="15" y="21.7" text-anchor="middle" font-size="19" font-weight="700" fill="#e08b6b">B</text></svg><div class="hidt"><span class="hbrand">Bibbia</span><span class="hdate" id="hdate"></span><h1 class="hgreet" id="hgreet"></h1></div></div><div class="hbtns"><button class="ibtn" id="home-sto" type="button" aria-label="Storia biblica" title="Storia biblica"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7"/><path d="M4 4v4.7h4.7"/><path d="M12 8v4.3l3 1.8"/></svg></button><button class="ibtn vbtn" id="home-ver" type="button" data-pop="vpop" aria-label="Versione della Bibbia"><span class="vabbr">R2020</span></button><button class="ibtn" id="home-off" type="button" data-pop="opop" aria-label="Scarica per uso offline"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></button><button class="ibtn" id="hplanbtn" type="button" data-pop="plpop" aria-label="Piani di lettura" title="Piani di lettura"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></button><button class="ibtn" id="home-set" type="button" data-pop="pop" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
-      <div class="hm-hero">
-        <button type="button" class="hsearch rv" id="hsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Parola, versetto o numero Strong</span></button>
-      </div>
       <div id="hj"></div>
-      <div class="hm-stats rv" id="hstats"></div>
-      <div class="hm-bento"><div id="hcont" class="rv"></div><div id="hword" class="rv"></div></div>
       <div class="hm-sh rv"><span class="heb">Cronologia</span><h2>Recenti</h2></div>
       <div id="hrecent" class="hm-stg"></div>
     </div></section>
@@ -2174,14 +2169,16 @@ const sheetMode=()=>isPhone()||isLand()||isTabP();
 /* ---------- boot ---------- */
 /* Storia chiede di tornare alla Home: vale una volta sola */
 function vaiHome(){try{const v=sessionStorage.getItem('bibbia:home');sessionStorage.removeItem('bibbia:home');return !!v;}catch(e){return false;}}
-/* Storia chiede di aprire l'elenco dei libri */
-function apriRichiesta(){try{if(sessionStorage.getItem('bibbia:apri')!=='books')return;sessionStorage.removeItem('bibbia:apri');}catch(e){return;}
+/* Storia chiede di aprire l'elenco dei libri o la ricerca */
+function apriRichiesta(){let v=null;try{v=sessionStorage.getItem('bibbia:apri');sessionStorage.removeItem('bibbia:apri');}catch(e){return;}
+  if(v==='search'){openSearch();return;}
+  if(v!=='books')return;
   if(S.home)hideHome();setNavView('books');openNav();}
 (async function boot(){
-  /* tablet e computer: se si apre sulla Home, la si mostra subito, senza passare dallo scheletro del capitolo */
+  /* se si apre sulla Home (su tablet e computer anche al primo avvio), la si mostra subito, senza passare dalla lettura */
   let subito=false;
-  try{subito=innerWidth>=761&&(!!sessionStorage.getItem('bibbia:home')||(!location.hash&&!sessionStorage.getItem('bibbia:lettura')));}catch(e){}
-  if(subito)document.body.classList.add('home-on');
+  try{subito=!!sessionStorage.getItem('bibbia:home')||(innerWidth>=761&&!location.hash&&!sessionStorage.getItem('bibbia:lettura'));}catch(e){}
+  if(subito){S.home=true;document.body.classList.add('home-on');}
   /* se il caricamento si ferma, la Home non deve restare vuota: un nuovo tentativo, poi il pulsante */
   let avviso=null;
   const fermo=()=>{
@@ -2198,14 +2195,18 @@ function apriRichiesta(){try{if(sessionStorage.getItem('bibbia:apri')!=='books')
     const hadHash=!!fromHash();const r=fromHash()||lastPos()||{bi:idIdx('JHN'),c:3,v:16};
     await go(r.bi,r.c,r.v,{noHash:!location.hash,quiet:true,keepHome:subito});const chiesta=vaiHome(),torna=daStoria(),vista=vistaLasciata();
     if(chiesta||(vista?vista.home:(!torna&&!hadHash)))showHome();else if(S.home)hideHome();
-    mostraArrivo();
-    if(vista&&!chiesta)riprendiPosizione(vista);
+    if(S.home)await window.homeGPronta;
+    /* la Home va portata alla sua altezza PRIMA di mostrarla: dopo si vedrebbe il salto */
+    let alta=vista&&vista.home?vista:null;
+    if(chiesta)try{const v=JSON.parse(sessionStorage.getItem('bibbia:vista'));if(v&&v.home&&v.top)alta=v;}catch(e){}
+    if(alta&&S.home){const el=$('#home');for(let n=0;n<10;n++){el.scrollTo({top:alta.top,behavior:'instant'});if(Math.abs(el.scrollTop-alta.top)<=2)break;await new Promise(r=>setTimeout(r,50));}}
+    apriRichiesta();mostraArrivo();
+    if(vista&&!vista.home&&!chiesta)riprendiPosizione(vista);
     clearTimeout(guardia);if(avviso)avviso.remove();try{sessionStorage.removeItem('bibbia:riprova');}catch(e){}
     if(!S.home&&(torna||!hadHash))riprendiPunto();
-    setTimeout(apriRichiesta,150);
     if(!sheetMode()&&S.v)renderInspector();
     /* ritorno da Storia con la pagina ripresa dalla memoria: si passa dalla home alla lettura */
-    const rientro=()=>{setTimeout(apriRichiesta,150);if(vaiHome()){daStoria();if(!S.home)showHome();return;}if(daStoria()&&S.home){hideHome();go(S.bi,S.c,S.v,{noHash:true,quiet:true}).then(riprendiPunto);}};
+    const rientro=()=>{if(vaiHome()){daStoria();if(!S.home)showHome();}else if(daStoria()&&S.home){hideHome();go(S.bi,S.c,S.v,{noHash:true,quiet:true}).then(riprendiPunto);}apriRichiesta();};
     window.addEventListener('pagereveal',rientro);window.addEventListener('pageshow',rientro);
     window.addEventListener('hashchange',()=>{if(S.ignoreHash){S.ignoreHash=false;return;}const r=fromHash();if(r)go(r.bi,r.c,r.v,{noHash:true,open:!!r.v});});
   }catch(e){mostraArrivo();$('#chapter').replaceChildren(h('div',{class:'loading',text:'Errore di caricamento: '+e.message}));clearTimeout(guardia);fermo();}
@@ -3587,61 +3588,22 @@ function localizeBooks(){if(!B.length)return;const nm=BK_NAMES[VERSIONS[curVi()]
 function abbrOf(bi){const b=B[bi],ab=BK_ABBR[VERSIONS[curVi()].lang];return (ab&&ab[b.id])||ABBR[b.id]||b.ab||b.n;}
 /* ---------- Home ---------- */
 /* Centra le lettere in base all'inchiostro (accenti e code compresi), non alle metriche del font */
-function inkWord(text,he,size){
-  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),el=document.createElementNS(NS,'text');
-  svg.setAttribute('viewBox','0 0 92 92');svg.setAttribute('class','hwink');el.setAttribute('lang',he?'he':'el');el.textContent=text;svg.append(el);
-  const fam=getComputedStyle(document.documentElement).getPropertyValue(he?'--hebrew':'--greek').trim();
-  const place=()=>{const g=document.createElement('canvas').getContext('2d');let fs=size,m;
-    const measure=()=>{g.font=fs+'px '+fam;m=g.measureText(text);return m.actualBoundingBoxLeft+m.actualBoundingBoxRight;};
-    const w=measure();if(w>68){fs=fs*68/w;measure();}
-    el.style.font=fs+'px '+fam;
-    el.setAttribute('x',46+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2);
-    el.setAttribute('y',46+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);};
-  place();if(document.fonts)document.fonts.load(size+'px '+fam,text).then(place,()=>{});
-  return svg;
-}
-/* Parola del giorno: [Strong, originale, traslitterazione, significato]. Una al giorno, alternando greco ed ebraico. */
-const WG=[['G0026','ἀγάπη','agapē','amore'],['G0225','ἀλήθεια','alētheia','verità'],['G0932','βασιλεία','basileia','regno'],['G5485','χάρις','charis','grazia'],['G4102','πίστις','pistis','fede, fiducia'],['G1680','ἐλπίς','elpis','speranza'],['G1515','εἰρήνη','eirēnē','pace'],['G3056','λόγος','logos','parola'],['G2222','ζωή','zōē','vita'],['G5457','φῶς','phōs','luce'],['G4151','πνεῦμα','pneuma','spirito, soffio'],['G1343','δικαιοσύνη','dikaiosynē','giustizia'],['G4991','σωτηρία','sōtēria','salvezza'],['G3341','μετάνοια','metanoia','conversione'],['G5479','χαρά','chara','gioia'],['G0040','ἅγιος','hagios','santo'],['G0746','ἀρχή','archē','principio'],['G0266','ἁμαρτία','hamartia','peccato'],['G0859','ἄφεσις','aphesis','perdono'],['G3875','παράκλητος','paraklētos','consolatore, avvocato'],['G1577','ἐκκλησία','ekklēsia','assemblea, chiesa'],['G4561','σάρξ','sarx','carne'],['G1785','ἐντολή','entolē','comandamento'],['G2588','καρδία','kardia','cuore'],['G5590','ψυχή','psychē','anima, vita'],['G1391','δόξα','doxa','gloria'],['G2842','κοινωνία','koinōnia','comunione'],['G1656','ἔλεος','eleos','misericordia'],['G4678','σοφία','sophia','sapienza'],['G0386','ἀνάστασις','anastasis','risurrezione']];
-const WH=[['H2617','חֶסֶד','chesed','amore fedele, bontà'],['H7965','שָׁלוֹם','shalom','pace, pienezza'],['H0539','אָמַן','aman','essere saldo, credere'],['H0571','אֱמֶת','emet','verità, fedeltà'],['H0157','אָהַב','ahav','amare'],['H7307','רוּחַ','ruach','spirito, vento'],['H1285','בְּרִית','berit','alleanza'],['H6944','קֹדֶשׁ','qodesh','santità'],['H6664','צֶדֶק','tsedeq','giustizia'],['H2451','חָכְמָה','chokmah','sapienza'],['H5315','נֶפֶשׁ','nefesh','anima, vita'],['H3820','לֵב','lev','cuore'],['H1697','דָּבָר','davar','parola, cosa'],['H8451','תּוֹרָה','torah','legge, insegnamento'],['H7225','רֵאשִׁית','reshit','principio'],['H1254','בָּרָא','bara','creare'],['H2580','חֵן','chen','grazia, favore'],['H8104','שָׁמַר','shamar','custodire'],['H3045','יָדַע','yada','conoscere'],['H3444','יְשׁוּעָה','yeshuah','salvezza'],['H2142','זָכַר','zakhar','ricordare'],['H8085','שָׁמַע','shama','ascoltare'],['H7355','רָחַם','racham','avere compassione'],['H2896','טוֹב','tov','buono'],['H8416','תְּהִלָּה','tehillah','lode'],['H3519','כָּבוֹד','kavod','gloria'],['H5769','עוֹלָם','olam','eternità'],['H1288','בָּרַךְ','barakh','benedire'],['H6918','קָדוֹשׁ','qadosh','santo'],['H0982','בָּטַח','batach','confidare']];
-const WOTD=[];WG.forEach((w,i)=>{WOTD.push(w);WOTD.push(WH[i]);});
-const WOTD_ANCHOR=Date.UTC(2026,10,27)/864e5; /* 27 novembre 2026 = ἀγάπη; poi una parola nuova ogni giorno */
 function dayNum(d=new Date()){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
-function wordOfDay(d){const n=WOTD.length;return WOTD[(((dayNum(d)-WOTD_ANCHOR)%n)+n)%n];}
 function homeDateText(){const s=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long'}).format(new Date());return s.charAt(0).toUpperCase()+s.slice(1);}
 let homeDay=null;
 function lockPortrait(on){try{const o=screen.orientation;if(!o||!o.lock)return;if(on)o.lock('portrait').catch(()=>{});else o.unlock();}catch(e){}}
 let hmIO=null,hmT=0,hmFired=false,hmBound=false;
-const HM_TOOLS=[
-  ['int','Interlineare','Ogni parola nell’originale, con glossa e analisi.','<path d="M4 7h16M4 12h16M4 17h10"/>'],
-  ['lex','Lessico','Numeri Strong, definizioni e occorrenze.','<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h5"/>'],
-  ['note','Note','Annota e conserva i tuoi versetti.','<path d="M5 20h4L19 10a2.1 2.1 0 0 0-3-3L6 17z"/>'],
-  ['ver','Versioni','Confronta le traduzioni, anche inglese e spagnolo.','<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'],
-  ['com','Commenti','Spunti e commenti sul versetto.','<path d="M4 5h16v11H9l-5 4z"/>']
-];
-function hmStats(){
-  const ch=B.reduce((t,b)=>t+b.v.length,0),vs=B.reduce((t,b)=>t+b.v.reduce((x,y)=>x+(+y||0),0),0),nv=Object.keys(VERSIONS).length;
-  const nvEl=$('#hm-nver');if(nvEl)nvEl.textContent=nv+' versioni';
-  $('#hstats').replaceChildren(...[[B.length,'Libri'],[ch,'Capitoli'],[vs,'Versetti'],[nv,'Versioni']].map(([n,l])=>
-    h('div',{class:'hm-st'},h('div',{class:'hm-n','data-v':n,text:'0'}),h('div',{class:'hm-l',text:l}))));
-}
-function hmCount(now){
-  $$('#hstats .hm-n').forEach(el=>{const to=+el.dataset.v,fmt=x=>Math.round(x).toLocaleString('it-IT');
-    if(now||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmt(to);return;}
-    const t0=performance.now(),D=1500;
-    const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step);};
-    requestAnimationFrame(step);});
-}
 function hmStart(){
   const home=$('#home');if(!home)return;
   const els=$$('#home .rv,#home .hm-stg');
   clearTimeout(hmT);if(hmIO)hmIO.disconnect();hmFired=false;
   home.classList.remove('hm-anim','hm-play');void home.offsetWidth;
-  const showAll=()=>{els.forEach(e=>e.classList.add('in'));hmCount(true);};
+  const showAll=()=>{els.forEach(e=>e.classList.add('in'));};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){showAll();return;}
   els.forEach(e=>{e.classList.remove('in');e.style.transitionDelay='';});
   home.classList.add('hm-anim','hm-play');
   hmIO=new IntersectionObserver(ents=>{hmFired=true;let k=0;
-    ents.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.style.transitionDelay=(k++*80)+'ms';t.classList.add('in');hmIO.unobserve(t);if(t.id==='hstats')hmCount();});},{root:home,threshold:.1});
+    ents.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.style.transitionDelay=(k++*80)+'ms';t.classList.add('in');hmIO.unobserve(t);});},{root:home,threshold:.1});
   els.forEach(e=>hmIO.observe(e));
   hmT=setTimeout(()=>{if(!hmFired)showAll();},1800);
   if(!hmBound){hmBound=true;
@@ -3728,36 +3690,9 @@ function renderPlans(){
 function renderHome(){
   homeDay=dayNum();lockPortrait(true);
   $('#hdate').textContent=homeDateText();$('#hgreet').textContent=greetText();requestAnimationFrame(fitGreet);
-  hmStats();
   renderPlans();
-  /* Continua a leggere */
-  const hadLast=!!lastPos(),last=lastPos()||{bi:idIdx('JHN'),c:1};
-  const cont=$('#hcont');cont.replaceChildren();
-  const ex=h('div',{class:'hcx'},h('div',{class:'skeleton skel-line long'}),h('div',{class:'skeleton skel-line mid'}));
-  getIt(B[last.bi].id).then(d=>{ex.textContent=plain((d.c[last.c-1]||[''])[0]);}).catch(()=>ex.replaceChildren());
-  const resume=()=>go(last.bi,last.c,null);
-  const tile=h('div',{class:'hbib','aria-hidden':'true'});
-  tile.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>';
-  const cta=h('button',{type:'button',class:'hresume','aria-label':(hadLast?'Riprendi la lettura: ':'Comincia: ')+B[last.bi].n+' '+last.c,on:{click:e=>{e.stopPropagation();resume();}}});
-  cta.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>'+(hadLast?'Riprendi la lettura':'Inizia a leggere')+'</span>';
-  cont.append(h('div',{class:'hcont hm-card',on:{click:resume}},h('div',{class:'hcrow'},tile,h('div',{class:'hcb'},h('div',{class:'heb',text:hadLast?'Continua a leggere':'Inizia a leggere'}),h('div',{class:'hct',text:B[last.bi].n+' '+last.c}),ex)),cta));
-  heroJ(last,hadLast);
-  /* Parola del giorno */
-  const w=wordOfDay(),he=w[0][0]==='H';
-  const arrow=h('span',{class:'hwgo','aria-hidden':'true'});arrow.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
-  const wl=(w[1].normalize('NFC').match(/\P{M}\p{M}*/gu)||[w[1]]),wShow=wl.length<=4?{t:w[1],fs:Math.min(he?40:36,Math.floor(72/(wl.length*.6)))}:{t:wl.slice(0,2).join(''),fs:he?40:36};
-  $('#hword').replaceChildren(h('button',{type:'button',class:'hword hm-card','aria-label':'Parola del giorno: '+w[2]+', '+w[3]+'. Apri il lessico',on:{click:()=>openStrong(w[0])}},
-    h('div',{class:'hcb'},h('div',{class:'heb',text:'Parola del giorno'}),h('div',{class:'hct',text:w[3]}),h('div',{class:'hwt'},h('i',{text:w[2]}),' · '+sdisp(w[0]))),
-    h('div',{class:'hwtile','aria-hidden':'true'},inkWord(wShow.t,he,wShow.fs))));
-  /* Strumenti di studio */
-  const openTool=async t=>{
-    if(t==='lex'){openStrong(w[0]);return;}
-    S.word=null;S.tab=t;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===t)));
-    /* su telefono la tendina si alza subito sul versetto 1 del capitolo, come per il Lessico */
-    await go(last.bi,last.c,1,{open:true,quiet:sheetMode()});
-    if(sheetMode())openSheet();};
-  $('#htools')&&$('#htools').replaceChildren(...HM_TOOLS.map(([t,n,d,p],i)=>{const ic=h('span',{class:'hm-ti','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';
-    return h('button',{type:'button',class:'hm-tool hm-card',style:'--i:'+i,on:{click:()=>openTool(t)}},ic,h('span',{class:'hm-tt',text:n}),h('span',{class:'hm-td',text:d}));}));
+  const last=lastPos()||{bi:idIdx('JHN'),c:1};
+  window.homeG&&window.homeG(last,!!lastPos());
   /* Recenti (escluso il capitolo gia' nella card Continua) */
   const rl=$('#hrecent');rl.replaceChildren();
   const rec=(store.recent||[]).filter(r=>idIdx(r.id)>=0&&!(idIdx(r.id)===last.bi&&r.c===last.c)).slice(0,3);
@@ -3805,25 +3740,6 @@ function homeTick(){const g=$('#hgreet');if(g&&g.textContent!==greetText()){g.te
 setInterval(homeTick,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)homeTick();});
 addEventListener('focus',homeTick);
-/* tablet e computer: pannello con il versetto raggiunto, capitoli del libro e accessi */
-function heroJ(last,hadLast){
-  if(window.homeG&&window.homeG(last,hadLast))return;
-  const b=B[last.bi],n=b.v.length,v=Math.max(1,(store.last&&store.last.id===b.id&&store.last.c===last.c&&store.last.v)||1);
-  const testo=h('p',{class:'hjv'});
-  getIt(b.id).then(d=>{testo.textContent=plain((d.c[last.c-1]||[])[v-1]||'');}).catch(()=>{testo.textContent=b.n+' '+last.c;});
-  const tile=(t,cls,fn)=>h('button',{type:'button',class:'hjt '+cls,text:t,on:{click:fn}});
-  const cerca=h('button',{type:'button',class:'hjq',text:'Parola, versetto o numero Strong',on:{click:openSearch}});
-  const grid=h('div',{class:'hjg'});
-  for(let i=1;i<=n;i++)grid.append(h('button',{type:'button',class:i===last.c?'on':'','aria-label':b.n+' '+i,'aria-current':i===last.c?'true':'false',text:String(i),on:{click:()=>go(last.bi,i,null)}}));
-  $('#hj').replaceChildren(
-    h('section',{class:'hjl'},h('div',{class:'hjk',text:b.n+' '+last.c+', versetto '+v+' · capitolo '+last.c+' di '+n}),testo,
-      h('button',{type:'button',class:'hjgo',text:hadLast?'Riprendi la lettura':'Inizia a leggere',on:{click:()=>go(last.bi,last.c,v>1?v:null)}})),
-    h('div',{class:'hjr'},cerca,h('section',{class:'hjbox'},h('h2',{text:'Capitoli di '+b.n}),grid),
-      h('div',{class:'hjts'},
-        tile('Storia','a',()=>{try{sessionStorage.setItem('bibbia:pill','0')}catch(e){}openStoria();}),
-        tile('Mappa','m',openMap),
-        tile('Piani','p',()=>setTimeout(openPlans)))));
-}
 /* ricorda il versetto in cima alla pagina mentre si legge */
 (function(){let t=0;const segna=()=>{clearTimeout(t);t=setTimeout(()=>{
   const l=store.last;if(!S.mosso||S.home||!l||!B[S.bi]||l.id!==B[S.bi].id||l.c!==S.c)return;
@@ -3839,8 +3755,7 @@ function bindExtra(){setTimeout(bindMobile,0);setTimeout(bindDiag,0);setTimeout(
   $('#tb-books').onclick=()=>{setNavView('books');openNav();};
   $('#tb-search').onclick=openSearch;
   $('#tb-sto').onclick=openStoria;$('#tb-map').onclick=openMap;$('#mapbtn').onclick=openMap;$('#stobtn').onclick=openStoria;$('#home-sto').onclick=openStoria;
-  $('#tb-home').onclick=showHome;$('#homebtn').onclick=showHome;$('.hbrand').onclick=showHome;
-  $('#hsearch').onclick=openSearch;
+  $('#tb-home').onclick=()=>{if(!S.home)showHome();};$('#homebtn').onclick=showHome;$('.hbrand').onclick=showHome;
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!THEMES.some(x=>x[0]===store.set.th))applySettings();});
   const rd=$('#reader'),pg=$('#prog');
   const updProg=()=>{const e=scrEl(),m=docMode()?e.scrollHeight-innerHeight:e.scrollHeight-e.clientHeight;pg.style.transform='scaleX('+(m>0?Math.min(1,e.scrollTop/m):0)+')';};
@@ -5234,7 +5149,8 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   body.sheet-open #reader .pager{padding-bottom:62vh}
 }
 </style>
-<script src="segpill.js?v=161"></script>
+<script src="segpill.js?v=173"></script>
+<script src="tabbar.js?v=179"></script>
 <style>
 .words .w,.lemma-row{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @media (pointer:coarse){.words .w .o{padding:4px 8px;margin:-4px -8px}}
@@ -5314,9 +5230,9 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   #home#home #hrecent .ex{font:400 17px/1.55 var(--serif);white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
-<script src="barre.js?v=161"></script>
-<script src="sfuma.js"></script>
-<script src="home-g.js?v=147"></script>
+<script src="barre.js?v=158"></script>
+<script src="sfuma.js?v=176"></script>
+<script src="home-g.js?v=179"></script>
 <style>
 /* Piani di lettura: si aprono dal pulsante nella barra, non stanno piu' nella Home */
 #plpop#plpop{width:min(380px,calc(100vw - 24px));padding:18px}

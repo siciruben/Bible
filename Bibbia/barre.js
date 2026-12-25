@@ -40,8 +40,7 @@ const arriva=()=>{let v=null;try{v=sessionStorage.getItem('bibbia:pill');session
  da=+v;mark();
  const b=sw.children[da];sw.classList.remove('sp-move');
  if(b&&b.offsetWidth){[['--px',b.offsetLeft],['--py',b.offsetTop],['--pw',b.offsetWidth],['--ph',b.offsetHeight]].forEach(([n,p])=>sw.style.setProperty(n,p+'px'));void sw.offsetWidth}
- const via=()=>{const R=document.documentElement;if(R.classList.contains('arrivo')||R.classList.contains('riprendo'))return requestAnimationFrame(via);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('sp-move');da=null;mark()}))};via()};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('sp-move');da=null;mark()}))};
 addEventListener('pageshow',arriva);
 if(!storia)new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:['class']});
 let c=`#psw{box-sizing:border-box;height:40px;pointer-events:auto;width:max-content;max-width:none!important}
