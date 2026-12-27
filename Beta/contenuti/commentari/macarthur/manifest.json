@@ -1,0 +1,532 @@
+{
+ "packages": [
+  {
+   "commentary": "macarthur",
+   "book": "GEN",
+   "file": "macarthur_GEN.zip",
+   "url": "packs/macarthur_GEN.zip",
+   "size": 80086,
+   "sha256": "c1bcb7280bbf09be813109d269cfee3814b24e1ade3ee0366abd9552fee909f8"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "EXO",
+   "file": "macarthur_EXO.zip",
+   "url": "packs/macarthur_EXO.zip",
+   "size": 59034,
+   "sha256": "45f511bd4a8f6a1a43cff94a01792d4553fd7936d4140a3e03b4f8540c2278c3"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "LEV",
+   "file": "macarthur_LEV.zip",
+   "url": "packs/macarthur_LEV.zip",
+   "size": 30112,
+   "sha256": "ae70e7d2e761fc552437f7fbf67c59528a0a703c2e1dc10165a9c9cc78295803"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "NUM",
+   "file": "macarthur_NUM.zip",
+   "url": "packs/macarthur_NUM.zip",
+   "size": 29116,
+   "sha256": "4d7732f26778d9e2b74469a2b7fafd52a9472e6b930ef70e63fb5fc02e0b10c7"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "DEU",
+   "file": "macarthur_DEU.zip",
+   "url": "packs/macarthur_DEU.zip",
+   "size": 55979,
+   "sha256": "5872564a0baab48436d8f9722384623278f38865634e6c393525dc554e5e56ac"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JOS",
+   "file": "macarthur_JOS.zip",
+   "url": "packs/macarthur_JOS.zip",
+   "size": 15882,
+   "sha256": "227dc52e883a60b9e6ad7089018ea868346f660dc9b15ca7095e612be1fc8172"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JDG",
+   "file": "macarthur_JDG.zip",
+   "url": "packs/macarthur_JDG.zip",
+   "size": 17901,
+   "sha256": "9730e07f37ed65687c64c38109e2173ba1931cf117c00557c82ab8cc823b15de"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "RUT",
+   "file": "macarthur_RUT.zip",
+   "url": "packs/macarthur_RUT.zip",
+   "size": 9577,
+   "sha256": "a3c5062111fd92e339c1bcfd6cdfc5b5d5b51d4ba92c1a446be796f22a62f8d1"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1SA",
+   "file": "macarthur_1SA.zip",
+   "url": "packs/macarthur_1SA.zip",
+   "size": 51427,
+   "sha256": "5e69d34b9b57582b95dd516b698f3790ddcadbc33a45408e99dd5cc9c9b8f38d"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2SA",
+   "file": "macarthur_2SA.zip",
+   "url": "packs/macarthur_2SA.zip",
+   "size": 43990,
+   "sha256": "f0c017587b555b1ba82fff28f3ea936c36f21c45d16d2154896b3cbe68cbf026"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1KI",
+   "file": "macarthur_1KI.zip",
+   "url": "packs/macarthur_1KI.zip",
+   "size": 41281,
+   "sha256": "1283d83b8c4824df5eaa214a51bc5d298d679bb1ef2b6ea44e0d04ea13e8d8e5"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2KI",
+   "file": "macarthur_2KI.zip",
+   "url": "packs/macarthur_2KI.zip",
+   "size": 54363,
+   "sha256": "077e06eec4e9ec782c34d1731ae9c997b2904d15530e260fa371aadc4c691add"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1CH",
+   "file": "macarthur_1CH.zip",
+   "url": "packs/macarthur_1CH.zip",
+   "size": 15479,
+   "sha256": "81f66a1d1aa11435ab268a80384c644075fb3bca931d07729f9acddb1bee3d94"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2CH",
+   "file": "macarthur_2CH.zip",
+   "url": "packs/macarthur_2CH.zip",
+   "size": 26274,
+   "sha256": "c0bac0f395e319367ea9c59eb14f4cc9cea6a6ca092ee1694b748c205d2c077f"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "EZR",
+   "file": "macarthur_EZR.zip",
+   "url": "packs/macarthur_EZR.zip",
+   "size": 14978,
+   "sha256": "ede043055a5e3563d214f06a9e92d46e5a298a8ad0cce5c244d72bba8f67943c"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "NEH",
+   "file": "macarthur_NEH.zip",
+   "url": "packs/macarthur_NEH.zip",
+   "size": 19595,
+   "sha256": "ca2e0325c44e363377b5972326c1a7e4874beb27ad7e446a7c645d216c8f0259"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "EST",
+   "file": "macarthur_EST.zip",
+   "url": "packs/macarthur_EST.zip",
+   "size": 7710,
+   "sha256": "ce19f136d51d0b7498e260c8412e3b5ed7043aa4b5a6862f6d03da5225727ec0"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JOB",
+   "file": "macarthur_JOB.zip",
+   "url": "packs/macarthur_JOB.zip",
+   "size": 34076,
+   "sha256": "f29981d28fcb4f448d84058e2d5ccbc2553c12ac98857ab10160ed8183a289a7"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "PSA",
+   "file": "macarthur_PSA.zip",
+   "url": "packs/macarthur_PSA.zip",
+   "size": 122642,
+   "sha256": "d3abbbd57ab17e469e08297f860c7c34d6f2a1260865c44685442cacc08f3c35"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "PRO",
+   "file": "macarthur_PRO.zip",
+   "url": "packs/macarthur_PRO.zip",
+   "size": 44051,
+   "sha256": "4db902323d487697839fd5dcd545b6636da9c6e0056d77f8b95f1e24b69bfa00"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ECC",
+   "file": "macarthur_ECC.zip",
+   "url": "packs/macarthur_ECC.zip",
+   "size": 10786,
+   "sha256": "b246e8cd146872e2c6b395b0d8be4c9913ee4c0c6c79d9566237304e75c54d25"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "SNG",
+   "file": "macarthur_SNG.zip",
+   "url": "packs/macarthur_SNG.zip",
+   "size": 5968,
+   "sha256": "2b4f1dae5667c8e666b1c7eb7d758e167e9c0b306cd7d924771d5bdd4e4d1355"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ISA",
+   "file": "macarthur_ISA.zip",
+   "url": "packs/macarthur_ISA.zip",
+   "size": 100548,
+   "sha256": "964f74c2105cb11feebf00b981b742ae78230b7a8ecb0b8d32dea67e8b4f6fba"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JER",
+   "file": "macarthur_JER.zip",
+   "url": "packs/macarthur_JER.zip",
+   "size": 42444,
+   "sha256": "3efecfffc1c4b08b461dc1471165dc67e78c788e4a198c446cd4d0d126be249b"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "LAM",
+   "file": "macarthur_LAM.zip",
+   "url": "packs/macarthur_LAM.zip",
+   "size": 5923,
+   "sha256": "41c6e5b83de44071a31e738b93b987e8aae61ba62f9385b7852b23f3705eb863"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "EZK",
+   "file": "macarthur_EZK.zip",
+   "url": "packs/macarthur_EZK.zip",
+   "size": 61567,
+   "sha256": "07ce8addc3af43e75d4ce472632637f49a90abd5f8a5713c5d37e781cdaed6f5"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "DAN",
+   "file": "macarthur_DAN.zip",
+   "url": "packs/macarthur_DAN.zip",
+   "size": 25368,
+   "sha256": "6b291e7d51a18ead0d8ea0981e32a1d571996fa72763510e4dc9bd7d3154a5da"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "HOS",
+   "file": "macarthur_HOS.zip",
+   "url": "packs/macarthur_HOS.zip",
+   "size": 11523,
+   "sha256": "a08f30874126993ea863e18b486c7ffb058907388d2a157784ccbfd8745def39"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JOL",
+   "file": "macarthur_JOL.zip",
+   "url": "packs/macarthur_JOL.zip",
+   "size": 7150,
+   "sha256": "6543106483c841c3e306132be0faa180b1cc9b70233c5b06a8ee70c18e0d6675"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "AMO",
+   "file": "macarthur_AMO.zip",
+   "url": "packs/macarthur_AMO.zip",
+   "size": 8436,
+   "sha256": "7adac829c85b144ba1e4fc803d614b97bd375b47a63fc4809b449e2f91d46796"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "OBA",
+   "file": "macarthur_OBA.zip",
+   "url": "packs/macarthur_OBA.zip",
+   "size": 2680,
+   "sha256": "012c293ff562cb1deed38c7d890f3f5ca3f37a5a8af62f94a8cf5623863bbb3c"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JON",
+   "file": "macarthur_JON.zip",
+   "url": "packs/macarthur_JON.zip",
+   "size": 4864,
+   "sha256": "c2db5167bc2bd4bc7edd1c50ccf676fd797776c69f886d84b0c1c3d1bcab926c"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "MIC",
+   "file": "macarthur_MIC.zip",
+   "url": "packs/macarthur_MIC.zip",
+   "size": 8227,
+   "sha256": "f230efa5d7d2e26bd602acaa46febf666d917afc99fb09054002d8bdd8188638"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "NAM",
+   "file": "macarthur_NAM.zip",
+   "url": "packs/macarthur_NAM.zip",
+   "size": 5839,
+   "sha256": "6e277501aac3017abe5d754c660b12ee2746ad3457b111d47d25faf044fc778f"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "HAB",
+   "file": "macarthur_HAB.zip",
+   "url": "packs/macarthur_HAB.zip",
+   "size": 8486,
+   "sha256": "155a06f370ca3670ac73046017e1dd03f11b8526d4301a32210a9c8beaf74f69"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ZEP",
+   "file": "macarthur_ZEP.zip",
+   "url": "packs/macarthur_ZEP.zip",
+   "size": 5385,
+   "sha256": "01d3d16335740f96ced795456be13e3642e59333e869ff15c0cf3522e3e3ec6b"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "HAG",
+   "file": "macarthur_HAG.zip",
+   "url": "packs/macarthur_HAG.zip",
+   "size": 5607,
+   "sha256": "f7da078626c2af83cddebbf8bd345770ca2b4a22bc5d19479c45f7c3da5040d7"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ZEC",
+   "file": "macarthur_ZEC.zip",
+   "url": "packs/macarthur_ZEC.zip",
+   "size": 30996,
+   "sha256": "a070237340c042fdf95cfbdd5ec7d6f329e29b11d5c31181964258efd7a2cd13"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "MAL",
+   "file": "macarthur_MAL.zip",
+   "url": "packs/macarthur_MAL.zip",
+   "size": 11960,
+   "sha256": "0744afd3ea69dcac8a0efff8318dadf10ce1bb94a163327e0df4fd95b653e731"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "MAT",
+   "file": "macarthur_MAT.zip",
+   "url": "packs/macarthur_MAT.zip",
+   "size": 80040,
+   "sha256": "1a8990410828f8e2bea380d3e5e8acd6e4acded336f690cc09f18bc5d97aa6af"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "MRK",
+   "file": "macarthur_MRK.zip",
+   "url": "packs/macarthur_MRK.zip",
+   "size": 80214,
+   "sha256": "f60a7733e1a00e60a934610c24b2e7151c67cf82c87e63a73891ba1b0821cfdf"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "LUK",
+   "file": "macarthur_LUK.zip",
+   "url": "packs/macarthur_LUK.zip",
+   "size": 77701,
+   "sha256": "82d341da15669cf7a309f3d8ed478cc1d2c3a6aa07b02e181f0e11f4ff2f5174"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JHN",
+   "file": "macarthur_JHN.zip",
+   "url": "packs/macarthur_JHN.zip",
+   "size": 99706,
+   "sha256": "2a78af00420b57a652582b1f56d1c17f01fe598bbb0756f954a8eb9177fb8b71"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ACT",
+   "file": "macarthur_ACT.zip",
+   "url": "packs/macarthur_ACT.zip",
+   "size": 73128,
+   "sha256": "79deb0f47b519ded491046590b2d821ee41d72a274354f08d904805c956689ab"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "ROM",
+   "file": "macarthur_ROM.zip",
+   "url": "packs/macarthur_ROM.zip",
+   "size": 69548,
+   "sha256": "5ed26113f31c5a1ed013b5c76d8d33d73554080124a6a5ba9cf59c14924099f6"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1CO",
+   "file": "macarthur_1CO.zip",
+   "url": "packs/macarthur_1CO.zip",
+   "size": 56607,
+   "sha256": "7b24deeb8017cea95807ac39fa504ad765cb67f32cbe70c6cac73a46a16aa756"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2CO",
+   "file": "macarthur_2CO.zip",
+   "url": "packs/macarthur_2CO.zip",
+   "size": 46805,
+   "sha256": "6ed753436399d750f2e7b1140b6f0817f2c4319c79002fab33165a22036c61a4"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "GAL",
+   "file": "macarthur_GAL.zip",
+   "url": "packs/macarthur_GAL.zip",
+   "size": 27425,
+   "sha256": "9244599db5958a5ea92e6c2992a5cfad8bb8178317cd3f84c2147414ee74c904"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "EPH",
+   "file": "macarthur_EPH.zip",
+   "url": "packs/macarthur_EPH.zip",
+   "size": 29460,
+   "sha256": "01f7cebbaf809611fc24ec4304325aef041104712a864aa9b0af474cc458b1ca"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "PHP",
+   "file": "macarthur_PHP.zip",
+   "url": "packs/macarthur_PHP.zip",
+   "size": 21886,
+   "sha256": "b688fa81cc5c13c72555e41841a29db26f21acf974f5ba7e0f300fca6ddad66c"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "COL",
+   "file": "macarthur_COL.zip",
+   "url": "packs/macarthur_COL.zip",
+   "size": 18488,
+   "sha256": "60406f03cfdca7c2fc0482d96c4cdbd9fe5684ecd86ad7a26833768ed13a3ee9"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1TH",
+   "file": "macarthur_1TH.zip",
+   "url": "packs/macarthur_1TH.zip",
+   "size": 16847,
+   "sha256": "3fcb7b7918c4aa8aea49c09fc58466ae75fd24702e98f333711fb06dd027880b"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2TH",
+   "file": "macarthur_2TH.zip",
+   "url": "packs/macarthur_2TH.zip",
+   "size": 8933,
+   "sha256": "729420ff5e5505f2852eaf360b8f49d20f1544044d1051b943abd3344de1522c"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1TI",
+   "file": "macarthur_1TI.zip",
+   "url": "packs/macarthur_1TI.zip",
+   "size": 30609,
+   "sha256": "c8a6d863bc2f2cc0d2969f1b4ddd7b32b41ba4f99be78c10563e33ee619073a8"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2TI",
+   "file": "macarthur_2TI.zip",
+   "url": "packs/macarthur_2TI.zip",
+   "size": 17640,
+   "sha256": "f7cc8c45136c088a64875f931867c7847c8d1414e247e968dcbd30d838f90354"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "TIT",
+   "file": "macarthur_TIT.zip",
+   "url": "packs/macarthur_TIT.zip",
+   "size": 9756,
+   "sha256": "2bb109a1d8a76fa68c71a6009bc9a708606ed0f44fa5196e8c573663729e466b"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "PHM",
+   "file": "macarthur_PHM.zip",
+   "url": "packs/macarthur_PHM.zip",
+   "size": 3490,
+   "sha256": "4a1daa9deaf016db90af6cd265c5d181ac3cecc38d7fa8e6692fa51db4a42713"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "HEB",
+   "file": "macarthur_HEB.zip",
+   "url": "packs/macarthur_HEB.zip",
+   "size": 51849,
+   "sha256": "760d0d1e2970a09afd803b14ab1e9d8bf11f3a0d6187d3f49e0be9a2a68356bc"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JAS",
+   "file": "macarthur_JAS.zip",
+   "url": "packs/macarthur_JAS.zip",
+   "size": 21677,
+   "sha256": "90db56bdd867163b47c10bb822f618f1dbe1acfa62a7c2678924b0885af28b22"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1PE",
+   "file": "macarthur_1PE.zip",
+   "url": "packs/macarthur_1PE.zip",
+   "size": 25425,
+   "sha256": "4895d09cd9fa16dbe37e111ff5524318d8c76a4ac8c83f026bfd8528be8ef2b5"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2PE",
+   "file": "macarthur_2PE.zip",
+   "url": "packs/macarthur_2PE.zip",
+   "size": 21079,
+   "sha256": "34c082e319771b252b187aede8a09204a6485a241869307de647ba77457eae23"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "1JN",
+   "file": "macarthur_1JN.zip",
+   "url": "packs/macarthur_1JN.zip",
+   "size": 22837,
+   "sha256": "7f0babfbf1bcded7f4bd12f301d5e7bdc5a417bf1386f0eb365a32fac82af1c5"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "2JN",
+   "file": "macarthur_2JN.zip",
+   "url": "packs/macarthur_2JN.zip",
+   "size": 2907,
+   "sha256": "f3b11a51645322715704973e4b66b716889111a1f94d4ae90f14171d894335b0"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "3JN",
+   "file": "macarthur_3JN.zip",
+   "url": "packs/macarthur_3JN.zip",
+   "size": 3615,
+   "sha256": "b00e234dd68d0ced67286a4c9b2dc2a7e856595a1892c11f072b7393699c8232"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "JUD",
+   "file": "macarthur_JUD.zip",
+   "url": "packs/macarthur_JUD.zip",
+   "size": 10037,
+   "sha256": "7e2c4ccf775af52df947d34fbf639969d81a06b125bcc6ab9c2539a91b409ffa"
+  },
+  {
+   "commentary": "macarthur",
+   "book": "REV",
+   "file": "macarthur_REV.zip",
+   "url": "packs/macarthur_REV.zip",
+   "size": 58765,
+   "sha256": "952536eb1943df4f4c6f259e024e479911fdf4b112d08f39a0deaab9c1a75e2e"
+  }
+ ]
+}

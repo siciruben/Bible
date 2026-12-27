@@ -1,0 +1,12 @@
+Padri apostolici in JSON - per uso personale.
+
+indice.json            elenco delle opere e dei file
+opere/                 traduzione Città Nuova, un file per opera
+altre-traduzioni/      Didaché e Filippesi nella traduzione dei PDF singoli
+
+Struttura di un'opera: titolo, autore, data, saluto, capitoli[ n, titolo, versetti[ n, testo ] ].
+Campi facoltativi nei capitoli: "numero_interno" (numerazione secondaria del Pastore di Erma), "sezione".
+
+Il testo viene dalla lettura OCR della scansione (campo "testo_da"): può restare qualche refuso,
+soprattutto in Didaché, 2 Clemente e Papia, che non hanno un PDF digitale con la stessa traduzione.
+Introduzioni e note a piè di pagina non sono incluse.

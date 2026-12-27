@@ -1,0 +1,505 @@
+{
+  "id": "didache",
+  "titolo": "Didaché (Dottrina dei dodici apostoli)",
+  "autore": "Anonimo",
+  "data": "70-120 ca.",
+  "raccolta": null,
+  "lingua": "it",
+  "traduzione": "Città Nuova, I Padri Apostolici, a cura di A. Quacquarelli",
+  "testo_da": "OCR della scansione Città Nuova",
+  "saluto": null,
+  "capitoli": [
+    {
+      "n": 1,
+      "titolo": "La via della vita e della morte",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Due sono le vie, una della vita e una della morte; la differenza tra le due vie è molta."
+        },
+        {
+          "n": 2,
+          "testo": "La via della vita è questa: I, amerai Dio che ti ha creato; II, ama il prossimo tuo come te stesso; non fare ad altri tutte le cose che non vuoi avvengano per te."
+        },
+        {
+          "n": 3,
+          "testo": "L'insegnamento che deriva da tali parole è questo: benedite coloro che vi maledicono e pregate per i vostri nemici, digiunate per i vostri persecutori. Quale il merito, se amate quelli che vi amano. Anche i pagani non fanno lo stesso. Amate quelli che vi odiano e non avrete nemici."
+        },
+        {
+          "n": 4,
+          "testo": "Allontana le passioni della carne e della materia. Se qualcuno ti dà uno schiaffo sulla guancia destra, offrigli anche l’altra e sarai perfetto. Se qualcuno ti costringe (a fare) un miglio, fanne con lui due; se uno ti toglie il mantello dagli anche la tunica. Se qualcuno ti prende una cosa tua, non chiederla: non lo potrai."
+        },
+        {
+          "n": 5,
+          "testo": "A chi ti chiede dà, e non richiedere; a tutti il Padre vuole che siano dati i suoi beni. Beato chi dona secondo il comandamento: egli non è punibile. Guai a chi riceve; se riceve avendone necessità è senza colpa; se riceve non avendone necessità renderà conto perché ha ricevuto e a che fine. Posto in prigione sarà interrogato su ciò che ha fatto e non sarà liberato sino a quando non avrà restituito l’ultimo quadrante."
+        },
+        {
+          "n": 6,
+          "testo": "Altre cose a tal riguardo sono state dette: « Suda la tua elemosina nelle tue mani, in modo che tu non conosca a chi la dai »"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titolo": "I mali che rovinano l’uomo",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Secondo precetto della dottrina."
+        },
+        {
+          "n": 2,
+          "testo": "Non uccidere, non commettere adulterio, non corrompere i ragazzi, non fornicare, non rubare, non fare magie, non fare veneficii, non uccidere il bambino con l’aborto, non lo sopprimere appena nato, non desiderare i beni del tuo prossimo -."
+        },
+        {
+          "n": 3,
+          "testo": "Non essere spergiuro, non essere falso testimone, non essere maldicente, non essere vendicatore."
+        },
+        {
+          "n": 4,
+          "testo": "Non essere doppio nel pensiero e nella parola; la doppiezza della parola è laccio di morte."
+        },
+        {
+          "n": 5,
+          "testo": "Il tuo discorso non sarà menzognero né vuoto, ma memore dell’azione"
+        },
+        {
+          "n": 6,
+          "testo": "Non sarai avaro, né rapinatore, né ipocrita, né malizioso, né insolente. Non ordirai il male contro il tuo prossimo."
+        },
+        {
+          "n": 7,
+          "testo": "Non odierai nessuno; ma correggerai gli uni e pregherai per gli altri e li amerai più della tua anima."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titolo": "Fuggire il vizio",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Figlio mio, fuggi da ogni male e da ogni cosa simile ad esso."
+        },
+        {
+          "n": 2,
+          "testo": "Non essere irascibile, perché l'ira porta all'uccisione, né geloso, né litigioso, né violento; da tutte queste cose nascono gli omicidi."
+        },
+        {
+          "n": 3,
+          "testo": "Figlio mio, non essere passionale, perché la passione porta alla fornicazione, né osceno nel parlare, né di sguardo procace; da tutte queste cose sorgono gli adulteri."
+        },
+        {
+          "n": 4,
+          "testo": "Figlio mio, non essere augure, poiché (l’augure) porta all'idolatria, né incantatore, né astrologo, né superstizioso, né volere udire e vedere tali cose; da tutte queste scaturisce l’idolatria."
+        },
+        {
+          "n": 5,
+          "testo": "Figlio mio, non essere bugiardo, poiché la bugia porta al furto, né avido di denaro, né vanaglorioso; da tutte queste cose nascono le ladronerie."
+        },
+        {
+          "n": 6,
+          "testo": "Figlio mio, non essere borbottatore, poiché <la mormorazione> conduce alla bestemmia, né arrogante, né malevolo; da tutte queste cose nascono le bestemmie."
+        },
+        {
+          "n": 7,
+          "testo": "Sii mansueto, poiché i mansueti erediteranno la terra."
+        },
+        {
+          "n": 8,
+          "testo": "Sii magnanimo, misericordioso, semplice, tranquillo, buono, temendo in tutto le parole <del Signore> che hai ascoltate"
+        },
+        {
+          "n": 9,
+          "testo": "Non esaltarti e non essere baldanzoso nell'anima. Non sarà la tua anima legata ai superbi, ma ti rivolgerai ai giusti e agli umili."
+        },
+        {
+          "n": 10,
+          "testo": "Accetta come un bene le cose che ti accadono, sapendo che nulla avviene senza Dio."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titolo": "Osservare i precetti del Signore",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Figlio mio, ricordati di giorno e di notte di chi predica la parola di Dio e onoralo come il Signore; dove, infatti, è annunziata la maestà ivi è il Signore."
+        },
+        {
+          "n": 2,
+          "testo": "Ricercherai ogni giorno i volti dei fedeli per modellarti ai loro discorsi."
+        },
+        {
+          "n": 3,
+          "testo": "Non operare la disunione, metti pace tra coloro che litigano. Giudica con giustizia e non guardare alla persona nel correggere le colpe."
+        },
+        {
+          "n": 4,
+          "testo": "Non tentennare se sarà o non sarà."
+        },
+        {
+          "n": 5,
+          "testo": "Non essere come chi allarga le mani nel prendere e le stringe nel dare."
+        },
+        {
+          "n": 6,
+          "testo": "Se tu guadagni con le tue mani, <ne> darai ad espiazione dei tuoi peccati."
+        },
+        {
+          "n": 7,
+          "testo": "Non esitare nel dare e né dare mormorando; conoscerai chi è il buono rimuneratore della tua ricompensa."
+        },
+        {
+          "n": 8,
+          "testo": "Non allontanare chi ha bisogno, condividi ogni cosa con tuo fratello e non dire che sono cose tue. Se siete comuni in ciò che non muore, quanto più nelle cose che finiscono."
+        },
+        {
+          "n": 9,
+          "testo": "Non alzare la mano su tuo figlio o su tua figlia, ma dalla fanciullezza li educherai nel timore di Dio."
+        },
+        {
+          "n": 10,
+          "testo": "Non comandare con durezza al tuo servo o alla tua domestica, che sperano nello stesso Dio perché temano il Signore che è sugli uni e sugli altri. Egli non viene a chiamare secondo la persona, ma quelli che lo spirito ha preparato."
+        },
+        {
+          "n": 11,
+          "testo": "Voi servi siate sottomessi ai vostri padroni come all'immagine di Dio nel rispetto e nel timore."
+        },
+        {
+          "n": 12,
+          "testo": "Odierai ogni ipocrisia e ogni cosa che non è gradita al Signore."
+        },
+        {
+          "n": 13,
+          "testo": "Non trascurerai i comandamenti del Signore, ma osserverai quelli ricevuti senza nulla aggiungere o togliere."
+        },
+        {
+          "n": 14,
+          "testo": "Nella chiesa confesserai i tuoi peccati e non andare alla preghiera con cattiva disposizione. Questa è la via della vita."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titolo": "La via della morte",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "La via della morte è questa. Anzitutto è cattiva e piena di maledizione: omicidi, adulteri, passioni, fornicazioni, latrocinii, idolatria, magie, incantesimi, rapine, false testimonianze, ipocrisie, doppiezza di cuore, inganno, superbia, malizia, arroganza, avarizia, turpiloquio, gelosia, insolenza, fasto, ostentazione, arditezza."
+        },
+        {
+          "n": 2,
+          "testo": "Persecutori dei buoni, odiatori della verità, amanti della menzogna, ignari del premio della giustizia, non aderenti al bene né al retto giudizio, non vigilanti del bene ma del male. Da loro è lontana la calma e la pazienza; sono amanti delle cose vane, avidi della ricompensa, spietati col povero, intolleranti con chi è oppresso, non riconoscenti verso chi li ha creati; uccisori dei figli, distruttori della creatura di Dio, incuranti del bisognoso, oppressori del tribolato, difensori dei ricchi, giudici ingiusti dei poveri, peccatori in tutto. Lontano, o figli, da tutti questi."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titolo": "Il giogo del Signore",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Vedi che qualcuno non ti distolga dalla via della dottrina, perché ti insegnerebbe fuori di Dio."
+        },
+        {
+          "n": 2,
+          "testo": "Se potrai portare tutto il giogo del Signore, sarai perfetto; se non ti è possibile, fa’ quello che puoi."
+        },
+        {
+          "n": 3,
+          "testo": "Per il cibo, tollera quello che puoi; astieniti assolutamente da ciò che è sacrificato agli idoli, il culto degli dèi morti."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "titolo": "Il battesimo",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Circa il battesimo, così battezzate: dopo ogni premessa, nell'acqua viva battezzate nel nome del Padre, del Figlio e dello Spirito Santo."
+        },
+        {
+          "n": 2,
+          "testo": "Se non hai acqua viva, battezza in altra acqua; se non puoi nella fredda, nella calda."
+        },
+        {
+          "n": 3,
+          "testo": "Se non avessi né l'una né l’altra, versa per tre volte sul capo l’acqua nel nome del Padre, del Figlio e dello Spirito Santo."
+        },
+        {
+          "n": 4,
+          "testo": "Prima del battesimo, osservino il digiuno il battezzante e il battezzando e gli altri se possono. Ordina che il battezzando digiuni uno o due giorni prima."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "titolo": null,
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "I vostri digiuni non capitino con quelli degli ipocriti. Essi digiunano nel secondo e quinto giorno della settimana; voi, invece, digiunerete nel quarto e alla parasceve."
+        },
+        {
+          "n": 2,
+          "testo": "Non pregate come gli ipocriti, ma come ordinò il Signore nel suo vangelo. Pregate così: « Padre nostro che sei nel cielo sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo anche in terra. Dacci oggi il nostro pane quotidiano e rimetti a noi il nostro debito come anche noi lo rimettiamo ai nostri debitori e non ci indurre in tentazione ma liberaci dal male perché tua è la potenza e la gloria nei secoli ». Così pregherete tre volte al giorno."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "titolo": null,
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Per l’eucarestia ringraziate così:"
+        },
+        {
+          "n": 2,
+          "testo": "Prima sul calice: « Ti ringraziamo, o Padre nostro, per la santa vite di David tuo servo che a noi rivelasti per mezzo di Gesù tuo figlio. A te la gloria nei secoli »."
+        },
+        {
+          "n": 3,
+          "testo": "Per il pane spezzato: « Ti ringraziamo, Padre nostro, per la vita e la conoscenza che a noi rivelasti per mezzo di Gesù tuo figlio. A te la gloria nei secoli."
+        },
+        {
+          "n": 4,
+          "testo": "Come questo pane spezzato era sparso sui colli e raccolto divenne una cosa sola così la tua Chiesa si raccolga dai confini della terra nel tuo regno poiché tua è la gloria e la potenza per Gesù Cristo nei secoli »."
+        },
+        {
+          "n": 5,
+          "testo": "Nessuno mangi né beva della vostra eucarestia, tranne i battezzati nel nome del Signore. Per questo il Signore disse: non date le cose sante ai cani"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "titolo": "Ringraziamento",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Dopo esservi saziati ringraziate così:"
+        },
+        {
+          "n": 2,
+          "testo": "« Ti rendiamo grazie, o Padre santo, per il tuo santo nome che hai fatto abitare nei nostri cuori per la conoscenza, la fede e l'immortalità che rivelasti a noi per mezzo di Gesù tuo figlio. A te la gloria nei secoli."
+        },
+        {
+          "n": 3,
+          "testo": "Tu, Signore onnipotente, hai creato ogni cosa per il tuo nome e hai dato agli uomini a piacere cibo e bevanda perché ti rendano grazie e a noi donasti un cibo spirituale una bevanda e una vita eterna per mezzo di tuo figlio."
+        },
+        {
+          "n": 4,
+          "testo": "Prima di tutto ti ringraziamo perché sei potente; a te la gloria nei secoli »."
+        },
+        {
+          "n": 5,
+          "testo": "Ricordati, Signore, della tua Chiesa, liberala da ogni male rendila perfetta nel tuo amore e santificata raccoglila dai quattro venti nel tuo regno che ad essa preparasti perché tua è la potenza e la gloria nei secoli."
+        },
+        {
+          "n": 6,
+          "testo": "Venga la grazia e passi questo mondo. Osanna al Dio di David. Chi è fedele venga chi non lo è si converta Maran athà. Amen."
+        },
+        {
+          "n": 7,
+          "testo": "Ai profeti lasciate che rendano grazie come vogliono."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "titolo": "Accogliere i vari apostoli e profeti",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Se qualcuno venendo tra voi insegnerà tutto quanto detto prima, ricevetelo."
+        },
+        {
+          "n": 2,
+          "testo": "Ma se distorto insegnasse un’altra dottrina per distruggere, non ascoltatelo; se, invece, (insegna) per stabilire la giustizia e la conoscenza del Signore, accoglietelo come il Signore."
+        },
+        {
+          "n": 3,
+          "testo": "Per gli apostoli e i profeti, secondo il principio del vangelo, fate cosi."
+        },
+        {
+          "n": 4,
+          "testo": "Ogni apostolo che giunge da voi accoglietelo come il Signore."
+        },
+        {
+          "n": 5,
+          "testo": "Egli non rimarrà che un giorno solo; se vi fosse bisogno anche un altro. Se rimane per tre giorni è un falso profeta."
+        },
+        {
+          "n": 6,
+          "testo": "Congedandosi l'apostolo non prenda nulla se non il pane, sin dove si fermerà; se chiede denaro è un falso profeta."
+        },
+        {
+          "n": 7,
+          "testo": "Non mettete a prova né giudicate anche il profeta che parla in tutto nello spirito; ogni peccato viene perdonato, questo peccato, invece, no."
+        },
+        {
+          "n": 8,
+          "testo": "Non è profeta ognuno che parli nello spirito, ma se ha i modi del Signore; da questi modi sarà riconosciuto il falso e il vero profeta."
+        },
+        {
+          "n": 9,
+          "testo": "Ogni profeta che imbandisce nello spirito una tavola, non ne mangia se non è un falso profeta."
+        },
+        {
+          "n": 10,
+          "testo": "Ogni profeta che insegna la verità, se non fa quello che insegna, è un falso profeta."
+        },
+        {
+          "n": 11,
+          "testo": "Ogni profeta provato e veritiero, che agisce per il mistero terreno della Chiesa, non insegnando di fare quanto egli stesso fa, non sarà giudicato da voi; egli ha da Dio il giudizio. Infatti, così fecero anche gli antichi profeti."
+        },
+        {
+          "n": 12,
+          "testo": "Se qualcuno dirà nello spirito: dammi il denaro o altre cose, non ascoltatelo; se dirà di dare ad altri che sono bisognosi, nessuno lo giudichi."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "titolo": "Il cristiano abbia un mestiere",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Chiunque venga nel nome del Signore sia ricevuto; poi valutandolo lo conoscerete, avrete giudizio per la destra e la sinistra."
+        },
+        {
+          "n": 2,
+          "testo": "Se chi è venuto è di passaggio, aiutatelo quanto potete; non rimarrà da voi se non due o tre giorni, se necessario."
+        },
+        {
+          "n": 3,
+          "testo": "Se vuole fermarsi da voi, avendo un mestiere, lavori e mangi."
+        },
+        {
+          "n": 4,
+          "testo": "Se non ha un mestiere provvedete secondo il vostro giudizio, perché un cristiano non viva tra voi ozioso."
+        },
+        {
+          "n": 5,
+          "testo": "Se non vuole così è un mercante di Cristo. Guardatevi da costoro."
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "titolo": "Il nutrimento ai profeti e ai dottori",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Ogni vero profeta che vuole fermarsi da voi abbia il suo nutrimento."
+        },
+        {
+          "n": 2,
+          "testo": "Cosi il vero maestro merita anch'egli come l’operaio il suo nutrimento."
+        },
+        {
+          "n": 3,
+          "testo": "Ogni primizia dei prodotti del torchio e del. l’aia, dei buoi e delle pecore che raccogli darai ai profeti. Essi sono i vostri sommi sacerdoti."
+        },
+        {
+          "n": 4,
+          "testo": "Se non avete il profeta date ai poveri."
+        },
+        {
+          "n": 5,
+          "testo": "Se fai il pane, darai la primizia secondo il precetto."
+        },
+        {
+          "n": 6,
+          "testo": "Cosi aprendo un recipiente di vino o di olio, darai la primizia ai profeti."
+        },
+        {
+          "n": 7,
+          "testo": "La primizia del denaro, del vestiario e di ogni bene, come ti parrà opportuno, darai secondo il comandamento."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "titolo": "In pace col prossimo",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Riuniti nel giorno del Signore, spezzate il pane e rendete grazie quando avete confessato i vostri peccati, perché sia puro il vostro sacrificio."
+        },
+        {
+          "n": 2,
+          "testo": "Chi è in lite con il suo amico, non si unisca a voi, prima che non si siano riappacificati per modo che non sia profanato il vostro sacrificio."
+        },
+        {
+          "n": 3,
+          "testo": "Questa è la parola detta dal Signore: « in ogni luogo e tempo mi si offra un sacrificio puro, poiché io sono un gran re, dice il Signore, e il mio nome è mirabile tra le genti »"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "titolo": "Vescovi e diaconi",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Eleggetevi, dunque, vescovi e diaconi degni del Signore, uomini mansueti non desiderosi di denaro, veritieri e provati. Essi esercitano per voi anche il ministero dei profeti e dei dottori."
+        },
+        {
+          "n": 2,
+          "testo": "Non disprezzateli; con i profeti e i dottori sono quelli tra voi che vengono onorati."
+        },
+        {
+          "n": 3,
+          "testo": "Correggetevi l'un l’altro non nellira, ma nella pace, come leggete nel vangelo, e a chi manca contro l’altro nessuno parli né venga da voi ascoltato sino a quando non abbia mostrato il suo pentimento."
+        },
+        {
+          "n": 4,
+          "testo": "Fate le vostre preghiere, elemosine e tutte le vostre azioni così come leggete nel vangelo di nostro Signore."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "titolo": "La fine del mondo",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Sorvegliate la vostra vita. Le vostre lampade non si spengano, e non si sciolgano i vostri fianchi, ma siate pronti. Non sapete l'ora in cui nostro Signore viene 4."
+        },
+        {
+          "n": 2,
+          "testo": "Riunitevi spesso cercando ciò che conviene alle vostre anime; non vi gioverà tutto il tempo della vostra fede, se non sarete perfetti in ultimo."
+        },
+        {
+          "n": 3,
+          "testo": "Negli ultimi giorni aumenteranno i falsi profeti e i corruttori, le pecore si cambieranno in lupi e l’amore si muterà in odio."
+        },
+        {
+          "n": 4,
+          "testo": "Crescendo l’iniquità, gli uni odieranno gli altri, si perseguiteranno e si tradiranno. Allora comparirà il seduttore del mondo come figlio di Dio e farà segni e prodigi. La terra sarà nelle sue mani, e farà cose scellerate che mai avvennero dal principio del mondo."
+        },
+        {
+          "n": 5,
+          "testo": "Allora il genere umano perverrà al fuoco della prova, si scandalizzeranno molti e periranno. Quelli, invece, che perseverano nella fede saranno salvati dalla maledizione di lui."
+        },
+        {
+          "n": 6,
+          "testo": "E allora appariranno i segni della verità; prima il segno dello squarcio nel cielo, poi il segno del suono della tromba, in terzo luogo la risurrezione dei morti."
+        },
+        {
+          "n": 7,
+          "testo": "Non di tutti, ma secondo quanto fu detto: « Verrà il Signore e tutti i santi con lui »."
+        },
+        {
+          "n": 8,
+          "testo": "Allora il mondo vedrà il Signore che viene sopra le nubi del cielo"
+        }
+      ]
+    }
+  ]
+}

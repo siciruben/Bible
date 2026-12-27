@@ -12,9 +12,43 @@ const sw=document.createElement('nav');sw.id='psw';
 const up=storia?'../':'';
 sw.className='mseg';
 const cur=()=>storia?2:(document.body.classList.contains('home-on')?0:1);
+/* uscendo dalla libreria dei Padri la bolla entra dal lato destro dell'isola (quello della sua icona) e scorre
+   sulla voce scelta; fuori dall'isola non si vede. Si segna qui, prima che il tocco chiuda la libreria */
+let lib=false;
+const calma=matchMedia('(prefers-reduced-motion:reduce)');
+document.addEventListener('click',e=>{lib=false;
+ if(!e.target.closest||calma.matches)return;
+ if(document.body.classList.contains('pa-aperto'))lib=!!e.target.closest('#psw>button');
+ else if(e.target.closest('#padribtn'))esci()},true);
+const posto=(b,x,w)=>({transform:`translate(${x}px,${b.offsetTop}px)`,width:w+'px',height:b.offsetHeight+'px'});
+const moto={duration:420,easing:'cubic-bezier(.3,.8,.25,1)',pseudoElement:'::before'};
+let uscita=null;
+/* al contrario: aprendo la libreria la bolla scorre dalla voce attiva verso destra, fino a uscire dall'isola.
+   La classe «esce» la tiene visibile finche' si muove (poi la libreria la nasconde) */
+function esci(){const b=sw.querySelector(':scope>.on');if(!b||!b.offsetWidth||!sw.animate)return;
+ ferma();sw.classList.add('esce');
+ const a=uscita=sw.animate([posto(b,b.offsetLeft,b.offsetWidth),posto(b,sw.clientWidth,b.offsetWidth)],{...moto,fill:'forwards'});
+ a.onfinish=()=>{if(uscita===a)ferma()}}
+function ferma(){sw.classList.remove('esce');if(uscita)uscita.cancel();uscita=null}
+function vola(i){const b=sw.children[i];if(!b||!b.offsetWidth||!sw.animate)return null;
+ ferma();
+ /* la pillola e' gia' al suo posto finale: si muove solo l'animazione */
+ sw.classList.remove('sp-move');
+ [['--px',b.offsetLeft],['--py',b.offsetTop],['--pw',b.offsetWidth],['--ph',b.offsetHeight]].forEach(([n,p])=>sw.style.setProperty(n,p+'px'));
+ void sw.offsetWidth;sw.classList.add('sp-move');
+ return sw.animate([posto(b,sw.clientWidth,b.offsetWidth),posto(b,b.offsetLeft,b.offsetWidth)],{...moto,fill:'backwards'})}
 [['Home',up+'index.html'],['Bibbia',up+'index.html'],['Storia',up+'storia/index.html'],['Mappa',up+'mappa/index.html']].forEach(([t,h],i)=>{
  const x=document.createElement('button');x.type='button';x.textContent=t;
  x.onclick=()=>{
+  const daLib=lib;lib=false;let attesa=0;
+  if(daLib){
+   /* Home e Bibbia sono in questa pagina, la Mappa non ha la barra: la bolla vola qui.
+      La Storia ha la stessa barra: vola appena si apre */
+   if(i===2&&!storia){try{sessionStorage.setItem('bibbia:pill-lib','1')}catch(e){}}
+   else{da=i;mark();const a=vola(i);
+    if(i<2&&a)a.onfinish=a.oncancel=()=>{da=null;mark()};
+    if(i===3&&a)attesa=420}
+  }
   /* stesso pulsante della sezione aperta: si ricomincia da capo */
   if(i===cur()){
    if(storia){window.daCapoStoria=true;try{sessionStorage.removeItem('storia:dove')}catch(e){}location.replace(location.pathname)}
@@ -30,12 +64,15 @@ const cur=()=>storia?2:(document.body.classList.contains('home-on')?0:1);
   if(storia&&i===0)try{sessionStorage.setItem('bibbia:home','1')}catch(e){}
   /* come sul telefono: la pagina della Bibbia e' ancora in memoria, si torna li' senza ricaricarla */
   if(storia&&i<2&&daBibbia()){history.back();return}
-  setTimeout(()=>vaiA(h),0)};
+  setTimeout(()=>vaiA(h),attesa)};
  sw.append(x)});
 let da=null;
 const mark=()=>[...sw.children].forEach((y,i)=>{const on=i===(da??cur());y.classList.toggle('on',on);on?y.setAttribute('aria-current','page'):y.removeAttribute('aria-current')});
 /* arrivo da un'altra pagina: la pillola parte dalla voce di prima e scorre su quella attuale */
-const arriva=()=>{let v=null;try{v=sessionStorage.getItem('bibbia:pill');sessionStorage.removeItem('bibbia:pill')}catch(e){}
+const arriva=()=>{let v=null,l=null;try{v=sessionStorage.getItem('bibbia:pill');sessionStorage.removeItem('bibbia:pill');
+  if(storia){l=sessionStorage.getItem('bibbia:pill-lib');sessionStorage.removeItem('bibbia:pill-lib')}}catch(e){}
+ da=null;
+ if(l){mark();requestAnimationFrame(()=>requestAnimationFrame(()=>vola(cur())));return}
  if(v===null){mark();return}
  da=+v;mark();
  const b=sw.children[da];sw.classList.remove('sp-move');
@@ -43,7 +80,8 @@ const arriva=()=>{let v=null;try{v=sessionStorage.getItem('bibbia:pill');session
  requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('sp-move');da=null;mark()}))};
 addEventListener('pageshow',arriva);
 if(!storia)new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:['class']});
-let c=`#psw{box-sizing:border-box;height:40px;pointer-events:auto;width:max-content;max-width:none!important}
+let c=`body.pa-aperto #psw#psw.esce::before{opacity:.17!important}
+#psw{overflow:hidden;box-sizing:border-box;height:40px;pointer-events:auto;width:max-content;max-width:none!important}
 #psw#psw>button{width:clamp(68px,9vw,82px);flex:none;height:32px;min-height:0;padding:0;font:600 13.5px var(--ui);cursor:pointer}`;
 const isle='0 0 0 1px rgba(0,0,0,.04),0 6px 22px rgba(0,0,0,.07)';
 if(!storia){

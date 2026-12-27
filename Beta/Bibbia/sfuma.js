@@ -18,7 +18,8 @@ const velo=document.createElement('div');velo.id='sfuma';velo.setAttribute('aria
 const scorre=e=>/auto|scroll/.test(getComputedStyle(e).overflowY);
 function aggiorna(){
  const barra=document.querySelector(storia?'header':'#bar');
- const aree=storia?[document.querySelector('main')]:['reader','home'].map(id=>document.getElementById(id));
+ const riq=document.getElementById('scorre');
+ const aree=storia?[riq&&scorre(riq)?riq:document.querySelector('main')]:['reader','home'].map(id=>document.getElementById(id));
  let sotto=null,n=0;
  for(const a of aree){
   if(!a||!a.offsetWidth)continue;

@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/* app salvata su iPhone con la barretta Home: la distanza della barra dal fondo e' fissa (34-14+6).
+   All'avvio iOS a volte dice che il margine e' zero, e la barra partiva 20 punti piu' in basso finche' non si toccava. */
+@media (max-width:760px) and (orientation:portrait){html.ios-casa #tabbar#tabbar{bottom:26px}}
+</style>
+<script>try{if(/iPhone/.test(navigator.userAgent)&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&Math.max(screen.width,screen.height)>=812)document.documentElement.classList.add('ios-casa')}catch(e){}</script>
 <title>Bibbia</title>
 <meta name="theme-color" id="tc" content="#f7f7f8">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
@@ -2162,7 +2168,10 @@ const S={bi:0,c:1,v:null,tab:'int',word:null,navView:'books',tok:0,loaded:null};
 let lexItalianMode=false;
 /* aperta dentro Storia solo per cercare: non tocca cronologia ne' punto di lettura */
 const soloCerca=location.hash==='#cerca'&&window.parent!==window;
-if(soloCerca){const s=document.createElement('style');s.textContent='body>:not(#smodal){visibility:hidden!important}';document.head.append(s);}
+if(soloCerca){const s=document.createElement('style');s.textContent='body>:not(#smodal){visibility:hidden!important}'
+  /* la stessa pagina nascosta serve a Storia anche per la tendina dei Libri: si vede solo quella, Storia resta dietro */
+  +'html.solo-libri,html.solo-libri body{background:transparent!important}html.solo-libri #nav#nav,html.solo-libri #scrim#scrim.on{visibility:visible!important}html.solo-libri #smodal{display:none!important}';document.head.append(s);
+  window.apriLibri=()=>{window.soloLibri=true;document.documentElement.classList.add('solo-libri');setNavView('books');setBarB();void $('#nav').offsetHeight;openNav();};}
 const body=document.body;
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
 /* telefono in verticale, lettura: il capitolo scorre con la pagina intera (la selezione nativa di iOS funziona bene solo cosi') */
@@ -2185,7 +2194,10 @@ function apriRichiesta(){if(soloCerca)return;let v=null;try{v=sessionStorage.get
   if(v==='search'){openSearch();return;}
   if(v&&v.startsWith('strong:')){openStrong(v.slice(7));return;}
   if(v!=='books')return;
-  if(S.home)hideHome();setNavView('books');openNav();}
+  if(S.home)hideHome();setNavView('books');
+  /* subito, mentre la pagina compare, il movimento si perdeva nel caricamento e la tendina saltava su */
+  const parti=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openNav,120)));
+  if(document.readyState==='complete')parti();else addEventListener('load',parti,{once:true});}
 (async function boot(){
   /* se si apre sulla Home (su tablet e computer anche al primo avvio), la si mostra subito, senza passare dalla lettura */
   let subito=false;
@@ -2426,14 +2438,15 @@ function buildSaved(list){
 }
 const verseStr=t=>{if(t==null)return '';if(typeof t==='string')return t;if(Array.isArray(t))return t.map(verseStr).join(' ');if(typeof t==='object'){const x=t.text??t.t??t.content??t.verse;return x!=null?verseStr(x):'';}return String(t);};
 const plain=t=>verseStr(t).replace(/[\u0001\u0002]/g,'').replace(/\n/g,' ');
-function setBarB(){const b=$('#bar');if(!b)return;const r=b.getBoundingClientRect(),st=document.documentElement.style;if(r.height>0)st.setProperty('--barb',Math.round(r.bottom)+'px');else st.removeProperty('--barb');}
+function setBarB(){const b=$('#bar');if(!b)return;if(window.soloLibri){document.documentElement.style.removeProperty('--barb');return;}const r=b.getBoundingClientRect(),st=document.documentElement.style;if(r.height>0)st.setProperty('--barb',Math.round(r.bottom)+'px');else st.removeProperty('--barb');}
 function syncNavFlags(){document.body.classList.toggle('saved-open',document.body.classList.contains('nav-open')&&S.navView==='saved');}
 function openNav(){setBarB();document.body.classList.add('nav-open');setTimeout(syncNavFlags,0);$('#nav').classList.add('open');$('#scrim').classList.add('on');S.scrimFor='nav';}
-function closeNav(){document.body.classList.remove('nav-open','saved-open');$('#nav').classList.remove('open');if(S.scrimFor==='nav'){$('#scrim').classList.remove('on');}}
+function closeNav(){document.body.classList.remove('nav-open','saved-open');$('#nav').classList.remove('open');if(S.scrimFor==='nav'){$('#scrim').classList.remove('on');}
+  if(window.soloLibri){window.soloLibri=false;if(parent.chiudiLibri)parent.chiudiLibri();}}
 
 /* ---------- chapter rendering ---------- */
 async function go(bi,c,v,opt={}){
-  if(soloCerca&&opt.open){parent.apriDaCerca('#'+B[bi].id.toLowerCase()+'-'+c+(v?'-'+v:''));return;}
+  if(soloCerca&&(opt.open||window.soloLibri)){parent.apriDaCerca('#'+B[bi].id.toLowerCase()+'-'+c+(v?'-'+v:''));return;}
   if(!opt.keepHome)hideHome();const tok=++S.tok;S.mosso=false;
   /* salto a un versetto (ricerca, salvati, elenco versetti): il versetto lampeggia e poi l'evidenziazione sparisce */
   const flashV=(v&&!opt.quiet)?v:0;
@@ -2789,14 +2802,17 @@ async function comJson(n){
 async function comAuthors(){
   if(comList)return comList;
   const j=await comJson('catalog.json');
-  comList=j.commentaries.map(x=>({id:x.id,n:x.id==='john-gill'?'John G. Lake':x.name}));
-  if(!comList.length)throw new Error('vuota');return comList;
+  const l=j.commentaries.map(x=>({id:x.id,n:x.id==='john-gill'?'John G. Lake':x.name}));
+  /* note di MacArthur: cartella a parte, compare solo se c'è */
+  try{if((await comJson('macarthur/manifest.json')).packages.length)l.unshift({id:'macarthur',n:'John MacArthur'});}catch(e){}
+  if(!l.length)throw new Error('vuota');return comList=l;
 }
 const comLibri=new Map();
 function comLibro(cid,bid){
   const k=cid+'.'+bid;if(comLibri.has(k))return comLibri.get(k);
   const p=(async()=>{
-    comMan??=comJson('manifest.json').catch(e=>{comMan=null;throw e;});
+    comMan??=Promise.all([comJson('manifest.json'),comJson('macarthur/manifest.json').catch(()=>({packages:[]}))])
+      .then(([a,b])=>({packages:[...a.packages,...b.packages.map(q=>({...q,url:'macarthur/'+q.url}))]})).catch(e=>{comMan=null;throw e;});
     const x=(await comMan).packages.find(q=>q.commentary===cid&&q.book===bid);
     if(!x)return {};
     const url=new URL(COM_BASE+x.url,location.href).href,key=url+'?h='+x.sha256,c=await comCassa();
@@ -2859,16 +2875,18 @@ async function paneComments(){
     list.replaceChildren(...hit.map(e=>card(e,an,au)));
   };
   const card=(e,an,au)=>{
+    /* riferimenti toccabili (xref.js) */
+    const conRif=t=>window.xref?xref(t,B.findIndex(b=>b.id===id),c):t;
     const key=au+'.'+id+'.'+c+'.'+e.a+'-'+e.b,ex=comExcerpt(e.t);
     const body=h('div',{class:'verse-quote'},skelLines()),more=ex.more?h('button',{type:'button',class:'btn cmore'}):null;
     const rng=e.a===e.b?'':' · vv. '+e.a+'–'+e.b;
     const paint=async()=>{
       const full=ex.more&&!!S.comOpen[key],src=full?e.t:ex.x,tr=comOn();
       if(more){more.textContent=full?'Riduci':'Leggi tutto';more.onclick=()=>{S.comOpen[key]=!S.comOpen[key];paint();};}
-      const orig=(note)=>{body.replaceChildren(h('div',{class:'ctext vorig',style:'border:0;margin:0;padding:0',text:src}));if(note)body.append(h('div',{class:'hint',text:note}));};
+      const orig=(note)=>{body.replaceChildren(h('div',{class:'ctext vorig',style:'border:0;margin:0;padding:0'},conRif(src)));if(note)body.append(h('div',{class:'hint',text:note}));};
       if(!tr){orig('Testo in inglese: tocca «Traduci» in alto per tradurlo.');return;}
       body.replaceChildren(skelLines());
-      try{const t=await comTr(src);if(!alive()||(ex.more&&!!S.comOpen[key])!==full||tr!==comOn())return;body.replaceChildren(h('div',{class:'vtr ctext',text:t}),h('div',{class:'hint',text:'Traduzione automatica dall’inglese: può contenere errori.'}));}
+      try{const t=await comTr(src);if(!alive()||(ex.more&&!!S.comOpen[key])!==full||tr!==comOn())return;body.replaceChildren(h('div',{class:'vtr ctext'},conRif(t)),h('div',{class:'hint',text:'Traduzione automatica dall’inglese: può contenere errori.'}));}
       catch(err){if(alive()){orig();body.append(trAvviso(paint));}}
     };
     paint();
@@ -3509,7 +3527,7 @@ async function loadText(onprog){
   return textLoading;
 }
 function openSearch(){document.body.classList.add('search-open');$('#smodal').classList.add('on');$('#scrim').classList.add('on');S.scrimFor='search';const q=$('#q');q.focus({preventScroll:true});q.select();runSearch();}
-function closeSearch(){$('#q').blur();if(soloCerca&&window.parent.chiudiCerca)parent.chiudiCerca();document.body.classList.remove('search-open');$('#smodal').classList.remove('on');if(S.scrimFor==='search')$('#scrim').classList.remove('on');}
+function closeSearch(){$('#q').blur();if(soloCerca&&window.parent.chiudiCerca&&document.body.classList.contains('search-open'))parent.chiudiCerca();document.body.classList.remove('search-open');$('#smodal').classList.remove('on');if(S.scrimFor==='search')$('#scrim').classList.remove('on');}
 let sTimer,sScope='text',sSeq=0;
 /* computer (mouse e finestra larga): cercando dalla home, il passo si apre nella home; altrove come sempre */
 const PC_Q='(min-width:761px) and (hover:hover) and (pointer:fine)';
@@ -3893,18 +3911,20 @@ function bindMobile(){
    Rimedio noto: far ricalcolare il viewport alternando display su un elemento a tutta altezza. */
 function bindHeal(){
   const stand=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  let maxVH=innerHeight,busy=false;
+  let maxVH=innerHeight,busy=false,tastiera=false;
+  /* il rimedio serve solo dopo la tastiera: all'apertura o tornando da un'altra pagina faceva solo un lampo bianco */
+  document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,textarea,[contenteditable]'))tastiera=true;});
   addEventListener('resize',()=>{maxVH=Math.max(maxVH,innerHeight);});
   const veil=document.createElement('div');
   veil.style.cssText='position:fixed;inset:0;z-index:998;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .14s ease-out';
   document.body.append(veil);
-  function stuck(){return stand()&&isPhone()&&!document.body.classList.contains('kb')&&(maxVH-innerHeight>4||screen.height-innerHeight>4);}
+  function stuck(){return stand()&&isPhone()&&!document.body.classList.contains('kb')&&!document.body.classList.contains('nav-open')&&(maxVH-innerHeight>4||screen.height-innerHeight>4);}
   function heal(){
-    if(busy||!stuck())return;const sl=getSelection();if(sl&&!sl.isCollapsed)return;busy=true;
+    if(busy||!tastiera||!stuck())return;const sl=getSelection();if(sl&&!sl.isCollapsed)return;busy=true;
     const app=$('#app'),se=scrEl(),st=se?se.scrollTop:0;
     veil.style.opacity='1';
     setTimeout(()=>{app.style.display='none';void app.offsetHeight;app.style.display='';if(se)se.scrollTop=st;
-      setTimeout(()=>{veil.style.opacity='0';busy=false;},120);},150);
+      setTimeout(()=>{veil.style.opacity='0';busy=false;tastiera=false;},120);},150);
   }
   const later=ms=>setTimeout(heal,ms);
   document.addEventListener('focusout',()=>later(220));
@@ -3973,7 +3993,7 @@ function bindDiag(){
 /* Preferenze: scarica tutto cio' che l'app salva (temi, evidenziazioni, note, segnalibri, impostazioni, recenti) e ricaricalo da file. */
 (function(){
   const ex=document.getElementById('bkexp'),im=document.getElementById('bkimp'),fi=document.getElementById('bkfile'),hint=document.getElementById('bkhint');if(!ex)return;
-  const KEYS=['hl','nt','ntm','notes','bm','set','recent','last'];
+  const KEYS=['hl','nt','ntm','notes','bm','set','recent','last','padri','padripos'];
   const say=t=>{hint.textContent=t;};
   const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
   ex.onclick=async()=>{
@@ -5223,7 +5243,7 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
 }
 </style>
 <script src="segpill.js?v=187"></script>
-<script src="tabbar.js?v=192"></script>
+<script src="tabbar.js?v=203"></script>
 <style>
 .words .w,.lemma-row{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @media (pointer:coarse){.words .w .o{padding:4px 8px;margin:-4px -8px}}
@@ -5303,8 +5323,8 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   #home#home #hrecent .ex{font:400 17px/1.55 var(--serif);white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
-<script src="barre.js?v=159"></script>
-<script src="sfuma.js?v=195"></script>
+<script src="barre.js?v=163"></script>
+<script src="sfuma.js?v=203"></script>
 <script src="home-g.js?v=187"></script>
 <style>
 /* Piani di lettura: si aprono dal pulsante nella barra, non stanno piu' nella Home */
@@ -5367,5 +5387,7 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   html:has(body.nav-open) #sfuma,html:has(body.search-open) #sfuma,html:has(body.pop-open) #sfuma,html:has(#insp.open.tall) #sfuma{display:none}
 }
 </style>
+<script src="padri.js?v=228" defer></script>
+<script src="xref.js?v=230" defer></script>
 </body>
 </html>

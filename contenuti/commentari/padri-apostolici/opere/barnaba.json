@@ -1,0 +1,891 @@
+{
+  "id": "barnaba",
+  "titolo": "Lettera di Barnaba",
+  "autore": "Pseudo-Barnaba",
+  "data": "70-135 ca.",
+  "raccolta": null,
+  "lingua": "it",
+  "traduzione": "Città Nuova, I Padri Apostolici, a cura di A. Quacquarelli",
+  "testo_da": "OCR della scansione Città Nuova, corretto con Lettera_Barnaba.pdf",
+  "saluto": "",
+  "capitoli": [
+    {
+      "n": 1,
+      "titolo": "Il saluto",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Figli e figlie, nel nome del Signore che ci ha amati, vi saluto nella pace."
+        },
+        {
+          "n": 2,
+          "testo": "Grandi e ricchi sono i decreti di Dio su di voi. Al di sopra di ogni cosa mi rallegro immensamente per le vostre anime beate e gloriose. Riceveste la grazia del dono spirituale che si è così radicata"
+        },
+        {
+          "n": 3,
+          "testo": "Perciò di più mi rallegro nella speranza di essere salvato perché vedo veramente che lo spirito della sorgente abbondante si è diffuso su di voi. Mi ha veramente colpito la vostra visita da me desiderata."
+        },
+        {
+          "n": 4,
+          "testo": "Sono convinto e persuaso intimamente di ciò perché ho parlato molto con voi. Il Signore ha camminato con me nella via della giustizia e mi sento spinto anch’io a questo, ad amarvi, cioè, più della mia stessa anima. Una grande fede e amore abitano in voi nella speranza della vita."
+        },
+        {
+          "n": 5,
+          "testo": "Considerando, dunque, che se mi preoccupo di parteciparvi ciò che ho ricevuto avrò ricompensa per il ministero prestato, a siffatti spiriti, mi sono premurato di mandarvi una breve lettera perché voi oltre la fede possiate avere una precisa conoscenza."
+        },
+        {
+          "n": 6,
+          "testo": "Tre sono i precetti del Signore: speranza di vita, inizio e fine della nostra fede; giustizia, inizio e fine del giudizio; carità, testimonianza di gioia e di letizia delle opere fatte nella giustizia."
+        },
+        {
+          "n": 7,
+          "testo": "Il Signore mediante i profeti ha fatto conoscere le cose passate e le presenti facendoci assaporare le future. Noi, vedendo che si realizzano una ad una le cose, come egli aveva detto, dobbiamo progredire nel suo timore nella forma più generosa e più elevata."
+        },
+        {
+          "n": 8,
+          "testo": "Non come un maestro, ma come uno di voi, vi spiegherò poche cose per le quali potrete rallegrarvi nelle attuali circostanze."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titolo": "I sacrifici giudaici",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Mentre i giorni sono duri e chi esercita il potere è attivo, noi dobbiamo per il nostro vantaggio cercare i decreti del Signore."
+        },
+        {
+          "n": 2,
+          "testo": "Il timore e la pazienza sono i difensori della nostra fede, la magnanimità e la continenza sono i nostri alleati."
+        },
+        {
+          "n": 3,
+          "testo": "Rimanendo santamente presso il Signore tali cose, si rallegrano la sapienza, l’intelligenza, la scienza e la conoscenza."
+        },
+        {
+          "n": 4,
+          "testo": "Mediante tutti i profeti il Signore ci ha dimostrato che non ha bisogno né di sacrifici, né di olocausti, né di offerte. Non disse:"
+        },
+        {
+          "n": 5,
+          "testo": "«A che la quantità dei vostri sacrifici? Sono pieno di olocausti e non voglio grasso di agnelli né sangue di tori e di capri e non venite davanti ai miei occhi. Chi ha chiesto ciò dalle vostre mani? Non accostatevi a calpestare il mio atrio. Se mi portate la semola, è inutile. L’incenso è per me un orrore e non sopporto le vostre neomenie e i vostre sabati». 2."
+        },
+        {
+          "n": 6,
+          "testo": "Dunque, ha rifiutato queste cose, perché la nuova legge di nostro Signore Gesù Cristo, che è senza il giogo della necessità, non avesse un sacrificio fatto per l’uomo."
+        },
+        {
+          "n": 7,
+          "testo": "Dice ancora loro il Signore: «Non io prescrissi ai vostri padri quando uscirono dalla terra d’Egitto di portarmi olocausti e sacrifici."
+        },
+        {
+          "n": 8,
+          "testo": "Questo, invece, comandai loro: Nessuno di voi nel suo cuore serbi rancore contro il prossimo ed ami il falso giuramento»."
+        },
+        {
+          "n": 9,
+          "testo": "Dobbiamo comprendere, se non siamo sciocchi, il disegno della bontà del Padre nostro perché ci parla. Vuole che noi cerchiamo il modo di avvicinarci a lui, senza cadere egualmente nell'errore di quelli."
+        },
+        {
+          "n": 10,
+          "testo": "A noi, dunque, dice cosi: «Il sacrificio al Signore è un cuore contrito, profumo di soave odore per il Signore è il cuore che glorifica chi l’ha creato». Dunque, fratelli, dobbiamo avere cura della nostra salvezza, perché il maligno, introducendo in noi l'errore, non ci scagli lontano dalla nostra vita."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titolo": "Il digiuno",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Di nuovo sull’argomento dice loro: «Perché digiunate per me, — dice il Signore — se oggi si sente nel grido la vostra voce? non è questo il digiuno che ho scelto — dice il Signore, né che l’uomo umili la mia anima."
+        },
+        {
+          "n": 2,
+          "testo": "Neanche se piegaste il vostro collo come un cerchio e vi vestiste di sacco e vi distendeste sopra la cenere, non è questo che chiamerete digiuno gradito»."
+        },
+        {
+          "n": 3,
+          "testo": "A noi dice: «Ecco il digiuno che ho scelto, dice il Signore: sciogli ogni nodo di iniquità, sciogli i lacci di contratti forzati, rimetti in libertà gli oppressi e straccia ogni patto ingiusto. Spezza il tuo pane agli affamati e se vedi l’ignudo, coprilo; accogli nella tua casa i senza tetto e se vedi un povero non guardarlo dall’alto, e non allontanarti dai parenti del tuo sangue."
+        },
+        {
+          "n": 4,
+          "testo": "Allora la tua luce spunterà come l’aurora, le tue vesti subito risplenderanno, camminerà la giustizia davanti a te e ti circonderà la gloria di Dio»."
+        },
+        {
+          "n": 5,
+          "testo": "Allora griderai e Dio ti ascolterà e mentre tu parli ti dirà: «Eccomi, se tu allontani ogni cospirazione, le mani alzate (per la testimonianza), la parola di mormorazione, dai col cuore il pane all’affamato e hai misericordia di un’anima affranta»."
+        },
+        {
+          "n": 6,
+          "testo": "Prevedendo questo, o fratelli, (Egli misericordioso ci ha manifestato tutte le cose (CHIÙ in anticipo, perché il popolo che egli preparò nel suo diletto credesse con sincerità e noi non ci infrangessimo come proseliti contro la loro legge."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titolo": null,
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Bisogna che consideriamo con attenzione gli avvenimenti presenti e cerchiamo ciò che può salvarci. Fuggiamo decisamente ogni opera di iniquità per non esserne travolti. Odiamo l’errore del presente per essere amati nel futuro."
+        },
+        {
+          "n": 2,
+          "testo": "Non diamo alla nostra anima la libertà di correre con i peccatori e gli scellerati, per non diventare simili a loro."
+        },
+        {
+          "n": 3,
+          "testo": "E’ vicino il grande scandalo di cui sta scritto secondo Enoch: «Per questo il Signore ha abbreviato i tempi e i giorni affinché ill: il suo prediletto si affrettasse a giungere all’eredità». TO"
+        },
+        {
+          "n": 4,
+          "testo": "Cosi dice anche il profeta: «Dieci regni domineranno sulla terra e dopo di essi sorgerà un piccolo re che umilierà tre dei re in una volta»."
+        },
+        {
+          "n": 5,
+          "testo": "Del pari sull’argomento dice Daniele: «Vidi la quarta bestia, feroce e forte, più terribile di tutte le bestie del mare e come da essa spuntare dieci corna e da queste un piccolo corno rampollo che con un solo colpo abbatté tre corna grandi»."
+        },
+        {
+          "n": 6,
+          "testo": "Dovete comprendere. Inoltre vi chiedo questo come se fossi uno di voi, amandovi particolarmente tutti più della mia anima, (vi chiedo) di badare a voi stessi e di non somigliare a certi che accumulano le colpe dicendo che l'alleanza nostra è nostra."
+        },
+        {
+          "n": 7,
+          "testo": "E’ nostra; ma essi (i giudei) perdettero completamente l’alleanza ricevuta da Mosè. Dice infatti la Scrittura: «E Mosè stette sul monte digiunando per quaranta giorni e quaranta notti e ricevette l'alleanza dal Signore, cioè le tavole di pietra scritte col dito della mano del Signore»."
+        },
+        {
+          "n": 8,
+          "testo": "Ma quando essi ritornarono agli idoli, la perdettero. Il Signore dice così: «Mosè, Mosè, scendi presto, poiché il tuo popolo che hai condotto fuori dalla terra d'Egitto ha prevaricato»."
+        },
+        {
+          "n": 9,
+          "testo": "Mosè comprese e gettò via dalle sue mani le due tavole; la loro alleanza si spezzò affinché quella dell'amato Gesù fosse incisa nel nostro cuore, con la speranza della fede in lui. Volendo dirvi molte cose, non come maestro, ma come si conviene a chi ama, di non tralasciare nulla di ciò che possediamo, mi affrettai a scrivere come un vostro rifiuto. Stiamo attenti in questi ultimi giorni. Nulla ci gioverà tutto il tempo della vita e della nostra fede se ora, nel momento duro e nell'imminenza degli scandali, non resistiamo come si addice ai figli di Dio."
+        },
+        {
+          "n": 10,
+          "testo": "Perché il diavolo non penetri di nascosto, fuggiamo ogni vanità e detestiamo definitivamente le opere della via cattiva. Non isolatevi ripiegandovi in voi stessi come se già foste giustificati; invece, riunitevi per ricercare l'interesse comune."
+        },
+        {
+          "n": 11,
+          "testo": "Infatti dice la Scrittura: «Guai a coloro che si credono intelligenti e saggi ai loro occhi». Diveniamo spirituali, diveniamo un tempio compiuto per Dio. Per quanto è in noi curiamo il timore di Dio e lottiamo per osservare i suoi comandamenti, per gioire nei suoi giudizi."
+        },
+        {
+          "n": 12,
+          "testo": "Il Signore giudicherà il mondo senza preferenze. Ciascuno riceverà nella misura che avrà operato. Se è stato buono, la giustizia camminerà davanti a sé; se fu cattivo, davanti a sé ci sarà il compenso della sua malvagità."
+        },
+        {
+          "n": 13,
+          "testo": "Non facciamo che, restando tranquilli come chiamati, ci addormentiamo sui nostri peccati e il principe del male impadronendosi di noi ci allontani dal regno del Signore."
+        },
+        {
+          "n": 14,
+          "testo": "Considerate anche questo, fratelli miei: quando vedete che, dopo tanti segni e miracoli avvenuti in Israele, (i giudei) sono stati così abbandonati, stiamo attenti che giammai come è scritto siamo trovati «molti chiamati ma pochi eletti»."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titolo": "NI La Nuova Alleanza",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Per questo il Signore sopportò di dare la sua carne alla distruzione perché fossimo santificati con la remissione dei peccati, vale a dire con la effusione del suo sangue."
+        },
+        {
+          "n": 2,
+          "testo": "E per Israele e per noi la Scrittura dice così: «Fu colpito per le nostre iniquità e fu straziato per i nostri peccati e dalla sua lividura fummo guariti; come pecora fu condotto al macello e come agnello muto davanti al tosatore»."
+        },
+        {
+          "n": 3,
+          "testo": "Bisogna ringraziare il Signore che ci ha fatto conoscere il passato, ci ha resi edotti del presente e siamo capaci di intuire il futuro."
+        },
+        {
+          "n": 4,
+          "testo": "Dice la Scrittura: «Non ingiustamente si tendono le reti agli uccelli». Ciò significa che giustamente perirà l'uomo che, avendo conosciuto la via della giustizia, prende invece la via delle tenebre."
+        },
+        {
+          "n": 5,
+          "testo": "Ancora questo, fratelli miei: se il Signore volle patire per la nostra anima, perché, egli che è il Signore di tutto il mondo al quale Dio dopo la creazione del mondo disse: ill «Facciamo l'uomo a nostra immagine e somiglianza» - perché tollerò di patire per mano dell'uomo? Imparate."
+        },
+        {
+          "n": 6,
+          "testo": "I profeti che da lui hanno ricevuto la grazia profeteranno per lui. Egli per abolire la morte e per provare la risurrezione dei morti. doveva incarnarsi e soffri."
+        },
+        {
+          "n": 7,
+          "testo": "Per compiere la promessa fatta ai padri, prepararsi un popolo nuovo e dimostrare, stando sulla terra, che egli stesso operando la risurrezione giudicherà."
+        },
+        {
+          "n": 8,
+          "testo": "Poi, insegnando e compiendo grandi miracoli e portenti, predicò in Israele che amò immensamente."
+        },
+        {
+          "n": 9,
+          "testo": "Quando scelse i suoi apostoli a dover propagandare il vangelo, li scelse tra quelli che erano più gravati di ogni peccato per dimostrare che «non era venuto a chiamare i giusti, ma i peccatori». 2. Allora manifestò di essere il Figlio di Dio."
+        },
+        {
+          "n": 10,
+          "testo": "Se non fosse venuto nella carne, come gli uomini si sarebbero salvati nel vederlo, se non sono capaci di guardare il sole, destinato a scomparire, opera delle Sue mani, e fissare gli occhi nei suoi raggi?"
+        },
+        {
+          "n": 11,
+          "testo": "Dunque, per questo il Figlio di Dio si incarnò, per il colmo dei peccati di coloro che avevano perseguitato e ucciso i Suoi profeti."
+        },
+        {
+          "n": 12,
+          "testo": "Perciò ha patito. Dio dice che la piaga della carne di lui è colpa loro. «Quando colpiranno il proprio pastore allora periranno le pecore del gregge». 2."
+        },
+        {
+          "n": 13,
+          "testo": "Egli stesso volle così; patire; bisognava che patisse su di un legno. Dice il profeta di lui: «Risparmia l'anima mia dalla spada» e: «Trafiggi con chiodi le mie carni, perché le turbe dei malvagi si sono a me ribellate»."
+        },
+        {
+          "n": 14,
+          "testo": "E ancora: «Ecco, ho offerto le mie spalle ai flagelli e le mie guance agli schiaffi: ho reso il mio volto come una pietra». dura »"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titolo": "Vittoria di Cristo",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Del tempo in cui ebbe a compiere il mandato (la Scrittura) che cosa dice? «Chi è che mi giudica? Venga davanti a me. Chi vuole giustificarsi davanti a me? Si avvicini al servo del Signore."
+        },
+        {
+          "n": 2,
+          "testo": "Guai a voi perché tutti invecchierete come un vestito e il tarlo vi corroderà». E di nuovo il profeta parla, poiché (Gesù) come dura pietra fu posto per schiacciare: «Ecco, io introdurrò nei fondamenti di Sion una pietra preziosa, scelta, angolare e di gran pregio»."
+        },
+        {
+          "n": 3,
+          "testo": "Poi che dice? «E chi crede in quella vivrà in eterno». Sulla pietra è la nostra speranza? No; ma che il Signore ha reso forte la sua carne. Dice, infatti: e «mi pose come dura pietra»."
+        },
+        {
+          "n": 4,
+          "testo": "Dice ancora il profeta: «La pietra che i costruttori hanno rifiutato è divenuta testata d’angolo». E ancora aggiunge: II «Questo è il giorno grande e meraviglioso che il ni Signore ha». fatto »."
+        },
+        {
+          "n": 5,
+          "testo": "Io, rifiuto della vostra carità, vi scrivo con molta semplicità perché possiate comprendere."
+        },
+        {
+          "n": 6,
+          "testo": "Cosa dice ancora il profeta? «Un gruppo di malvagi mi ha circondato, e mi ha avviluppato come le api il favo» e: «Gettarono la sorte sul mio vestito». Egli doveva manifestarsi e soffrire nella carne, ma la passione fu rivelata in anticipo."
+        },
+        {
+          "n": 7,
+          "testo": "Dice il profeta di Israele: «Guai alla loro anima, perché presero un iniquo consiglio contro sé stessi dicendo: Leghiamo il giusto perché ci è molesto»."
+        },
+        {
+          "n": 8,
+          "testo": "Che dice loro un altro profeta, Mosè? «Ecco quello che dice il Signore Dio: Entrate nella terra buona che il Signore ha promesso con giuramento ad Abramo, Isacco e Giacobbe e prendetene possesso come vostra eredità: una terra da cui sgorga latte e miele»."
+        },
+        {
+          "n": 9,
+          "testo": "Che cosa dice la Sapienza? Apprendete: «Sperate in Gesù che sta per manifestarsi a voi nella carne». L'uomo è terra che soffre; Adamo fu plasmato dalla terra."
+        },
+        {
+          "n": 10,
+          "testo": "Che significa «nella terra buona, terra sgorgante latte e miele»?. Nostro Signore benedetto, o fratelli, che ha posto in noi la sapienza e l’intelligenza dei suoi segreti. Il profeta parla del Signore: chi comprenderà la parabola del Signore se non chi è saggio, intelligente ed ama il Signore?"
+        },
+        {
+          "n": 11,
+          "testo": "Dopo averci rinnovati col perdono dei peccati, ci ha plasmati con un'altra forma, come se avessimo l'anima dei fanciulli, e ci ha di nuovo creati."
+        },
+        {
+          "n": 12,
+          "testo": "Di noi la Scrittura parla quando riferisce al Figlio: «Facciamo l'uomo ad immagine e somiglianza, nostra, ed essi (gli uomini) dominino sulle fiere della terra, sugli uccelli del cielo, e sui pesci del mare». Il Signore, vedendo la nostra bella forma, disse: «Crescete e moltiplicatevi e riempite la terra». Questo per il Figlio."
+        },
+        {
+          "n": 13,
+          "testo": "Ti mostrerò, poi, come parla a noi. Negli ultimi tempi fece una seconda creazione. Dice il Signore: «Ecco, io faccio le ultime cose come le prime». In questo senso parlò il profeta: «Entrate in una terra sgorgante latte e miele e siatene padroni». 8."
+        },
+        {
+          "n": 14,
+          "testo": "Dunque, noi fummo creati una seconda volta, e lo dice (la Scrittura) in un altro profeta: «Ecco, dice il Signore, io toglierò a costoro » cioè a quelli che lo Spirito del Signore ha previsti, «i cuori di pietra e darò quelli di carne». Egli stesso doveva manifestarsi nella carne e abitare in noi."
+        },
+        {
+          "n": 15,
+          "testo": "Fratelli miei, l'abitazione del nostro cuore è per il Signore tempio santo."
+        },
+        {
+          "n": 16,
+          "testo": "Dice di nuovo il Signore: «Dove apparirò dinanzi al Signore mio Dio e sarò glorificato?». E dice: «Lo confesserò a te nell'assemblea dei miei fratelli e canterò te in mezzo all'assemblea dei santi». Noi siamo coloro che introdusse nella terra buona."
+        },
+        {
+          "n": 17,
+          "testo": "Perché, dunque, latte e miele? Perché il bambino cresce in vita prima col miele, poi con il latte. Così anche noi, vivificati nella fede della promessa e nella parola, crescendo vivremo dominando la terra."
+        },
+        {
+          "n": 18,
+          "testo": "Prima ha detto: «Crescano, si moltiplichino e dominino sui pesci». Chi ora è capace di dominare sulle fiere o sui pesci o sugli uccelli? «Till Dobbiamo avvertire che il dominare è avere il potere, perché uno ordinando signoreggia."
+        },
+        {
+          "n": 19,
+          "testo": "Se ciò non alli avviene ora, ci fu detto quando (avverrà): quando saremo perfetti per essere gli eredi del testamento del Signore"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "titolo": "Prefigurazione del Signore",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Considerate, figli della gioia, che il Signore buono ci manifestò in anticipo ogni cosa perché conoscessimo chi dobbiamo sempre ringraziare."
+        },
+        {
+          "n": 2,
+          "testo": "Se il Figlio di Dio che è Signore e che dovrà giudicare i vivi e i morti, patì perché la sua piaga ci vivificasse, crediamo che il Figlio di Dio non poteva patire che per noi."
+        },
+        {
+          "n": 3,
+          "testo": "Ma posto sulla croce gli fu dato a bere aceto e fiele. Ascoltate come su questo si sono espressi i sacerdoti del tempio. Era scritto il comandamento: «Chi non avrà digiunato nel giorno del digiuno sarà condannato a morte». Il Signore aveva così ordinato perché anche lui per i nostri peccati avrebbe offerto in sacrificio il suo corpo in modo che si compisse la figura manifestatasi in Isacco offerto sopra l'altare."
+        },
+        {
+          "n": 4,
+          "testo": "Che dice nel profeta? « E «Mangino la carne del capro offerto durante il digiuno per i peccati di tutti». Notatelo bene: «E i soli sacerdoti mangino le viscere non lavate con aceto»."
+        },
+        {
+          "n": 5,
+          "testo": "Perché? «Perché darete a bere fiele e aceto a me che sto per offrire il mio corpo per i peccati del mio popolo nuovo. Voi soltanto ne mangerete, mentre il popolo digiunerà e si flagellerà nel sacco e nella cenere, per mostrare che per colpa loro bisogna soffrire."
+        },
+        {
+          "n": 6,
+          "testo": "Attenzione a quanto fu ordinato: «Prendete due capri belli e uguali, offriteli, e il sacerdote prenda uno di quelli come olocausto per i peccati»."
+        },
+        {
+          "n": 7,
+          "testo": "E dell'altro che faranno? Maledetto, dice, sarà uno. Attenzione a come viene rivelata la figura di Gest."
+        },
+        {
+          "n": 8,
+          "testo": "«E tutti sputate su quello, trafiggetelo e ponete intorno al suo capo la lana rossa, e così sia cacciato nel deserto». Cosi è avvenuto. Chi porta il capro lo conduce nel deserto, gli toglie la lana rossa e la pone sopra un cespuglio chiamato rovo, di cui usiamo mangiare i frutti quando li troviamo in campagna; solo i frutti del rovo sono così dolci."
+        },
+        {
+          "n": 9,
+          "testo": "Che significa questo? Attenzione: «L'uno (dei due capri) sull'altare, l'altro maledetto»; e perché quello maledetto viene coronato? Perché un giorno lo vedranno con la veste rossa intorno al corpo e diranno: non è colui che abbiamo crocifisso, oltraggiato e sputacchiato? Veramente era lui che allora diceva di essere Figlio di Dio."
+        },
+        {
+          "n": 10,
+          "testo": "Come mai simile all'altro? Per questo (è scritto) capri simili, belli, uguali, perché quando i malvagi lo vedranno venire, siano colpiti dalla somiglianza del capro. Ecco la figura di Gesù che doveva patire."
+        },
+        {
+          "n": 11,
+          "testo": "E perché hanno messo la lana in mezzo alle spine? E’ la figura di Gesù per la Chiesa. Chiunque voglia prendere la lana rossa bisogna che patisca molto per la paura delle spine e dolorante potrà prenderla. « Cosi, — dice — quelli che desiderano vedermi e raggiungere il mio regno devono prendermi nelle tribolazioni e nelle sofferenze»."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "titolo": "Il sacrificio della giovenca",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Quale figura pensate che sia quando ad Israele fu ordinato che gli uomini dalle colpe gravissime offrano una giovenca, la sgozzino e la brucino? Inoltre, i fanciulli ne raccolgano le ceneri, le adagino in vasi e pongano intorno al legno la lana rossa (di nuovo l'immagine della croce e la lana rossa) e l'issopo, e così i fanciulli aspergano uno ad uno tutto il popolo perché sia purificato dai suoi peccati?"
+        },
+        {
+          "n": 2,
+          "testo": "Considerate la semplicità con cui vi parla. La giovenca è Gesù; i peccatori che la offrono sono coloro che lo condussero al sacrificio. Basta con questi uomini, basta con la gloria dei peccatori!"
+        },
+        {
+          "n": 3,
+          "testo": "I fanciulli che aspergono sono quelli che ci hanno annunziato la remissione dei peccati e la purificazione 1 del cuore. Ad essi fu conferita la facoltà di predicare il vangelo, e sono dodici a testimonianza delle tribù, poiché dodici erano le tribù di Israele."
+        },
+        {
+          "n": 4,
+          "testo": "Perché tre i fanciulli che aspergono? Per testimonianza ad Abramo, Isacco e Giacobbe, grandi presso Dio."
+        },
+        {
+          "n": 5,
+          "testo": "Perché la lana sul legno? Perché il regno di Gesù è sul legno e chi spera in lui vivrà in eterno."
+        },
+        {
+          "n": 6,
+          "testo": "Perché insieme la lana e l'issopo? Perché durante il suo regno vi saranno giorni tristi e torbidi, durante i quali noi saremo salvati. Chi soffre nella carne viene curato dalla corteccia dell'issopo."
+        },
+        {
+          "n": 7,
+          "testo": "Questi fatti appaiono chiari a noi, invece sono oscuri per quelli che non hanno ascoltato la voce del Signore."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "titolo": "La circoncisione dell'udito",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "A proposito degli orecchi dice come ha circonciso il nostro cuore. Parla il Signore nel profeta: «Mi hanno ubbidito con il loro orecchio», e dice ancora: «Con l'udito ascolteranno i lontani e conosceranno le mie opere»; e «circoncidete i vostri orecchi», — aggiunge il Signore."
+        },
+        {
+          "n": 2,
+          "testo": "E ancora: «Ascolta, Israele, queste cose dice il Signore Dio tuo». «Chi è colui che vuol vivere in eterno? Ascolti con attenzione la voce del mio figlio»."
+        },
+        {
+          "n": 3,
+          "testo": "E ancora: «Ascolta, o cielo, e tu, o terra, porgi l'orecchio, poiché il Signore disse a testimonianza » E ancora: «Udite la parola del Signore, voi principi di questo popolo». E ancora: «Ascoltate o figli la voce di colui che grida nel deserto». Dunque, ha circonciso i nostri orecchi, perché, ascoltando la parola, noi crediamo."
+        },
+        {
+          "n": 4,
+          "testo": "Invece, viene abolita la circoncisione in cui hanno posto fiducia. (Il Signore) aveva parlato di una circoncisione da non fare nella carne. Ma essi trasgredirono, perché l'ingannò un angelo cattivo."
+        },
+        {
+          "n": 5,
+          "testo": "Riferisce loro: «Questo dice il Signore Dio nostro» (qui trovo il precetto): «Non seminate tra le spine, ma circoncidetevi per il Signore vostro». Che cosa poi aggiunge? «Circoncidete la durezza del vostro cuore». E ancora: «Ecco, dice il Signore, tutti i popoli gentili sono circoncisi nel prepuzio, questo popolo è incirconciso nel cuore»."
+        },
+        {
+          "n": 6,
+          "testo": "Ma tu dirai: «Il popolo si circoncide per un sigillo». Però si circoncidono ogni siro e arabo e tutti i sacerdoti degli idoli. Dunque, sono dell’alleanza. Anche gli egizi sono circoncisi."
+        },
+        {
+          "n": 7,
+          "testo": "Apprendete, figli dell'amore, più particolareggiatamente queste cose. Abramo, praticando per primo la circoncisione, circoncideva prevedendo nello spirito Gesù, conoscendo i simboli delle tre lettere."
+        },
+        {
+          "n": 8,
+          "testo": "(La Scrittura) infatti, dice: «Abramo circoncise trecentodiciotto uomini della sua casa». Quale era il significato a lui rivelato? Lo comprendete perché dice prima diciotto e, fatta una separazione, aggiunge trecento. Diciotto si indica con iota = dieci ed eta = otto. Hai Gesù. Poiché la teli croce è raffigurata nel tau che doveva comportare la grazia, aggiunge anche trecento. Indica Gesù nelle due prime lettere e la croce in una."
+        },
+        {
+          "n": 9,
+          "testo": "Chi ha immesso dh in noi il dono della sua dottrina lo sa. Nessuno ha imparato da me parola più sincera, ma so che voi ne siete degni. Ul"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "titolo": null,
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Mosè nel dire: «!Non mangiate né maiale, né aquila, né sparviero, né corvo, né pesci che non abbiano squame» aveva in mente tre precetti."
+        },
+        {
+          "n": 2,
+          "testo": "Infine dice loro nel Deuteronomio: « Dirò al mio popolo le mie decisioni». Dunque, non è precetto divino il non mangiare, e Mosè parlava nello spirito."
+        },
+        {
+          "n": 3,
+          "testo": "Quanto alla carne di maiale è da intendere: non unirti agli uomini che sono tali da rassomigliare ai porci. Quando gozzovigliano si dimenticano del Signore, quando, invece, hanno bisogno si ricordano di lui. Proprio come il maiale che quando mangia non conosce il padrone, quando poi ha fame grugnisce, e smette se riceve 'il mangiare'."
+        },
+        {
+          "n": 4,
+          "testo": "«Non mangerai l'aquila, né lo sparviero, né il nibbio, né il corvo» IL significa: non unirti, né essere simile a uomini tali che non sanno procurarsi il cibo con la fatica e il sudore, ma rubano nella iniquità la roba d'altri e stanno spiando mentre camminano con aria innocente e osservano chi spogliare per cupidigia. Sono come questi uccelli, i soli che non si procurano il nutrimento, ma oziosi, appollaiati, cercano di divorare la carne altrui, pestiferi per la loro malvagità."
+        },
+        {
+          "n": 5,
+          "testo": "Inoltre: «Non mangerai né murena, né polipo, né seppia». Significa: non sarai simile, né ti unirai agli uomini che sino alla fine sono empi e vengono giudicati per la morte, come questi pesci, i soli che nuotano nelle profondità e non emergono come gli altri, ma vivono nei fondali giù nell’abisso."
+        },
+        {
+          "n": 6,
+          "testo": "Ma anche: «Non mangerai la lepre». Come mai? Vuol dire non farti corruttore, né simile ad essi, perché la lepre ogni anno cambia sesso. Quanti anni vive, tanti fori ha."
+        },
+        {
+          "n": 7,
+          "testo": "«Non mangiare la iena»: significa non diventare adultero né seduttore né simile ad essi. Perché? Questo animale cambia natura e diventa ora maschio ora femmina."
+        },
+        {
+          "n": 8,
+          "testo": "Ha detestato a ragione anche la faina. E significa che non devi essere di quelli che sappiamo commettere impurità con la bocca, né unirti alle donne perverse che commettono tali impurità. Questo animale, invero, concepisce con la bocca."
+        },
+        {
+          "n": 9,
+          "testo": "Mosè, avendo ricevuto tre precetti sui cibi, parlò in senso spirituale. Quelli, invece, li ricevettero secondo la passione della carne, in senso materiale di alimento."
+        },
+        {
+          "n": 10,
+          "testo": "David comprese il senso dei tre comandamenti e dice similmente: «Beato l'uomo che non ha camminato nel consiglio degli empi», come i pesci che camminano nell'oscurità degli abissi, e non si ferma nella via dei peccatori, come coloro che mostrano di temere il Signore e peccano come il maiale, e non si è seduto sulla cattedra delle pestilenze, come i volatili appollaiati per la rapina. Avete il significato pieno sul nutrimento."
+        },
+        {
+          "n": 11,
+          "testo": "Mosè dice pure: «Nutritevi di ogni animale che ha il piede diviso e che rumina». Perché lo dice?: (è l'animale) che quando prende il cibo conosce chi lo nutre e quando riposa sembra che gioisca in lui. Disse bene guardando al precetto. Cosa dunque? dice. Siate uniti a quelli che temono il Signore, a quelli che meditano nel cuore il senso esatto della parola che hanno appreso, che parlano dei comandamenti del Signore e li osservano, che sanno che la meditazione è di letizia e che ruminano la parola del Signore. Quale il senso del piede diviso? Che il giusto cammina in questo mondo e aspetta la beata eternità. Considerate come ebbe a legiferare saggiamente Mosè."
+        },
+        {
+          "n": 12,
+          "testo": "Ma come è possibile per loro cogliere e penetrare Noi, avendo capito esattamente i precetti, li esprimiamo come ha inteso il Signore. Per questo ha circonciso i nostri orecchi e i nostri cuori, per comprendere queste cose."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "titolo": "L'acqua",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Indaghiamo se il Signore ebbe intenzione di parlare in anticipo dell'acqua (battesimale) e della croce. In quanto all'acqua è scritto che Israele non avrebbe ricevuto il battesimo che porta alla remissione dei peccati, ma ne avrebbe costituito uno per sé."
+        },
+        {
+          "n": 2,
+          "testo": "Dice, infatti, il profeta: «Stupisci, o cielo, e ancora di più tremi la terra, perché questo popolo commise due delitti: abbandonò me fonte di vita e si scavò una cisterna di morte»."
+        },
+        {
+          "n": 3,
+          "testo": "«Non è pietra arida il sacro monte di Sion. Voi sarete come gli uccellini che volano privati del nido»."
+        },
+        {
+          "n": 4,
+          "testo": "Ancora dice il profeta: «Io camminerò davanti a te, spianerò i monti, spezzerò le porte di bronzo, romperò le sbarre di ferro e ti darò tesori segreti, nascosti, invisibili, perché riconoscano che io sono il Signore Dio."
+        },
+        {
+          "n": 5,
+          "testo": "Abiterai in un'alta caverna di roccia forte e la sua acqua è certa. Vedrete il re nella gloria e la vostra anima mediterà il timore del Signore». 8."
+        },
+        {
+          "n": 6,
+          "testo": "Ancora in un altro profeta dice: «Chi agisce così sarà come una pianta radicata lungo i corsi d'acqua e che porterà il suo frutto nella sua stagione e le sue fogli non cadrà. Tutto quanto egli farà riuscirà bene."
+        },
+        {
+          "n": 7,
+          "testo": "non così gli empi, non così, ma come polvere che il vento spazza dalla faccia della terra. Per questo gli empi non si alzeranno nel giudizio, né i peccatori nell'assemblea dei giusti, perché il Signore conosce la via dei giusti e la via degli empi andrà in rovina»."
+        },
+        {
+          "n": 8,
+          "testo": "Notate che ha designato nel contempo l’acqua e la croce. Egli questo vuol significare beati coloro che, avendo sperato nella croce, scesero nell'acqua, e indica la mercede con «a suo tempo». Allora, promette, darò. Per il presente dice che /e foglie non cadranno, a significare che ogni parola che uscirà dalla loro bocca nella fede e nell'amore, sarà per la conversione e la speranza di molti."
+        },
+        {
+          "n": 9,
+          "testo": "E di nuovo un altro profeta dice: «E la terra di Giacobbe era celebrata sopra ogni terra», per dimostrare che Dio glorifica il vaso del suo spirito."
+        },
+        {
+          "n": 10,
+          "testo": "Poi, che dice? «E vi era un fiume che scorreva da destra e dal quale si alzavano alberi fiorenti; chiunque mangerà dei loro frutti vivrà in eterno». 8."
+        },
+        {
+          "n": 11,
+          "testo": "Questo significa che noi discendiamo nell'acqua pieni di peccati e di lordura e ne risaliamo portando il frutto nel cuore, avendo nello spirito il timore e la speranza in Gesù. «E chi mangerà di quelli vivrà in eterno» vuol dire: chiunque ascolterà queste parole e crederà, vivrà in eterno."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "titolo": "La croce",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Ugualmente riparla della croce in un altro profeta: «E quando tali cose si compiranno?». Dice il Signore: «Quando il legno sarà steso a terra e poi risollevato, e quando dal legno il sangue stillerà». 1h Hai ancora che si parla della croce e di chi doveva essere crocifisso."
+        },
+        {
+          "n": 2,
+          "testo": "(Il Signore) parla un'altra volta a Mosè, quando Israele combatteva contro i nemici, per ammonirli, mentre erano in guerra, che per i loro peccati erano stati consegnati alla morte. Lo Spirito parla al cuore di Mosè di rappresentare la figura della croce e di chi avrebbe dovuto patire per significare che se non crederanno in Lui saranno in guerra eterna. Mosè in mezzo al combattimento ammucchiò armi su armi, e postosi più in alto di tutti distese le braccia, e così Israele vinceva nuovamente. Quando le abbassava, di nuovo venivano uccisi."
+        },
+        {
+          "n": 3,
+          "testo": "Perché? Perché sapessero che non si potevano salvare, se non sperando in Lui."
+        },
+        {
+          "n": 4,
+          "testo": "Ancora, dice in un altro profeta: 1 «Per tutto il giorno ho steso le mie braccia verso un popolo disubbidiente e che si oppone al mio retto cammino»."
+        },
+        {
+          "n": 5,
+          "testo": "Ancora una volta mentre soccombeva, Israele, Mosè rappresenta la figura di Gesù, perché Egli doveva patire e proprio quello che credevano morto sulla croce avrebbe dato la vita. Il Signore operò che ogni sorta di serpenti li mordesse e morivano (invero la prevaricazione di Eva avvenne per mezzo del serpente), per convincerli che a causa della loro prevaricazione erano stati consegnati alla tortura della morte."
+        },
+        {
+          "n": 6,
+          "testo": "Del resto io stesso Mosè aveva ordinato: «Nessun oggetto fuso o scolpito sarà vostro dio», ed egli ne compose uno per mostrare la figura di Gesù. Mosè fece un serpente di bronzo, lo innalzò solennemente e chiamò con un bando il popolo."
+        },
+        {
+          "n": 7,
+          "testo": "Quando convennero allo stesso luogo pregarono Mosè che facesse una preghiera per la loro guarigione. Disse loro Mosè: «Quando uno di voi viene morsicato, venga vicino al serpente che è sopra il legno e speri credendo che, pur essendo morto, può dare la vita e subito sarà salvato»."
+        },
+        {
+          "n": 8,
+          "testo": "E così fecero. Hai di nuovo anche in ciò la gloria di Gesù, poiché ogni cosa è per lui e in lui. 8. Che dice ancora Mosè di Gesù figlio di Nave, che era profeta, dopo che egli ebbe imposto il nome, solo perché tutto il popolo ascoltasse che il Padre rivela ogni cosa intorno al Figlio suo Gesù?"
+        },
+        {
+          "n": 9,
+          "testo": "Dice dunque Mosè intorno a Gesù figlio di Nave, appena gli diede questo nome e lo mandò quale esploratore della regione: «Prendi un libro nelle tue mani, e scrivi ciò che il Signore dice, che il Figlio di Dio negli ultimi giorni taglierà dalle radici tutta la casa di Amalech»."
+        },
+        {
+          "n": 10,
+          "testo": "Ecco, di nuovo Gesù, non figlio dell'uomo, ma Figlio di Dio, apparso in figura nella carne. Poiché avrebbero detto che Cristo è figlio di David, lo stesso David temendo e prevedendo l'errore dei peccatori, profetizza: «Disse il Signore al mio Signore: siedi alla mia destra finché io ponga i tuoi nemici come sgabello dei tuoi piedi»."
+        },
+        {
+          "n": 11,
+          "testo": "Ancora Isaia dice così: «Disse il Signore al Cristo mio Signore, del quale io presi la destra: lo ascoltino le genti, ed io distruggerò il potere dei re». Vedi come David lo chiama Signore e non lo chiama figlio."
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "titolo": "I due popoli",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Vediamo se eredita questo popolo o il primo e se l'alleanza è per noi o per loro."
+        },
+        {
+          "n": 2,
+          "testo": "Ascoltate dunque che cosa dice la Scrittura del popolo: «Isacco pregava per la moglie Rebecca perché era sterile. Essa concepì». E poi: «Rebecca uscì per interrogare il Signore, e il Signore le disse: Due nazioni sono nel tuo ventre e due popoli nel tuo cuore, e un popolo vincerà l'altro e il maggiore servirà il minore»."
+        },
+        {
+          "n": 3,
+          "testo": "Bisogna comprendere chi è Isacco e chi è Rebecca e per chi ha mostrato che questo popolo è più grande dell'altro."
+        },
+        {
+          "n": 4,
+          "testo": "E in un'altra profezia Giacobbe parla più chiaramente a Giuseppe suo figlio: «Ecco, il Signore non mi privò della tua presenza: conduci a me i tuoi figli perché li benedirò». E condusse Efraim e Manasse, volendo che fosse benedetto Manasse che era più vecchio; Giuseppe l'aveva condotto alla destra del padre Giacobbe che vide nello spirito la figura del popolo futuro."
+        },
+        {
+          "n": 5,
+          "testo": "E cosa dice? «E Giacobbe incrociò le mani e pose la destra sulla testa di Efraim, il secondo e più giovane, e lo benedisse. E Giuseppe parlò a Giacobbe: «Porta la tua destra sul capo di Manasse che è il figlio primogenito». E Giacobbe rispose a Giuseppe: «Lo so, figlio, lo so, ma il maggiore servirà il minore e questo sarà benedetto». « »."
+        },
+        {
+          "n": 6,
+          "testo": "Vedete per chi fu stabilito che questo è il primo e l'erede dell'alleanza."
+        },
+        {
+          "n": 7,
+          "testo": "Se ciò fu ancora ricordato, da Abramo ne abbiamo una conoscenza perfetta. Che cosa dice ad Abramo, che per avere da solo creduto gli fu computato a giustizia? «Ecco, posi te, Abramo, quale padre dei popoli che pur non circoncisi credono in Dio»."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "titolo": "L'alleanza",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Certamente. Ma indagando, vediamo se l'alleanza che (Dio) giurò ai padri, di dare al popolo. La diede, La diede, ma essi per i loro peccati non furono degni di riceverla."
+        },
+        {
+          "n": 2,
+          "testo": "Dice invero, il profeta: «E Mosè per quaranta giorni e quaranta notti digiunando rimase sul monte Sinai per ricevere il testamento del Signore al popolo. E Mosè ricevette dal Signore le due tavole scritte nello spirito dal dito della mano del Signore». 5. Ricevutele Mosè le portava al popolo per consegnarle."
+        },
+        {
+          "n": 3,
+          "testo": "Il Signore disse a Mosè: «Mosè, Mosè, scendi subito perché il tuo popolo, che portasti dall'Egitto, ha prevaricato. E Mosè comprese che avevano di nuovo fabbricato gli idoli di metallo fuso e gettò via dalle mani le tavole, e così si spezzarono le tavole dell'alleanza del Signore». 6."
+        },
+        {
+          "n": 4,
+          "testo": "Mosè la ricevette, ma essi non ne furono degni. Sappiate come noi la ricevemmo. Mosè da servitore l'aveva ricevuta, il Signore stesso, invece, la diede a noi, al popolo erede, avendo sofferto per noi."
+        },
+        {
+          "n": 5,
+          "testo": "Egli apparve al mondo, perché quelli avessero colmato la misura dei peccati e noi ricevessimo l'alleanza mediante Gesù Signore che è l'erede. Egli si preparò a questo, a manifestarsi per liberare dalle tenebre i nostri cuori consunti e consegnati alla morte dall'iniquità della colpa e stabilire con la parola l'alleanza con noi."
+        },
+        {
+          "n": 6,
+          "testo": "Sta scritto infatti che il Padre gli impose di liberarci dalle tenebre e di prepararsi un popolo santo."
+        },
+        {
+          "n": 7,
+          "testo": "Dice, dunque, il profeta: «Io sono il Signore Dio tuo, ti ho chiamato nella giustizia e prenderò la tua mano e la fortificherò; ti posi come alleanza di un popolo, come luce delle nazioni, per aprire gli occhi dei ciechi e per liberare i prigionieri dalle catene e dal carcere quelli che sono nelle tenebre». Conosciamo, dunque, da dove fummo liberati."
+        },
+        {
+          "n": 8,
+          "testo": "Ancora il profeta parla: «Ecco, ti ho posto come luce dei popoli e ad essere la salvezza sino ai confini della terra. Così dice il Signore, il Dio che ti ha liberato»."
+        },
+        {
+          "n": 9,
+          "testo": "Ancora dice il profeta: «Lo Spirito del Signore è sopra di me, perciò mi ha unto per predicare agli umili la grazia e mi ha mandato a risanare quelli che hanno il cuore contrito, per annunziare ai prigionieri la libertà e ai ciechi la vista, a proclamare l'anno accetto al Signore e il giorno della retribuzione, a consolare tutti gli afflitti»."
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "titolo": "Il sabato",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Inoltre del sabato è scritto nei dieci comandamenti quando (Dio) parlò a Mosè in persona sul monte Sinai: «Santificate il sabato del Signore con mani pure e con cuore puro»."
+        },
+        {
+          "n": 2,
+          "testo": "E in un'altra parte dice: «Se i miei figli osserveranno il sabato, allora stenderò la mia misericordia su di loro»."
+        },
+        {
+          "n": 3,
+          "testo": "Parla del sabato al principio della creazione: «E fece in sei giorni le opere delle sue mani e le terminò nel settimo giorno e in quello si riposò e lo santificò»."
+        },
+        {
+          "n": 4,
+          "testo": "Osservate, o figli, che cosa significa «terminò in sei giorni». Questo dice che in seimila anni il Signore compirà ogni cosa. Un giorno, per lui, infatti, segna mille anni. Egli stesso, secondo me, lo testimonia dicendo: «Ecco, un giorno del Signore sarà come mille anni». Dunque, o figli, in sei giorni, seimila anni saranno compiute tutte le cose."
+        },
+        {
+          "n": 5,
+          "testo": "«E riposò nel settimo giorno» che significa: quando, venuto il Figlio suo, distruggerà il tempo dell'iniquo e giudicherà gli empi e muterà il sole, la luna e le stelle, allora ben riposerà nel settimo giorno."
+        },
+        {
+          "n": 6,
+          "testo": "Poi dice: «Lo santificherai con mani pure e con cuore puro». Se ci fosse uno che puro di cuore potesse santificare il giorno che Dio ha santificato ci inganneremmo del tutto."
+        },
+        {
+          "n": 7,
+          "testo": "Se ora, lo potremo noi stessi quando riposando gloriosamente lo santificheremo, giustificati e impadroniti della promessa; non ci sarà più l'ingiustizia, poiché tutte le cose sono state rinnovate dal Signore. Allora lo potremo santificare, essendo noi prima santificati."
+        },
+        {
+          "n": 8,
+          "testo": "Infine, disse loro: «Non accolgo le neomenie e i sabati»."
+        },
+        {
+          "n": 9,
+          "testo": "Per questo passiamo nella gioia l'ottavo giorno in cui Gesù risorse dai morti e manifestatosi salì ai cieli."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "titolo": "Il tempio",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Ancora per quanto concerne il tempio, vi dirò che quei miseri, ingannandosi, sperarono in un edificio come se fosse la casa di Dio, e non nel Dio che li aveva creati."
+        },
+        {
+          "n": 2,
+          "testo": "Lo hanno quasi relegato in un tempio come i pagani. Ma imparate come parla il Signore per averlo abrogato: «Chi ha misurato il cielo con la spanna o la terra con la mano? Non io, dice il Signore. Il cielo è il mio trono e la terra lo sgabello dei miei piedi. Quale casa mi edificherete voi, o quale il luogo del mio riposo?». Vedete come era vana la loro speranza."
+        },
+        {
+          "n": 3,
+          "testo": "Inoltre dice: «Ecco quelli che hanno distrutto questo tempio, essi lo edificheranno»."
+        },
+        {
+          "n": 4,
+          "testo": "E si avvera. Durante la loro guerra fu distrutto dai nemici. Ora gli stessi servitori dei nemici lo riedificheranno."
+        },
+        {
+          "n": 5,
+          "testo": "Era stato ancora preannunziato che la città, il tempio e il popolo di Israele sarebbero stati consegnati (ai nemici). Dice infatti la Scrittura: «E avverrà che negli ultimi giorni il Signore consegnerà alla rovina le greggi del pascolo, l'ovile e la loro torre». E accadde come aveva detto il Signore."
+        },
+        {
+          "n": 6,
+          "testo": "Indaghiamo se esiste il tempio di Dio. Esiste dove egli stesso dice di costruirlo e portarlo a termine. Infatti sta scritto: «Avverrà che, compiuta la settimana, il tempio glorioso di Dio sarà edificato nel nome del Signore»."
+        },
+        {
+          "n": 7,
+          "testo": "Trovo dunque che il tempio c'è. Ora imparate come sarà edificato nel nome del Signore. Prima che noi avessimo creduto in Dio, l'abitacolo del nostro cuore era corruttibile e debole come tempio veramente edificato dalla mano. Era pieno di idolatria ed era la casa dei demoni per l'operare quanto era contrario a Dio."
+        },
+        {
+          "n": 8,
+          "testo": "«Sarà edificato nel nome del Signore»: riflettete perché il tempio del Signore sarà gloriosamente edificato. In che modo? Imparate. Ottenuta la remissione dei peccati e sperando nel nome siamo divenuti nuovi, rigenerati dal principio. Perciò Dio abita veramente nella nostra dimora, in noi."
+        },
+        {
+          "n": 9,
+          "testo": "Come? La sua parola di fede, la chiamata della sua promessa, la sapienza delle sue leggi, i precetti della dottrina ed egli stesso profetizzando in noi, abitando in noi e aprendoci la porta del tempio che è la nostra bocca, e dandoci il pentimento, ci porta da schiavi della morte nel tempio incorruttibile."
+        },
+        {
+          "n": 10,
+          "testo": "Chi desidera salvarsi non guarda all'uomo, ma a chi abita e parla in lui, meravigliato di non aver udito chi dice tali parole né di aver desiderato di udirle. Questo è il tempio spirituale edificato dal Signore."
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "titolo": "Conclusione della prima parte",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Ho spiegato a voi quanto era nella semplicità possibile, e l'anima mia spera di non aver tralasciato nulla."
+        },
+        {
+          "n": 2,
+          "testo": "Se vi scrivo delle cose presenti o future, non mi comprenderete perché sono avvolte nell'allegoria."
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "titolo": "Le due vie",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Basta così. Passiamo ad un'altra conoscenza e dottrina. Due sono le vie dell'insegnamento e della libertà; quella della luce e quella delle tenebre. Grande è la differenza di queste due vie. Per l'una sono disposti gli angeli di Dio apportatori di luce, per l'altra gli angeli di Satana."
+        },
+        {
+          "n": 2,
+          "testo": "L'uno è il Signore dei secoli nei secoli, l'altro è principe di questo tempo di iniquità."
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "titolo": "La via della luce",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "Questa, pertanto, è la via della luce. Se qualcuno vuole pervenire ad un luogo determinato non risparmi le sue fatiche. Questa è la ricognizione dataci per camminare su tale via."
+        },
+        {
+          "n": 2,
+          "testo": "Amerai chi ti ha creato, temerai chi ti ha plasmato, glorificherai chi ti ha liberato dalla morte. Sarai semplice di cuore e ricco di spirito e non ti unirai a coloro che camminano sulla strada della morte. Odierai tutto ciò che non piace a Dio ed ogni ipocrisia e non abbandonerai i precetti del Signore."
+        },
+        {
+          "n": 3,
+          "testo": "Non ti vanterai, sarai, invece, umile in tutto senza cercare gloria per te. Non adotterai un malvagio proposito contro il tuo prossimo e non darai arroganza alla tua anima."
+        },
+        {
+          "n": 4,
+          "testo": "Non fornicherai, non sarai adultero né corromperai i fanciulli. Non esca da te la parola di Dio tra depravati. Non considerare la persona nel riprendere qualcuno per la caduta. Sarai mansueto, tranquillo e temerai le parole che hai ascoltato. Non avrai rancore contro tuo fratello."
+        },
+        {
+          "n": 5,
+          "testo": "Non dubitare se avverrà o non avverrà l'una o l'altra cosa. Non pronunzierai il nome del Signore. Amerai il prossimo tuo più della tua anima. Non ucciderai il bambino con l'aborto e non lo farai morire appena nato. Non allontanare la mano da tuo figlio e da tua figlia, ma dall'infanzia insegnerai loro il timore di Dio."
+        },
+        {
+          "n": 6,
+          "testo": "Non essere desideroso dei beni del tuo prossimo, né essere avaro. Non ti legare nell'anima ai superbi, ma frequenterai gli umili e i giusti. Accetta gli avvenimenti che ti capitano come un bene, sapendo che nulla avviene senza Dio."
+        },
+        {
+          "n": 7,
+          "testo": "Non sarai doppio nel pensiero e nella parola; laccio di morte è la doppiezza della parola. Sii sottomesso ai padroni come ad immagine di Dio con rispetto e timore. Non comanderai con asprezza al tuo servo e alla tua serva che sperano nello stesso Dio, perché non abbiano a perdere il timore di Dio che è sugli uni e sugli altri. Egli non venne a chiamare secondo la persona, ma quelli che lo Spirito ebbe a preparare."
+        },
+        {
+          "n": 8,
+          "testo": "Renderai comune ogni cosa col tuo prossimo e non dirai che è tua. Se avete in comune ciò che è incorruttibile, quanto più quello che è corruttibile. Non essere loquace, laccio di morte è la bocca. Per quanto potrai, sarai casto per la tua anima."
+        },
+        {
+          "n": 9,
+          "testo": "Non avere le mani larghe nel prendere, e strette nel dare. Amerai come la pupilla del tuo occhio chi ti dice la parola di Dio."
+        },
+        {
+          "n": 10,
+          "testo": "Giorno e notte ti ricorderai del giudizio. Cercherai sempre di affaticarti con la predicazione andando ad esortare e preoccupandoti di salvare l'anima con la parola, o di lavorare con le mani per espiare le tue colpe."
+        },
+        {
+          "n": 11,
+          "testo": "Non esitare nel concedere e non brontolare nel dare e conoscerai chi è il tuo buon rimuneratore. Custodirai ciò che hai ricevuto senza aggiungere e senza togliere. Odierai il male sino alla fine. Giudicherai con giustizia."
+        },
+        {
+          "n": 12,
+          "testo": "Non creare divisioni, cerca, invece, la pace riconciliando i contendenti. Confesserai i tuoi peccati e non ti recherai alla preghiera con coscienza agitata."
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "titolo": "La via delle tenebre",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "La via del nero è tortuosa e piena di maledizioni. E' la via della morte eterna nel castigo, in cui si hanno le cose che rovinano l'anima: idolatria, arroganza, superbia di potere, ipocrisia, doppiezza di cuore, adulterio, omicidio, rapina, disprezzo, trasgressione, inganno, malizia, alterigia, veneficio, magia, avarizia, mancanza di timore di Dio."
+        },
+        {
+          "n": 2,
+          "testo": "«Sono» coloro che vessano i buoni, odiano la verità, amano la menzogna, non riconoscono il guadagno della giustizia, non aderiscono al bene né al giudizio giusto, non si curano della vedova e dell'orfano, non vegliano per il timore di Dio, ma per il male, dai quali sono assai lontano la mansuetudine e la pazienza, amano la vanità e si procacciano la ricompensa. Sono crudeli verso il povero, indolenti verso il sofferente, facili alla maldicenza, ingrati verso il loro creatore, uccisori dei figli, distruttori del plasma creato da Dio, incuranti del bisogno, oppressori del tribolato, avvocati dei ricchi, giudici cattivi dei poveri, peccatori in tutto."
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "titolo": "Conclusione e subscriptio",
+      "versetti": [
+        {
+          "n": 1,
+          "testo": "E' bene, dunque, imparare i comandamenti del Signore, quali sono stati scritti per seguirli. Chi fa questo sarà glorificato nel regno di Dio; chi sceglie, invece, le altre cose perirà con le sue opere. Per questo c'è una risurrezione, per questo c'è un premio."
+        },
+        {
+          "n": 2,
+          "testo": "Prego voi che siete superiori di accettare un consiglio dalla mia benevolenza. In mezzo a voi avete per chi operare il bene, non trascuratelo."
+        },
+        {
+          "n": 3,
+          "testo": "E' vicino il giorno in cui periranno tutte le cose con il maligno. «E’ vicino il Signore e la sua ricompensa»."
+        }
+      ]
+    }
+  ]
+}

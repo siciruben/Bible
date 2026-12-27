@@ -14,6 +14,33 @@ html.solo body #panel#panel #pb:has(.cta){margin-bottom:calc(52px + max(16px,var
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+/* app salvata su iPhone con la barretta Home: la distanza della barra dal fondo e' fissa (34-14+6).
+   All'avvio iOS a volte dice che il margine e' zero, e la barra partiva 20 punti piu' in basso finche' non si toccava. */
+@media (max-width:760px) and (orientation:portrait){html.ios-casa nav#mbar#mbar{bottom:26px}}
+/* FIX iOS 26, lo stesso della Home: nell'app salvata il viewport e' piu' corto dello schermo di quanto e' alta la barra di stato,
+   finche' il documento non e' alto almeno quanto lo schermo */
+html.ios-sa:not(.solo),html.ios-sa:not(.solo) body{min-height:var(--sh)}
+/* al primo disegno iOS puo' dire che il margine in alto e' zero: si usa l'ultimo misurato */
+@media (max-width:760px) and (orientation:portrait){html.ios-casa:not(.solo) body header{padding-top:calc(max(env(safe-area-inset-top),var(--sat0,0px)) + 16px + var(--topx,0px))!important}}
+</style>
+<script>try{if(/iPhone/.test(navigator.userAgent)&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&Math.max(screen.width,screen.height)>=812)document.documentElement.classList.add('ios-casa')}catch(e){}</script>
+<script>(()=>{
+if(window.soloScheda||!/iPhone|iPod/.test(navigator.userAgent)||!(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches))return;
+const de=document.documentElement,K='bibbia:sat';
+try{const v=+localStorage.getItem(K);if(v>0)de.style.setProperty('--sat0',v+'px')}catch(e){}
+function apply(){
+  if(innerHeight<=innerWidth){de.classList.remove('ios-sa');de.style.removeProperty('--sh');return}
+  de.style.setProperty('--sh',Math.max(screen.width,screen.height)+'px');de.classList.add('ios-sa');
+  if(!document.body)return;
+  const s=document.createElement('div');s.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';document.body.append(s);
+  const v=s.offsetHeight;s.remove();
+  if(v>0){de.style.setProperty('--sat0',v+'px');try{localStorage.setItem(K,v)}catch(e){}}
+}
+const run=()=>setTimeout(apply,100);
+apply();
+['DOMContentLoaded','orientationchange','pageshow','resize'].forEach(ev=>addEventListener(ev,run));
+})()</script>
 <title>Storia biblica</title>
 <meta name="theme-color" id="tc" content="#f7f7f8">
 <script>(function(){var d=document.documentElement,t,s={};try{s=JSON.parse(localStorage.getItem('godeep:v1')||'{}').set||{};t=s.th}catch(e){}
@@ -692,8 +719,16 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
 #pb .altri{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 14px var(--ui);cursor:pointer}
 </style>
 <style>
+#scorre{display:contents}
 #main .mseg.mseg button{background:transparent;box-shadow:none}
 @media(max-width:760px){
+  /* con la tendina dei Libri aperta la barra scende, come sulla Home */
+  html.libri-su nav#mbar#mbar{opacity:0;transform:translateY(120%);pointer-events:none}
+  /* stessa impaginazione della Home, cosi' la barra in basso sta nello stesso punto */
+  html:not(.solo),html:not(.solo) body{height:100%;margin:0;overflow:hidden}
+  html:not(.solo) body{display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:0}
+  html:not(.solo) header{flex:none}
+  html:not(.solo) #scorre{display:block;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   /* stesse misure che poi mette tabbar.js */
   nav#mbar{width:calc(100vw - 28px);max-width:370px;height:64px;padding:0 6px;gap:0}
   nav#mbar button,nav#mbar button.on{position:relative;z-index:1;flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-width:0;height:52px;padding:0}
@@ -707,6 +742,8 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
 <script src="../scorri.js?v=193"></script>
 </head>
 <body data-view="ev">
+<script>window.SC=()=>{const e=document.getElementById('scorre');return e&&getComputedStyle(e).display!=='contents'&&/auto|scroll/.test(getComputedStyle(e).overflowY)?e:document.scrollingElement};
+window.diPagina=e=>e.target===document||e.target.id==='scorre';</script>
 <header>
   <div class="top"><button class="trb" id="trb" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><button class="trb inf" id="inf" type="button" aria-expanded="false" aria-controls="infp" aria-label="Informazioni su questa sezione"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></div>
   <nav class="mseg" id="seg" role="group" aria-label="Sezione"><button type="button" data-v="ev" class="on" aria-pressed="true" aria-label="Eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Eventi</span></button><button type="button" data-v="pe" aria-pressed="false" aria-label="Personaggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6"/></svg><span class="tl">Persone</span></button><button type="button" data-v="bk" aria-pressed="false" aria-label="Libri"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button><button type="button" data-v="di" aria-pressed="false" aria-label="Dizionario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18L8 5.5 13.5 18M4.6 13.5h6.8M21.5 11v7M21.5 14.5a3.2 3.5 0 1 0-6.4 0 3.2 3.5 0 0 0 6.4 0"/></svg><span class="tl">Dizionario</span></button></nav>
@@ -715,10 +752,13 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
   <div class="chips" id="chips"></div>
 </header>
 <aside id="side" aria-label="Navigazione"></aside>
+<div id="scorre">
 <main id="main"></main>
+<footer>Date in cronologia: dove gli studiosi non concordano sono mostrate entrambe le ipotesi.<br>Personaggi: parentele, numero di versetti e prima menzione da <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener" style="color:var(--accent)">Theographic Bible Metadata</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent)">CC BY-SA 4.0</a>; le date di Theographic non sono usate. Nomi, riassunti, epoche e date sono scritti per questo portale.<br>Cronologia completa: eventi e collegamenti da Theographic (CC BY-SA 4.0), con le date di Ussher e F. N. Jones. Dizionario: <i>Easton’s Bible Dictionary</i> (1897, pubblico dominio) nella versione di Theographic, CC BY-SA 4.0. Libri: autori e datazioni scritti per questo portale.</footer>
+</div>
 <div id="bd"></div><div id="infbd"></div><div id="infp" role="dialog" aria-label="Informazioni"></div>
 <aside id="panel" role="dialog" aria-label="Dettaglio"><div class="ph"><i class="grab"></i><span class="phl" id="phl"></span><button class="trb" id="ptr" type="button" hidden aria-pressed="false" aria-label="Traduci in italiano"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.7 5.8 6 7.5M10 5c-.6 3.4-3 6.4-6.5 8M13 21l4-9 4 9M14.4 18h5.2"/></svg><span class="trl">Traduci</span></button><button id="px" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pb" id="pb"></div></aside>
-<footer>Date in cronologia: dove gli studiosi non concordano sono mostrate entrambe le ipotesi.<br>Personaggi: parentele, numero di versetti e prima menzione da <a href="https://github.com/robertrouse/theographic-bible-metadata" target="_blank" rel="noopener" style="color:var(--accent)">Theographic Bible Metadata</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent)">CC BY-SA 4.0</a>; le date di Theographic non sono usate. Nomi, riassunti, epoche e date sono scritti per questo portale.<br>Cronologia completa: eventi e collegamenti da Theographic (CC BY-SA 4.0), con le date di Ussher e F. N. Jones. Dizionario: <i>Easton’s Bible Dictionary</i> (1897, pubblico dominio) nella versione di Theographic, CC BY-SA 4.0. Libri: autori e datazioni scritti per questo portale.</footer>
+
 <nav class="tabbar" id="mbar" aria-label="Menu principale">
   <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></svg><span class="tl">Home</span></button>
   <button type="button" data-go="books"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span class="tl">Libri</span></button>
@@ -834,7 +874,7 @@ function topBlock(){
   const seg=view==='ev'?`<div class="mseg"><button data-m="key" class="${evMode==='key'?'on':''}">Eventi chiave</button><button data-m="all" class="${evMode==='all'?'on':''}">Cronologia completa</button></div>`:'';
   const bs=view==='bk'?`<div class="mseg">${[['can','Nella Bibbia'],['tra','Tradizione'],['sto','Storici']].map(([q,l])=>`<button data-b="${q}" class="${bkMode===q?'on':''}">${l}</button>`).join('')}</div><p class="bkn">${BKN[bkMode]}</p>`:'';
   return `<div class="tb"><small>${k}</small><h1>${t}</h1><p>${p}</p></div>${s}${seg}${bs}`;}
-async function setMode(m){closePanel();closeInfo();evMode=m;try{history.replaceState(null,'',m==='all'?'#cronologia':location.pathname+location.search);}catch(x){}drawChips();draw();scrollTo(0,0);if(!(await ensure('ev')))peState='err';if(view==='ev'){drawChips();draw();}}
+async function setMode(m){closePanel();closeInfo();evMode=m;try{history.replaceState(null,'',m==='all'?'#cronologia':location.pathname+location.search);}catch(x){}drawChips();draw();SC().scrollTo(0,0);if(!(await ensure('ev')))peState='err';if(view==='ev'){drawChips();draw();}}
 
 /* ===== libri: tre ordini; tabelle immagini ===== */
 let bkMode=(()=>{try{return localStorage.getItem('storia:bk')||'can'}catch(e){return 'can'}})();
@@ -1217,7 +1257,7 @@ function bkGroups(){
   return ks.map(k=>{const a=k[0]==='a',n=+k.slice(1);
     return {id:'b'+k,label:a?roman(n)+' sec. a.C.':n+'–'+(n+19)+' d.C.',cs:a?'sec. a.C.':'d.C.',cb:a?roman(n):String(n),list:m.get(k).sort((p,q)=>val(p)-val(q)||L.indexOf(p)-L.indexOf(q))};});
 }
-function setBk(m){bkMode=m;try{localStorage.setItem('storia:bk',m);}catch(e){}drawChips();draw();scrollTo(0,0);}
+function setBk(m){bkMode=m;try{localStorage.setItem('storia:bk',m);}catch(e){}drawChips();draw();SC().scrollTo(0,0);}
 let lastPid='';
 function draw(q){lastPid='';
   const n=fold(q||'');let html='';
@@ -1306,7 +1346,7 @@ async function setView(v){
   closePanel();closeInfo();if(mqD.matches){$('#pb').innerHTML='';$('#phl').textContent='';$('#ptr').hidden=true;document.querySelectorAll('.ev.sel').forEach(c=>c.classList.remove('sel'));}view=v;document.body.dataset.view=v;$('#q').value='';peState='';$('#q').placeholder=VP[v];
   document.querySelectorAll('#seg button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   try{history.replaceState(null,'',({pe:'#personaggi',bk:'#libri',di:'#dizionario'})[v]||(evMode==='all'?'#cronologia':location.pathname+location.search));}catch(e){}
-  drawChips();draw();scrollTo(0,0);
+  drawChips();draw();SC().scrollTo(0,0);
   if(!(await ensure(v)))peState='err';
   if(view===v){drawChips();draw();}
 }
@@ -1555,12 +1595,12 @@ main.addEventListener('click',e=>{const mb=e.target.closest('.mseg button');if(m
 $('#pb').addEventListener('click',e=>{if(e.target.closest('a'))return;onRel(e);});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v!==view)setView(b.dataset.v);
-  else{closeInfo();scrollTo({top:0,behavior:'smooth'});}});
+  else{closeInfo();SC().scrollTo({top:0,behavior:'smooth'});}});
 $('#q').addEventListener('input',e=>draw(e.target.value));
 drawChips();
 $('#chips').addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b)return;$('#q').value='';
-  if(b.dataset.m){closePanel();evMode=b.dataset.m;try{history.replaceState(null,'',evMode==='all'?'#cronologia':location.pathname+location.search);}catch(x){}drawChips();draw();scrollTo(0,0);if(!(await ensure('ev')))peState='err';if(view==='ev'){drawChips();draw();}return;}
-  if(b.dataset.l){dLet=b.dataset.l;drawChips();draw();scrollTo(0,0);return;}
+  if(b.dataset.m){closePanel();evMode=b.dataset.m;try{history.replaceState(null,'',evMode==='all'?'#cronologia':location.pathname+location.search);}catch(x){}drawChips();draw();SC().scrollTo(0,0);if(!(await ensure('ev')))peState='err';if(view==='ev'){drawChips();draw();}return;}
+  if(b.dataset.l){dLet=b.dataset.l;drawChips();draw();SC().scrollTo(0,0);return;}
   draw();document.querySelectorAll('.chip[data-e]').forEach(c=>c.classList.toggle('on',c===b));goEra(b.dataset.e);});
 draw();placeNav();
 {const h=location.hash;
@@ -1587,7 +1627,7 @@ function closeInfo(){document.body.classList.remove('i-open');$('#inf').setAttri
 $('#inf').onclick=()=>document.body.classList.contains('i-open')?closeInfo():openInfo();
 $('#infbd').onclick=closeInfo;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo();});
-addEventListener('scroll',()=>{if(document.body.classList.contains('i-open'))closeInfo();},{passive:true});
+addEventListener('scroll',e=>{if(diPagina(e)&&document.body.classList.contains('i-open'))closeInfo();},{capture:true,passive:true});
 let spyLock=0;
 const hdrH=()=>document.querySelector('header').getBoundingClientRect().height;
 function markEra(cur){document.querySelectorAll('.chip[data-e]').forEach(c=>{const on=c.dataset.e===cur,was=c.classList.contains('on');c.classList.toggle('on',on);
@@ -1607,13 +1647,13 @@ function placeNav(){
 }
 mqD.addEventListener('change',placeNav);
 function goEra(id){const t=document.getElementById('e-'+id);if(!t)return;spyLock=Date.now()+900;markEra(id);
-  scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-hdrH()-12),behavior:'smooth'});}
-addEventListener('scroll',()=>{
+  SC().scrollTo({top:Math.max(0,t.getBoundingClientRect().top+SC().scrollTop-hdrH()-12),behavior:'smooth'});}
+addEventListener('scroll',e=>{if(!diPagina(e))return;
   if(Date.now()<spyLock){spyLock=Date.now()+120;return;}
   const eras=[...document.querySelectorAll('.era')],th=hdrH()+40;let cur=null;
   eras.forEach(e=>{if(e.getBoundingClientRect().top<=th)cur=e.id.slice(2);});
-  if(eras.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=eras[eras.length-1].id.slice(2);
-  markEra(cur);},{passive:true});
+  if(eras.length&&SC().clientHeight+SC().scrollTop>=SC().scrollHeight-4)cur=eras[eras.length-1].id.slice(2);
+  markEra(cur);},{capture:true,passive:true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
 <style id="side-extra">
@@ -1719,7 +1759,7 @@ poi();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 })();
 </script>
-<script src="../barre.js?v=159"></script>
+<script src="../barre.js?v=163"></script>
 <script>
 /* quando cambia il contenuto del menu a sinistra, l'altezza si adatta con un'animazione */
 (()=>{const side=document.getElementById('side'),list=document.getElementById('chips');
@@ -1742,11 +1782,11 @@ const K='storia:dove';
 const salva=()=>{if(window.scorrendo||window.daCapoStoria||document.documentElement.classList.contains('riprendo'))return;
   const c=document.body.classList.contains('p-open')||mqD.matches?curCard:null;
   const sel=c&&c.isConnected?['i','j','id','b'].filter(k=>c.dataset[k]!==undefined).map(k=>`.ev[data-${k}="${c.dataset[k]}"]`)[0]:null;
-  try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:scrollY,sel}));}catch(e){}};
+  try{sessionStorage.setItem(K,JSON.stringify({view,evMode,y:SC().scrollTop,sel}));}catch(e){}};
 addEventListener('pagehide',salva);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)salva();});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mbar'))salva();},true);
-let attesa=0;addEventListener('scroll',()=>{clearTimeout(attesa);attesa=setTimeout(salva,150);},{passive:true});
+let attesa=0;addEventListener('scroll',e=>{if(!diPagina(e))return;clearTimeout(attesa);attesa=setTimeout(salva,150);},{capture:true,passive:true});
 let s=null;try{s=JSON.parse(sessionStorage.getItem(K));}catch(e){}
 /* la pagina non resta mai nascosta, nemmeno se qualcosa va storto */
 setTimeout(()=>document.documentElement.classList.remove('riprendo'),1500);
@@ -1755,11 +1795,12 @@ if(!s||/^#(era|p)-/.test(location.hash)||window.soloScheda)return;
 history.scrollRestoration='manual';
 (async()=>{
   evMode=s.evMode;await setView(s.view);
-  let fermo=false;['wheel','touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{fermo=true;},{once:true,passive:true}));
-  const mostra=()=>document.documentElement.classList.remove('riprendo');
-  const prova=()=>{mostra();if(fermo)return;scorri(document.scrollingElement,s.y);
+  let giri=0;
+  const prova=()=>{const e=SC();e.scrollTop=s.y;
+    if(Math.abs(e.scrollTop-s.y)>2&&giri++<30){requestAnimationFrame(prova);return;}
+    document.documentElement.classList.remove('riprendo');
     const c=s.sel&&document.querySelector(s.sel);if(c)openPanel(c);};
-  setTimeout(prova,0);
+  prova();
 })();
 })();
 </script>
@@ -1780,20 +1821,30 @@ document.getElementById('chips').addEventListener('click',e=>{if(e.target.closes
 q.addEventListener('focus',()=>R.classList.add('kb'));
 q.addEventListener('blur',()=>R.classList.remove('kb'));
 /* scrivendo da metà pagina si torna in cima, dove stanno i risultati */
-q.addEventListener('input',()=>{if(tel.matches&&q.value)scrollTo({top:0});});
+q.addEventListener('input',()=>{if(tel.matches&&q.value)SC().scrollTo({top:0});});
 const segno=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 /* Cerca si apre sopra Storia: la pagina di ricerca e' gia' pronta, cosi' la tastiera si apre nello stesso tocco */
 let cr=null;
 const prepara=()=>{if(cr||!tel.matches||window.soloScheda)return;cr=document.createElement('iframe');cr.title='Cerca';cr.src='../index.html#cerca';
   cr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;visibility:hidden;background:var(--bg)';document.body.append(cr);};
-const togli=()=>{if(cr){const f=cr;cr=null;f.remove();}};
+const togli=()=>{R.classList.remove('libri-su');if(cr){const f=cr;cr=null;f.remove();}};
 window.chiudiCerca=()=>{if(cr)cr.style.visibility='hidden';};
+/* Libri: la tendina sale sopra Storia, subito, come sulla Home. Finita la discesa la pagina nascosta torna com'era. */
+let via=0;
+const riponi=()=>{clearTimeout(via);R.classList.remove('libri-su');if(!cr)return;cr.style.visibility='hidden';cr.style.pointerEvents='';cr.style.background='var(--bg)';
+  try{cr.contentDocument.documentElement.classList.remove('solo-libri');}catch(e){}};
+/* mentre la tendina scende i tocchi passano gia' alla pagina e alla barra: il riquadro e' ancora li' ma non li prende */
+window.chiudiLibri=()=>{R.classList.remove('libri-su');if(cr)cr.style.pointerEvents='none';clearTimeout(via);via=setTimeout(riponi,520);};
+function libri(){const w=cr&&cr.contentWindow;
+  if(w&&w.cercaPronta&&w.apriLibri){clearTimeout(via);cr.style.background='transparent';cr.style.pointerEvents='';cr.style.visibility='visible';R.classList.add('libri-su');w.apriLibri();return;}
+  /* non ancora pronta: si apre la pagina */
+  segno('bibbia:lettura','1');segno('bibbia:apri','books');vaiA('../index.html');}
 window.apriDaCerca=(hash,apri)=>{segno('bibbia:lettura','1');if(apri)segno('bibbia:apri',apri);location.href='../index.html'+hash;};
 function cerca(){const w=cr&&cr.contentWindow;
-  if(w&&w.cercaPronta){cr.style.visibility='visible';w.openSearch();return;}
+  if(w&&w.cercaPronta){riponi();cr.style.visibility='visible';w.openSearch();return;}
   /* non ancora pronta: si apre la pagina, e Chiudi riporta qui */
   segno('bibbia:ritorno','1');segno('bibbia:lettura','1');segno('bibbia:apri','search');location.href='../index.html';}
-addEventListener('pageshow',()=>{togli();setTimeout(prepara,600);});
+addEventListener('pageshow',()=>{togli();setTimeout(prepara,200);});
 /* vero solo se la pagina precedente e' la Bibbia ed e' stata lasciata sulla Home */
 function daHome(){try{const casa=new URL('../',location.href).pathname,da=new URL(document.referrer).pathname;
   return history.length>1&&(da===casa||da===casa+'index.html')&&JSON.parse(sessionStorage.getItem('bibbia:vista')).home===true}catch(e){return false}}
@@ -1801,16 +1852,16 @@ document.getElementById('mbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
   if(g==='home'){segno('bibbia:home','1');
     /* venendo dalla Home la pagina e' ancora in memoria: si torna li' senza ricaricarla */
-    if(daHome())history.back();else (window.vaiA||(u=>{location.href=u}))('../index.html');}
-  else if(g==='books'){segno('bibbia:lettura','1');segno('bibbia:apri','books');vaiA('../index.html');}
+    if(daHome()){const r=setTimeout(()=>{location.href='../index.html'},350);addEventListener('pagehide',()=>clearTimeout(r),{once:true});history.back();}else (window.vaiA||(u=>{location.href=u}))('../index.html');}
+  else if(g==='books')libri();
   else if(g==='search')cerca();
   else if(g==='map'){location.href='../mappa/index.html?back=storia';}
   /* gia' in Storia: non succede nulla */
 });
 })();
 </script>
-<script src="../tabbar.js?v=192"></script>
-<script src="../sfuma.js?v=195"></script>
+<script src="../tabbar.js?v=203"></script>
+<script src="../sfuma.js?v=203"></script>
 
 <script>
 if(window.soloScheda){

@@ -1,0 +1,207 @@
+{
+  "titolo": "Padri apostolici",
+  "opere": [
+    {
+      "id": "didache",
+      "titolo": "Didaché (Dottrina dei dodici apostoli)",
+      "autore": "Anonimo",
+      "data": "70-120 ca.",
+      "raccolta": null,
+      "file": "opere/didache.json",
+      "capitoli": 16,
+      "versetti": 99,
+      "altre_traduzioni": [
+        "altre-traduzioni/didache.json"
+      ]
+    },
+    {
+      "id": "1-clemente",
+      "titolo": "Prima lettera di Clemente ai Corinzi",
+      "autore": "Clemente di Roma",
+      "data": "96 ca.",
+      "raccolta": null,
+      "file": "opere/1-clemente.json",
+      "capitoli": 65,
+      "versetti": 396,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-efesini",
+      "titolo": "Agli Efesini",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-efesini.json",
+      "capitoli": 21,
+      "versetti": 48,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-magnesii",
+      "titolo": "Ai Magnesii",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-magnesii.json",
+      "capitoli": 15,
+      "versetti": 25,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-tralliani",
+      "titolo": "Ai Tralliani",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-tralliani.json",
+      "capitoli": 13,
+      "versetti": 29,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-romani",
+      "titolo": "Ai Romani",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-romani.json",
+      "capitoli": 10,
+      "versetti": 27,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-filadelfiesi",
+      "titolo": "Ai Filadelfiesi",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-filadelfiesi.json",
+      "capitoli": 11,
+      "versetti": 23,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-smirnesi",
+      "titolo": "Agli Smirnesi",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-smirnesi.json",
+      "capitoli": 13,
+      "versetti": 27,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "ignazio-policarpo",
+      "titolo": "A Policarpo",
+      "autore": "Ignazio di Antiochia",
+      "data": "110 ca.",
+      "raccolta": "Lettere di Ignazio",
+      "file": "opere/ignazio-policarpo.json",
+      "capitoli": 8,
+      "versetti": 21,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "policarpo-filippesi",
+      "titolo": "Lettera ai Filippesi",
+      "autore": "Policarpo di Smirne",
+      "data": "110-140 ca.",
+      "raccolta": null,
+      "file": "opere/policarpo-filippesi.json",
+      "capitoli": 14,
+      "versetti": 36,
+      "altre_traduzioni": [
+        "altre-traduzioni/policarpo-filippesi.json"
+      ]
+    },
+    {
+      "id": "martirio-policarpo",
+      "titolo": "Martirio di Policarpo",
+      "autore": "Chiesa di Smirne",
+      "data": "155-160 ca.",
+      "raccolta": null,
+      "file": "opere/martirio-policarpo.json",
+      "capitoli": 22,
+      "versetti": 56,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "papia-frammenti",
+      "titolo": "Frammenti",
+      "autore": "Papia di Gerapoli",
+      "data": "110-130 ca.",
+      "raccolta": null,
+      "file": "opere/papia-frammenti.json",
+      "capitoli": 4,
+      "versetti": 4,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "barnaba",
+      "titolo": "Lettera di Barnaba",
+      "autore": "Pseudo-Barnaba",
+      "data": "70-135 ca.",
+      "raccolta": null,
+      "file": "opere/barnaba.json",
+      "capitoli": 21,
+      "versetti": 188,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "2-clemente",
+      "titolo": "Omelia dello Pseudo-Clemente (2 Clemente)",
+      "autore": "Anonimo",
+      "data": "120-150 ca.",
+      "raccolta": null,
+      "file": "opere/2-clemente.json",
+      "capitoli": 20,
+      "versetti": 118,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "erma-visioni",
+      "titolo": "Il Pastore: Visioni",
+      "autore": "Erma",
+      "data": "100-150 ca.",
+      "raccolta": "Il Pastore di Erma",
+      "file": "opere/erma-visioni.json",
+      "capitoli": 25,
+      "versetti": 155,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "erma-precetti",
+      "titolo": "Il Pastore: Precetti",
+      "autore": "Erma",
+      "data": "100-150 ca.",
+      "raccolta": "Il Pastore di Erma",
+      "file": "opere/erma-precetti.json",
+      "capitoli": 24,
+      "versetti": 166,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "erma-similitudini",
+      "titolo": "Il Pastore: Similitudini",
+      "autore": "Erma",
+      "data": "100-150 ca.",
+      "raccolta": "Il Pastore di Erma",
+      "file": "opere/erma-similitudini.json",
+      "capitoli": 65,
+      "versetti": 407,
+      "altre_traduzioni": []
+    },
+    {
+      "id": "a-diogneto",
+      "titolo": "A Diogneto",
+      "autore": "Anonimo",
+      "data": "150-200 ca.",
+      "raccolta": null,
+      "file": "opere/a-diogneto.json",
+      "capitoli": 12,
+      "versetti": 100,
+      "altre_traduzioni": []
+    }
+  ]
+}
