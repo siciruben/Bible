@@ -33,3 +33,21 @@ Non si usa `definitions.json` di Theographic: i suoi testi sono marcati come boz
 
 ## Nota: niente Wikipedia
 Immagini e collegamenti a Wikipedia, Wikimedia Commons e Wikidata sono stati rimossi (Storia, Mappa, lettore, service worker). I dati non contengono più il campo `wd`.
+
+## Mappa: cartografia
+
+Ordine di rigenerazione: `build_map_data.py` (luoghi e `geo.json`), poi `build_basemap.py` (coste, laghi, fiumi), poi `territories.py` (confini storici). Le istruzioni sono in testa a ogni script.
+
+`build_coasts.py` genera `coasts.json`: coste antiche per epoca (golfo di Mileto, porto di Efeso, lago di Hula dall'Ancient World Mapping Center, ODbL; Tiro isola ricostruita a mano). Si vedono scegliendo un'epoca.
+
+Le coste vengono da **GSHHG** (Wessel e Smith, licenza [LGPL](https://www.gnu.org/licenses/lgpl-3.0.html)), convertite con `gshhg_land.py`: la dicitura «GSHHG» va mantenuta nella mappa. Lago di Galilea, Mar Morto e fiumi biblici vengono da **OpenStreetMap**, licenza [ODbL](https://opendatacommons.org/licenses/odbl/): l'attribuzione «© OpenStreetMap» va mantenuta nella mappa. Sono coste e rive di oggi (salvo il Mar Morto, con l'estensione antica).
+
+`Bibbia/mappa/stile.js` contiene le regole grafiche della mappa da vicino (soglie di zoom, colori, onde, sabbia, grana). Sono effetti illustrativi, non dati. Se lo modifichi, alza il numero in `stile.js?v=` (in `mappa/index.html` e `sw.js`) e la versione della cache in `sw.js`.
+
+`Bibbia/mappa/3d.html`: vista 3D di tutta la mappa. Si apre dal pannello dei livelli.
+- **Regole del disegno:** nessuna foto, quindi niente città, strade o campi di oggi. I colori nascono da quota, pendenza, valli/creste e da un clima approssimato (latitudine e longitudine); solchi, macchie e vegetazione sono inventati. Colori e luce in `stile.js` (voce `tre`), regole nello shader di `3d.html`.
+- **Comandi:** il punto toccato resta sotto le dita (`sotto`, `inchioda`); due dita affiancate che salgono o scendono inclinano. Limiti di zoom e di spostamento: `VICINO`, `LONTANO`, `area0`.
+- **Oltre i dati:** fuori dal riquadro di `base.json` terra e mare si ricavano dalle quote (`tre-lavoro.js`).
+- **Fluidità:** `tre-lavoro.js` prepara i riquadri in un Worker (se cambia, alzare `?v=` in `3d.html` e `sw.js`); mentre si muove la mappa la risoluzione si abbassa.
+- **Caricamento:** il colore di ogni riquadro si calcola una volta sola; una base di tutta la mappa (livello 5) resta in memoria; le quote scaricate restano sul telefono (archivio `bibbia-tre-v1`, al massimo 700); si carica prima il centro e, da fermi, i dintorni. La scritta «prova» in alto è provvisoria (`#stat`, funzione `conta`).
+- Quote: Terrain Tiles (Terrarium). Per toglierla: rimuovere i due file, il collegamento in `mappa/index.html` e le righe in `sw.js`.

@@ -168,7 +168,11 @@ function pagina(){annota();lettura=null;svuota();salta=null;vista=null;
  chiudiLato();box.querySelectorAll('.pa-velo').forEach(chiudiFoglio);[...box.children].forEach(x=>{if(!x.dataset.via)x.remove()});box.scrollTop=0;const w=$('div','pa-w'),top=$('div','pa-top');w.append(top);box.append(w);return [w,top]}
 async function libreria(){const mio=++giro;const[w]=pagina();w.textContent='';const top=barra();top.classList.add('pa-libbar');w.classList.add('pa-leggi','pa-lib');const fila=$('div','pa-fila');fila.append(tastoSegni(),tastoAspetto());top.append(fila,chiusura());inAlto(top);vista=()=>libreria();misura(w);
  w.append($('h1',null,'Padri apostolici'));
- try{indice=indice||Object.fromEntries((await json('indice.json')).opere.map(o=>[o.id,o]))}catch(e){w.append($('p',null,'Non riesco a caricare i libri. Controlla la connessione e riprova.'));return}
+ const chips=$('div','pa-chips'),g=$('div','pa-g');
+ [['Tutti'],...G].forEach(([n])=>{const k=n==='Tutti'?null:n,b=btn('pa-pl',n,()=>{filtro=k;libreria()});b.setAttribute('aria-pressed',filtro===k);chips.append(b)});
+ const attesa=indice?null:skelCopertine(G.filter(x=>!filtro||x[0]===filtro).reduce((n,x)=>n+x[2].length,0));
+ if(attesa)w.append(chips,attesa);
+ try{indice=indice||Object.fromEntries((await json('indice.json')).opere.map(o=>[o.id,o]))}catch(e){if(attesa)attesa.replaceWith($('p',null,'Non riesco a caricare i libri. Controlla la connessione e riprova.'));return}
  if(mio!==giro)return;
  const u=ultimo();if(u&&indice[u.id]){const t=titolo(u.id)[0],vai=()=>leggi(u.id,u.i,null,true);
   /* cerchio del colore dell'opera, titolo e quanto letto: su tablet e computer nell'isola con i segnalibri, sul telefono da solo */
@@ -178,12 +182,27 @@ async function libreria(){const mio=++giro;const[w]=pagina();w.textContent='';co
   if(sinistra()){const isola=q('#pa-sin .pa-fila');isola.classList.add('pa-isola');isola.prepend(b,$('i','pa-sep'))}
   else fila.prepend(copia('#navpill',b,['backgroundColor','boxShadow']))}
  if(!sinistra())sfumaFila(fila);
- const chips=$('div','pa-chips'),g=$('div','pa-g');
- [['Tutti'],...G].forEach(([n])=>{const k=n==='Tutti'?null:n,b=btn('pa-pl',n,()=>{filtro=k;libreria()});b.setAttribute('aria-pressed',filtro===k);chips.append(b)});
+ if(attesa)attesa.remove();
  G.filter(x=>!filtro||x[0]===filtro).forEach(([,col,ids])=>ids.filter(id=>indice[id]).forEach(id=>{const t=titolo(id),pos=punto(id),b=btn('pa-cv','',()=>leggi(id,pos?pos.i:0,null,true)),s=$('span'),m=$('small');b.style.background=col;
   m.append(t[2],$('br'),indice[id].data||'');s.append($('b',null,t[0]),$('em',null,t[1]),m);b.append(s);
   if(pos&&pos.p!=null){const pc=percento(pos.p),e=$('i','pa-perc',pc+'%');e.setAttribute('aria-label',`Letto al ${pc}%`);b.append(e)}g.append(b)}));
  w.append(chips,g)}
+/* skeleton: ricalcano la pagina che sta arrivando (stile .skeleton dell'app) */
+css.textContent+=`
+#padri .pa-sk-cv{aspect-ratio:2/3;border-radius:10px;background:var(--gfill);container-type:inline-size;display:flex;flex-direction:column;overflow:hidden}
+#padri .pa-sk-cv>div{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:9cqw}
+#padri .pa-sk-cv i{display:block;flex:none;height:8cqw;border-radius:99px;margin-bottom:6cqw}#padri .pa-sk-cv i:first-child{height:13cqw}#padri .pa-sk-cv i:nth-child(3){margin-top:auto}
+#padri .pa-sk-riga{display:flex;align-items:center;height:calc(var(--fs,19px)*var(--lh,1.72))}
+#padri .pa-sk-riga i{display:block;height:calc(var(--fs,19px)*.62);border-radius:6px}
+#padri .pa-sk-testa{display:block;border-radius:8px}`;
+const barretta=(larga,c)=>{const e=$('i','skeleton'+(c?' '+c:''));e.style.width=larga;return e};
+function skelCopertine(quante){const g=$('div','pa-g');g.setAttribute('aria-busy','true');g.setAttribute('aria-label','Caricamento');
+ for(let k=0;k<quante;k++){const cv=$('div','pa-sk-cv'),d=$('div');d.append(barretta(k%3?'78%':'62%'),barretta('54%'),barretta('46%'),barretta('34%'));cv.append(d);g.append(cv)}return g}
+/* titolo dell'opera, capitolo e righe di testo, con margini e grandezze della lettura vera */
+function skelLettura(){const a=copia('#chapter',$('article'),['paddingLeft','paddingRight','paddingTop','maxWidth']);a.setAttribute('aria-busy','true');a.setAttribute('aria-label','Caricamento');
+ const testa=(w,h,m)=>{const e=barretta(w,'pa-sk-testa');e.style.height=h;e.style.margin=m;a.append(e)};
+ testa('30%','12px','0 0 14px');testa('52%','34px','0 0 12px');testa('22%','13px','0 0 30px');testa('44%','20px','0 0 18px');
+ [96,100,92,98,88,100,95,61,0,97,100,90,99,93,48].forEach(w=>{const r=$('div','pa-sk-riga');if(w)r.append(barretta(w+'%'));a.append(r)});return a}
 /* la lettura copia gli stili veri della Bibbia, così segue tema, font e grandezza scelti */
 const q=x=>document.querySelector(x);
 const TESTO=['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textTransform','color','marginTop','marginBottom','textAlign'];
@@ -216,8 +235,8 @@ function vicino(id,i,n,d){if(i+d>=0&&i+d<n)return{id,i:i+d};const ids=G.flatMap(
  return o&&indice&&indice[o]?{id:o,i:d>0?0:indice[o].capitoli-1}:null}
 const nome=v=>`${titolo(v.id)[0]} ${v.i+1}`;
 let salta=null;
-async function leggi(id,i,al,riprendi){const mio=++giro;let o=letti[id];const[w,top]=pagina();if(!o)w.append($('p',null,'Caricamento…'));
- top.append(btn('pa-pl','Libreria',libreria),btn('pa-pl pa-x','Chiudi',chiudi));
+async function leggi(id,i,al,riprendi){const mio=++giro;let o=letti[id];const[w,top]=pagina();if(!o){w.classList.add('pa-leggi');misura(w);top.className='pa-bar';copia('#bar',top,['paddingTop','paddingBottom','height','boxSizing','alignItems']);w.append(skelLettura())}
+ top.append(btn('pa-pl','Libreria',libreria),...(sinistra()?[]:[chiusura()]));
  try{if(!o)o=letti[id]=await json(`opere/${id}.json`)}catch(e){if(mio!==giro)return;w.lastChild.remove();w.append($('p',null,'Non riesco a caricare questo libro. Controlla la connessione e riprova.'));return}
  if(mio!==giro)return;
  const n=o.capitoli.length;i=Math.max(0,Math.min(n-1,i));const c=o.capitoli[i],t=titolo(id);ricorda({id,i});

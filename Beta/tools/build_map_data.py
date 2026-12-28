@@ -279,8 +279,59 @@ def dp(points, tol):
     return [p for p, k in zip(points, keep) if k]
 
 
+# Terra Santa: qui coste, laghi e fiumi si semplificano molto meno (la mappa ci va vicinissima)
+FINE_BOX = (33.8, 29.3, 36.7, 34.0)
+FINE_TOL = 0.0006
+# contorni di OpenBible per i due laghi: (file, id). Il Mar Morto e' quello antico, col bacino sud
+WATER = {"galilea": ("a562fcc.geojson", "gdea47d.geometry"),
+         "morto": ("abed304.geojson", "g2e7540.geometry")}
+
+
+def water_ring(geo_dir, key):
+    gf, fid = WATER[key]
+    gj = json.loads((Path(geo_dir) / "geometry" / gf).read_text(encoding="utf-8"))
+    for f in gj["features"]:
+        if fid in (f.get("id"), (f.get("properties") or {}).get("id")):
+            return [(p[0], p[1]) for p in f["geometry"]["coordinates"][0]]
+    raise SystemExit(f"geometria {fid} non trovata in {gf}")
+
+
+def dp_fine(points, tol):
+    """Douglas-Peucker con tolleranza piu' stretta dentro FINE_BOX."""
+    x0, y0, x1, y1 = FINE_BOX
+    fine = [x0 <= p[0] <= x1 and y0 <= p[1] <= y1 for p in points]
+    out, a = [], 0
+    for i in range(1, len(points) + 1):
+        if i == len(points) or fine[i] != fine[a]:
+            run = dp(points[a:i + 1], min(tol, FINE_TOL) if fine[a] else tol)
+            out += run if i == len(points) else run[:-1]
+            a = i
+    return out
+
+
+def outside_ring(line, ring):
+    """Spezza la linea togliendo i tratti che passano dentro il lago."""
+    # prima si infittisce: OSM attraversa il lago con un solo segmento, senza vertici in acqua
+    dense = [line[0]]
+    for a, b in zip(line, line[1:]):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.001))
+        dense += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(1, n + 1)]
+    parts, cur, last = [], [], None
+    for p in dense:
+        if inside(p, ring):
+            if cur:
+                parts.append(cur + [p])     # il primo punto in acqua chiude il fiume sulla riva
+            cur, last = [], p
+        else:
+            if not cur and parts:
+                cur = [last]
+            cur.append(p)
+    parts.append(cur)
+    return [c for c in parts if len(c) > 2]
+
+
 def simp_line(coords, tol):
-    out = dp([(x, y) for x, y in coords], tol)
+    out = dp_fine([(x, y) for x, y in coords], tol)
     return [[rd(x), rd(y)] for x, y in out]
 
 
@@ -334,6 +385,8 @@ def load_geometry(geo_dir, place, res, kind):
     if not gf:
         return None
     order = ["simplified_precise", "precise", "simplified_geometry", "geometry"]
+    if kind == "line":       # i fiumi a piena risoluzione: la versione "simplified" ha circa 100 punti
+        order = ["precise", "geometry", "simplified_precise", "simplified_geometry"]
     fid = None
     for r in order:
         if r in roles:
@@ -355,9 +408,11 @@ def load_geometry(geo_dir, place, res, kind):
     return None
 
 
-def pack_geometry(g, kind):
+def pack_geometry(g, kind, lake=None):
     if kind == "line":
         lines = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
+        if lake:
+            lines = [s for l in lines for s in outside_ring([(x, y) for x, y in l], lake)]
         out = [simp_line(l, 0.004) for l in lines if len(l) > 1]
         out = [l for l in out if len(l) > 1]
         return {"t": "L", "c": out} if out else None
@@ -463,7 +518,7 @@ def build(args):
             kind = "line" if ptype in LINE_TYPES else ("area" if ptype in AREA_TYPES else None)
             if kind:
                 g = load_geometry(geo, a, best_res, kind)
-                pg = pack_geometry(g, kind) if g else None
+                pg = pack_geometry(g, kind, water_ring(geo, "galilea")) if g else None
                 if pg:
                     geoms[a["id"]] = pg
                     rec["g"] = 1

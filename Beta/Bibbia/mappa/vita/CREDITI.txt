@@ -1,0 +1,2 @@
+Alberi e foglie: ez-tree di Daniel Greenheck (MIT).
+Ulivi, palme e animali: costruiti al volo da flora.js e fauna.js (fatti per questa mappa).

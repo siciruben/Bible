@@ -21,7 +21,11 @@ Uso:
     python3 tools/territories.py
 """
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_map_data import dp  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "Bibbia" / "mappa" / "data"
 
@@ -316,6 +320,48 @@ def snap_frame(z):
         t["c"] = out
 
 
+# ----------------------------------------------------------------------------- confini lungo il Giordano
+RIVER_SNAP = 0.09      # gradi: un lato con entrambi i capi cosi' vicini al Giordano ne segue il corso
+
+
+def jordan_axis():
+    """Giordano da nord a sud (dal tracciato di geo.json), attraverso il lago e la linea mediana del Mar Morto."""
+    parts = json.loads((DATA / "geo.json").read_text(encoding="utf-8"))["ae686c9"]["c"]
+    parts = [p if p[0][1] > p[-1][1] else p[::-1] for p in parts]
+    parts.sort(key=lambda p: -p[0][1])
+    line = [tuple(q) for p in parts for q in p]
+    line += [(35.52, 31.60), (35.49, 31.40), (35.47, 31.20), (35.42, 31.05)]
+    return dp(line, 0.0025)
+
+
+def follow_jordan(z, axis):
+    def nearest(v):
+        best = None
+        for i in range(len(axis) - 1):
+            d, t = _seg(v, axis[i], axis[i + 1])
+            if best is None or d < best[0]:
+                best = (d, i + t)
+        return best
+
+    def at(s):
+        i = min(int(s), len(axis) - 2)
+        t = s - i
+        return tuple(round(axis[i][k] + (axis[i + 1][k] - axis[i][k]) * t, 3) for k in (0, 1))
+
+    for terr in z:
+        c, out = terr["c"], []
+        near = [nearest(v) for v in c]
+        for k in range(len(c)):
+            j = (k + 1) % len(c)
+            on = near[k][0] < RIVER_SNAP
+            out.append(at(near[k][1]) if on else c[k])
+            if on and near[j][0] < RIVER_SNAP:
+                a, b = near[k][1], near[j][1]
+                mid = [axis[i] for i in range(int(min(a, b)) + 1, int(max(a, b)) + 1)]
+                out.extend(tuple(round(x, 3) for x in q) for q in (mid if a < b else mid[::-1]))
+        terr["c"] = [q for n, q in enumerate(out) if q != out[n - 1]]
+
+
 # ----------------------------------------------------------------------------- audit su terraferma
 # coppie (interno, esterno): l'interno sta dentro l'esterno per costruzione, non e' una sovrapposizione
 NESTED = {"persia-500": {("Transeufratene", "Persia"), ("Samaria", "Transeufratene"), ("Yehud", "Transeufratene"),
@@ -409,8 +455,10 @@ def main():
         if p.get("ll"):
             coord.setdefault(p["n"], p["ll"])
 
+    axis = jordan_axis()
     for f in FRAMES:
         snap_frame(f["z"])
+        follow_jordan(f["z"], axis)
 
     bad = 0
     by = {f["id"]: {t["n"]: t for t in f["z"]} for f in FRAMES}
@@ -455,7 +503,7 @@ def main():
         out["frames"].append({
             "id": f["id"], "era": f["era"], "t": f["t"], "y": f["y"],
             "z": [{"n": t["n"], "h": t["h"], "p": t["p"], "l": list(t["l"]) if t["l"] else None,
-                   "c": [[round(x, 2), round(y, 2)] for x, y in t["c"]]} for t in f["z"]],
+                   "c": [[round(x, 3), round(y, 3)] for x, y in t["c"]]} for t in f["z"]],
         })
     (DATA / "territories.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(FRAMES)} fotogrammi, {sum(len(f['z']) for f in FRAMES)} territori, {len(CHECKS)} controlli superati")

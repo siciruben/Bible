@@ -54,7 +54,8 @@ function luogoMappa(e,bi,c,v1){
 /* coordinate di base.json: primo punto intero, poi differenze */
 function geometria(b){
   const punti=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/b.q,y/b.q]);}return o;};
-  return{land:b.land.map(p=>p.map(punti)),lakes:b.lakes.map(p=>p.map(punti)),rivers:b.rivers.map(r=>punti(r.p))};
+  /* base.json ha tre livelli di dettaglio: qui serve solo il piu' fine (disegnarli tutti li sovrappone) */
+  return{land:[b.land[2].map(punti)],lakes:[b.lakes[2].map(punti)],rivers:b.rivers.map(r=>punti(r.p))};
 }
 function luogo(e){
   if(!e||!e.l)return null;

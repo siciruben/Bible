@@ -525,6 +525,14 @@ html{background:var(--bg)}
 /* ===== v11: abbreviazione tra le frecce (mobile), colore evidenziazione immediato e senza bordo ===== */
 .v.sel[data-hl="yellow"]{background:var(--hl-yellow)}.v.sel[data-hl="green"]{background:var(--hl-green)}.v.sel[data-hl="blue"]{background:var(--hl-blue)}.v.sel[data-hl="pink"]{background:var(--hl-pink)}
 .v,.v.sel{transition:none}
+/* poesia, citazioni e traduzione: il versetto va a capo da solo, ma si colora riga per riga come il resto */
+.v.poem,.v.tv{background:none!important;text-decoration:none!important}
+.v:is(.poem,.tv) .vt{border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v:is(.poem,.tv):hover .vt{background:rgba(120,120,128,.10)}
+.v:is(.poem,.tv).sel .vt{background:var(--sel)}
+.v:is(.poem,.tv)[data-hl="yellow"] .vt{background:var(--hl-yellow)}.v:is(.poem,.tv)[data-hl="green"] .vt{background:var(--hl-green)}.v:is(.poem,.tv)[data-hl="blue"] .vt{background:var(--hl-blue)}.v:is(.poem,.tv)[data-hl="pink"] .vt{background:var(--hl-pink)}
+.v.flash:is(.poem,.tv){animation:none}
+.v.flash:is(.poem,.tv) .vt{animation:verseflash 1.3s ease-out forwards}
 #titleab{display:none}
 @media (max-width:760px){
   #titlebtn{display:flex;flex:1;justify-content:center;padding:6px 4px}
@@ -1454,8 +1462,8 @@ body.home-on #navpill{visibility:hidden}
 .msep[hidden]{display:none}
 /* computer e tablet: gli strumenti meno usati stanno nel menu ⋯ (in barra solo mentre sono attivi) */
 @media (min-width:761px){
-  #bar #trbtn,#bar #offtop,#bar #inkbtn{display:none!important}
-  #bar #trbtn[aria-pressed="true"]:not([hidden]){display:inline-flex!important}
+  #bar #offtop,#bar #inkbtn{display:none!important}
+  #bar #trbtn:not([hidden]){display:inline-flex!important}
   body.ink-on #bar #inkbtn{display:grid!important}
 }
 /* telefono: pillola compatta a sinistra, le altre pillole scorrono in orizzontale */
@@ -2638,9 +2646,9 @@ function verseNode(t,v,id,c){
   if(tr){
     const cached=trCached(curVi(),id,c),it=cached&&cached[v-1];
     const o=h('span',{class:'tv-o'});richInto(o,t);
-    sp.append(vn,h('span',{class:'tv-it tv-wait','aria-hidden':'true'}),h('span',{class:'tv-o tv-original-wait','aria-hidden':'true'}));
+    sp.append(h('span',{class:'vt'},vn,h('span',{class:'tv-it tv-wait','aria-hidden':'true'}),h('span',{class:'tv-o tv-original-wait','aria-hidden':'true'})));
   }
-  else if(poem){t.split('\n').forEach((ln,i)=>{const l=h('span',{class:'ln'});if(i===0)l.append(vn);richInto(l,ln);sp.append(l);});}
+  else if(poem){t.split('\n').forEach((ln,i)=>{const l=h('span',{class:'ln'}),x=h('span',{class:'vt'});if(i===0)x.append(vn);richInto(x,ln);l.append(x);sp.append(l);});}
   else{sp.append(vn);richInto(sp,t);}
   if(store.nt[k]||store.ntm&&store.ntm[k]||store.bm[k])sp.append(h('span',{class:'mark',title:'Nota o segnalibro'}));
   sp.append(' ');
@@ -2838,7 +2846,7 @@ function comChapter(cid,bid,c){
   const p=comLibro(cid,bid).then(libro=>{
     const j=libro[c];if(!j)return [];
     const ch=j.chapter||j,arr=ch.content||j.content||[];
-    return arr.map(e=>{const a=e.verse_start!=null?e.verse_start:(e.number!=null?e.number:e.verse),b=e.verse_end!=null?e.verse_end:a;return {a:+a,b:+b,t:comText(e.content!=null?e.content:e.text).trim()};}).filter(e=>e.a>0&&e.t);
+    return arr.map(e=>{const a=e.verse_start!=null?e.verse_start:(e.number!=null?e.number:e.verse),b=e.verse_end!=null?e.verse_end:a;return {a:+a,b:+b,t:comText(e.content!=null?e.content:e.text).trim(),x:e.extra};}).filter(e=>e.a>0&&e.t);
   });
   comMem.set(k,p);p.catch(()=>comMem.delete(k));return p;
 }
@@ -2890,7 +2898,7 @@ async function paneComments(){
       catch(err){if(alive()){orig();body.append(trAvviso(paint));}}
     };
     paint();
-    return h('div',{class:'card'},h('div',{class:'vhead'},h('h4',{},an+rng)),body,more);
+    return h('div',{class:'card'},h('div',{class:'vhead'},h('h4',{},an+rng)),body,more,e.x&&window.xrefTavole?xrefTavole(e.x,B.findIndex(b=>b.id===id),c):null);
   };
   [...chips.children].forEach(b=>b.disabled=true);
   pane.replaceChildren(verseCard(),chips,list);
@@ -4108,7 +4116,7 @@ if(SW_OK){
    toglie la copia dell'app salvata sul dispositivo e la riscarica, cosi' alla riapertura parte la versione nuova.
    I dati scaricati per l'uso offline (cache "data") restano. */
 (function(){
-  const APP_BUILD='2026-12-25T23:00:00+01:00';
+  const APP_BUILD='2026-12-27T19:43:00+01:00';
   const btn=document.getElementById('appupdatebtn'),hint=document.getElementById('appupdatehint');if(!btn)return;
   const say=t=>{hint.textContent=t;};
   /* impronta (ETag o data di modifica) della pagina online: letta all'apertura e riletta al tocco su Aggiorna.
@@ -5323,9 +5331,9 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   #home#home #hrecent .ex{font:400 17px/1.55 var(--serif);white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
-<script src="barre.js?v=163"></script>
+<script src="barre.js?v=164"></script>
 <script src="sfuma.js?v=203"></script>
-<script src="home-g.js?v=187"></script>
+<script src="home-g.js?v=188"></script>
 <style>
 /* Piani di lettura: si aprono dal pulsante nella barra, non stanno piu' nella Home */
 #plpop#plpop{width:min(380px,calc(100vw - 24px));padding:18px}
@@ -5387,7 +5395,7 @@ body.nav-open .scrim,body.pop-open .scrim{background:transparent!important;-webk
   html:has(body.nav-open) #sfuma,html:has(body.search-open) #sfuma,html:has(body.pop-open) #sfuma,html:has(#insp.open.tall) #sfuma{display:none}
 }
 </style>
-<script src="padri.js?v=228" defer></script>
-<script src="xref.js?v=230" defer></script>
+<script src="padri.js?v=233" defer></script>
+<script src="xref.js?v=234" defer></script>
 </body>
 </html>

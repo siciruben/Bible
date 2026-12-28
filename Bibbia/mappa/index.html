@@ -310,6 +310,28 @@ body{touch-action:manipulation}
 #boot .sp{width:26px;height:26px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#panel,#toast{transition:none}.sp{animation:none}}
+.mbar{position:absolute;z-index:7;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 62px + var(--topx,0px));display:flex;gap:4px;align-items:center;padding:6px 8px 6px 16px;border-radius:99px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px;white-space:nowrap}
+.mbar[hidden]{display:none}
+.mbar button{border:0;background:none;color:inherit;font:inherit;padding:6px 8px;border-radius:99px;cursor:pointer}
+.mbar button:disabled{opacity:.4;cursor:default}
+.mbar .end{color:var(--accent);font-weight:700}
+@media(min-width:820px){.mbar{top:auto;bottom:24px;left:62%;font-size:14px}}
+/* barre degli strumenti: stanno nello spazio libero accanto al pannello e vanno a capo se serve */
+.mbar{left:var(--bl,0px)!important;right:var(--br,0px);transform:none!important;margin:0 auto;width:max-content;max-width:calc(100% - var(--bl,0px) - var(--br,0px));box-sizing:border-box;flex-wrap:wrap;justify-content:center;white-space:nowrap;border-radius:18px!important}
+#pbar{padding:6px 8px}
+#pbar .gr{display:flex;align-items:center;gap:4px}
+#pbar .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+#pbar.stretta .sep{display:none}
+#pbar .ib{width:38px;height:38px;padding:0;border-radius:11px;display:grid;place-items:center}
+#pbar .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pbar .ib[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+#pbar .sw{width:24px;height:24px;margin:0 3px;padding:0;border-radius:50%;border:2px solid var(--line)}
+#pbar .sw[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+#pbar input{width:70px}
+/* sul telefono restano solo gli strumenti di prima, più la foto */
+#ctl #shot{display:grid}
+@media(max-width:760px),(pointer:coarse) and (max-height:500px){#ctl #only,#ctl #pen,#ctl #route,.mbar{display:none!important}}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}   /* c'è già la nostra x */
 </style>
 <style>
 /* pulsanti da 40px come nel resto dell'app, icone nel colore dominante */
@@ -339,6 +361,8 @@ body{touch-action:manipulation}
 #pback,#fback{width:40px;height:40px;padding:0;flex:none;display:grid;place-items:center;border:0;border-radius:999px;background:var(--bg2);color:var(--ink2)}
 #pback svg,#fback svg{width:20px!important;height:20px!important;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #pbacklbl{display:none}
+/* «Salva immagine»: solo su PC */
+@media(min-width:820px){#fback{display:none}} /* su PC la freccia è già dentro il pannello */
 /* chiusura del pannello: cerchio come la freccia */
 #phide{width:40px;height:40px;flex:none;border-radius:999px;background:var(--bg2);color:var(--ink2)}
 #phide:hover{color:var(--accent)}
@@ -348,6 +372,35 @@ body{touch-action:manipulation}
   .phead{padding:11px 11px 0}
   body:not(.phidden) #eraflag{display:none}
 }
+/* selettore Mappa / 3D / A piedi */
+#vsw{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:24px;background:var(--bg);box-shadow:0 2px 12px rgba(0,0,0,.18);white-space:nowrap}
+#vsw button{border:0;background:none;color:var(--ink2);font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:20px;cursor:pointer;touch-action:manipulation}
+#vsw button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media(min-width:820px){#vsw{left:calc(50% + 179px)}#vsw button{padding:8px 20px}body.phidden #vsw{left:50%}}
+/* epoche: sul telefono in seconda riga, a filo del pulsante indietro. Su PC si vedono solo a pannello chiuso:
+   sulla stessa riga del pulsante che lo riapre, o subito sotto se la finestra e' stretta */
+#app #eraflag{top:calc(env(safe-area-inset-top) + 68px + var(--topx,0px));left:12px}
+@media(min-width:820px){#app #eraflag{left:23px;max-width:calc(100% - 100px)}}
+@media(min-width:1000px){#app #eraflag{box-sizing:border-box;top:calc(env(safe-area-inset-top) + 23px + var(--topx,0px));height:42px;left:73px;max-width:calc(50% - 208px)}}
+.vframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#222a33}
+.vframe[hidden]{display:none}
+#ctl #bussola[hidden],#ctl #piega[hidden]{display:none}
+#ctl .solo3d{display:none}
+body.vista-tre #ctl .solo3d{display:grid}
+#ctl #rec.on{background:#c0392b;color:#fff;animation:rec 1s ease-in-out infinite alternate}
+@keyframes rec{to{opacity:.6}}
+#ctl #piega{font:700 14px Inter,system-ui,sans-serif}
+body.vista #scale,body.vista #attr{display:none!important}
+body.vista #ctl #only,body.vista #ctl #pen,body.vista #ctl #route,body.vista #ctl #shot{display:none!important}
+body.vista #o-relief,body.vista #o-style,body.vista #r-int,body.vista #r-tint,body.vista #o-depth,body.vista #o-borders,body.vista #o-grid{display:none}
+body.vista-piedi #ctl .cg,body.vista-piedi #ctl #lbtn,body.vista-piedi #eraflag{display:none!important}
+/* allineamento: una sola colonna larga 42 a destra, e in alto tutto sulla stessa riga */
+#app #ctl{width:42px;align-items:center;top:calc(env(safe-area-inset-top) + 16px + var(--topx,0px))}
+#app #ctl .cg{width:42px;flex:none}
+#app #ctl>.cb,#app #fback,#app #pshow{width:42px;height:42px;flex:none}
+#app #vsw{box-sizing:border-box;height:42px;align-items:stretch}
+#app #vsw button{padding-top:0;padding-bottom:0}
+@media(min-width:820px){#app #ctl,#app #vsw,#app #pshow,#app #layers{top:calc(env(safe-area-inset-top) + 23px + var(--topx,0px))}#app #pshow{left:23px}}
 </style>
 <script>/* colore della barra della finestra: segue subito il tema, e viene rimesso quando si torna su una pagina rimasta in memoria */
 (()=>{const agg=()=>{const m=document.getElementById('tc'),c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!m||!c)return;m.content=c;m.remove();document.head.append(m);};
@@ -362,13 +415,25 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
   <div id="eraflag" hidden role="status"></div>
   <button id="pshow" class="cb" aria-label="Mostra il pannello" title="Mostra il pannello (P)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg></button>
 
-  <div id="ctl">
+  <div class="mbar" id="rbar" hidden><b id="rinfo" aria-live="polite"></b><button type="button" id="rundo">Annulla punto</button><button type="button" id="rclear">Cancella</button><button type="button" class="end" id="rend">Fine</button></div>
+<div class="mbar" id="obar" hidden><b id="oinfo" aria-live="polite"></b><button type="button" id="oall">Mostra tutti</button><button type="button" id="oreg" aria-pressed="false">Mostra regioni</button><button type="button" class="end" id="oend">Fine</button></div>
+<div class="mbar" id="pbar" hidden role="toolbar" aria-label="Strumenti penna"><span class="gr"><button type="button" class="ib" id="mpen" aria-label="Penna" title="Penna"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button type="button" class="ib" id="mhl" aria-label="Evidenziatore" title="Evidenziatore"><svg viewBox="0 0 24 24"><path d="M9 15l-1 4 4-1 8-8-3-3z"/><path d="M4 21h6"/></svg></button><button type="button" class="ib" id="mer" aria-label="Gomma" title="Gomma"><svg viewBox="0 0 24 24"><path d="M20 20H9L4 15a1.5 1.5 0 0 1 0-2l8-8a1.5 1.5 0 0 1 2 0l5 5a1.5 1.5 0 0 1 0 2l-7 8"/></svg></button></span><span class="sep"></span><span class="gr"><button type="button" class="sw" data-c="ink" aria-label="Colore nero" style="background:var(--ink)"></button><button type="button" class="sw" data-c="#d93025" aria-label="Colore rosso" style="background:#d93025"></button><button type="button" class="sw" data-c="#1a73e8" aria-label="Colore blu" style="background:#1a73e8"></button><button type="button" class="sw" data-c="#188038" aria-label="Colore verde" style="background:#188038"></button><button type="button" class="sw" data-c="#e8a200" aria-label="Colore giallo" style="background:#e8a200"></button><input type="range" id="msize" min="1" max="10" step="1" aria-label="Spessore" title="Spessore"></span><span class="sep"></span><span class="gr"><button type="button" class="ib" id="mundo" aria-label="Annulla" title="Annulla"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="ib" id="mredo" aria-label="Ripeti" title="Ripeti"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button type="button" class="ib" id="mclear" aria-label="Cancella tutto" title="Cancella tutto"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button><button type="button" class="ib" id="mend" aria-label="Chiudi penna" title="Chiudi penna"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+<div id="ctl">
     <div class="cg">
       <button class="cb" id="zin" aria-label="Ingrandisci"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="cb" id="zout" aria-label="Riduci"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     </div>
+    <button class="cb" id="bussola" hidden aria-label="Guarda verso nord" title="Guarda verso nord"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><g id="ago"><path d="M12 4.5l3 7.5H9z" fill="#c0392b" stroke="none"/><path d="M12 19.5L9 12h6z" fill="currentColor" stroke="none" opacity=".45"/></g></svg></button>
+    <button class="cb" id="piega" hidden aria-label="Guarda dall’alto" title="Guarda dall’alto">2D</button>
     <button class="cb" id="home" aria-label="Terra d'Israele"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg></button>
     <button class="cb" id="lbtn" aria-label="Livelli e legenda" aria-expanded="false" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+    <button class="cb" id="only" aria-pressed="false" aria-label="Solo i miei luoghi" title="Solo i miei luoghi"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M9 10l2 2 4-4"/></svg></button>
+    <button class="cb" id="pen" aria-pressed="false" aria-label="Evidenziatore" title="Evidenziatore"><svg class="i" viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6v-5zM4 21h16"/></svg></button>
+    <button class="cb" id="route" aria-pressed="false" aria-label="Disegna un percorso" title="Disegna un percorso"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg></button>
+    <button class="cb" id="shot" aria-label="Salva l’immagine della mappa" title="Salva l’immagine della mappa"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.500a2 2 0 0 1 2-2h1.500l1.500-2h6l1.500 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.500"/></svg></button>
+    <button class="cb solo3d" id="cine" aria-pressed="false" aria-label="Cinema" title="Cinema (C)"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM4 10l-1-4 15-3 1 4zM8 5l3 4M13 4l3 4"/></svg></button>
+    <button class="cb solo3d" id="rec" aria-pressed="false" aria-label="Registra video" title="Registra video"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button>
+    <button class="cb solo3d" id="nomi" aria-pressed="false" aria-label="Nascondi le scritte" title="Nascondi le scritte"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-7 7zM7.5 8.5h.01"/></svg></button>
   </div>
 
   <div id="layers" hidden role="dialog" aria-label="Livelli e legenda">
@@ -385,7 +450,7 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
     <h4>Legenda</h4>
     <div class="legend" id="legend"></div>
     <hr>
-    <div class="cr">Luoghi e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0). Cartografia: Natural Earth. Rilievo: Esri. Quote e fondali: Terrain Tiles (Mapzen, AWS).</div>
+    <div class="cr">Luoghi e coordinate: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0). Coste: <a href="https://www.soest.hawaii.edu/pwessel/gshhg/" target="_blank" rel="noopener">GSHHG</a> (LGPL). Laghi e fiumi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL); coste antiche: <a href="https://awmc.unc.edu" target="_blank" rel="noopener">Ancient World Mapping Center</a> (ODbL), tratteggiate perché ricostruite; confini moderni: Natural Earth. Rilievo: Esri. Quote e fondali: Terrain Tiles (Mapzen, AWS).</div>
   </div>
 
   <aside id="panel" aria-label="Luoghi e itinerari">
@@ -408,11 +473,13 @@ agg();addEventListener('pageshow',()=>{agg();setTimeout(agg,300);});addEventList
   </nav>
 
   <div id="scale"><span id="scaletx"></span><i id="scalebar"></i></div>
-  <div id="attr">© <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> CC BY 4.0 · Natural Earth</div>
+  <div id="attr">© <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> CC BY 4.0 · © OpenStreetMap · GSHHG</div>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="boot"><div><div class="sp"></div>Carico la mappa…</div></div>
 </div>
 
+<script src="stile.js?v=5"></script>
+<script src="viste.js?v=8"></script>
 <script>
 'use strict';
 (() => {
@@ -498,7 +565,7 @@ const S = {
 };
 let P = [], byId = new Map(), books = [], types = {}, GEO = {}, JR = [], BASE = null, NP = 0;
 let hits = [];
-let PER = null, TER = null, lastLand = null;      // epoche (data/periods.json): facoltativo, se manca il filtro non compare
+let PER = null, TER = null, COASTS = [], lastLand = null;      // epoche (data/periods.json): facoltativo, se manca il filtro non compare
 
 /* =====================================================================
    Dati
@@ -506,7 +573,8 @@ let PER = null, TER = null, lastLand = null;      // epoche (data/periods.json):
 async function loadAll() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [pl, geo, jr, base, per, ter] = await Promise.all([get('data/places.json'), get('data/geo.json'), get('data/journeys.json'), get('data/base.json'), opt('data/periods.json'), opt('data/territories.json')]);
+  const [pl, geo, jr, base, per, ter, cst] = await Promise.all([get('data/places.json'), get('data/geo.json'), get('data/journeys.json'), get('data/base.json'), opt('data/periods.json'), opt('data/territories.json'), opt('data/coasts.json')]);
+  if (cst) COASTS = cst.coasts.map(c => ({ eras: c.eras, lake: c.t === 'lake', w: c.w.map(r => unpack(r, cst.q)), l: c.l.map(r => unpack(r, cst.q)) }));
   books = pl.books; types = pl.types; P = pl.places; JR = jr; PER = per; TER = ter;
   prepare(geo, base);
 }
@@ -680,11 +748,13 @@ function viewBounds(m = 0) {
 }
 const inter = (b, v) => !(b[2] < v[0] || b[0] > v[2] || b[3] < v[1] || b[1] > v[3]);
 
+let viste = null;
 /* spostamento animato della vista */
 function flyTo(u, v, z, ms = 900, usePad = true) {
   cancelAnim();
   const pd = usePad ? pad() : { l: 0, r: 0, t: 0, b: 0 };
   z = clamp(z, S.minZ, S.maxZ);
+  if (viste && viste.attiva()) { viste.vai(u, v, z); ms = 0; }      // in 3D e a piedi si sposta la vista aperta, e la mappa la segue
   const s1 = 256 * Math.pow(2, z);
   const cx = (S.W + pd.l - pd.r) / 2, cy = (S.H + pd.t - pd.b) / 2;
   let tu = u - (cx - S.W / 2) / s1, tv = v - (cy - S.H / 2) / s1;
@@ -771,7 +841,7 @@ function drawMoving() {
   drawVignette();
   updateScale();
 }
-const dirty = () => { S.dirty = true; kick(); };
+const dirty = () => { S.dirty = true; kick(); if (viste) viste.ridisegna(); };
 
 /* =====================================================================
    Rilievo: ombreggiatura Esri (Hillshade o Shaded Relief) + colori per
@@ -790,7 +860,8 @@ function tile(src, z, x, y) {
   const k = src + '/' + z + '/' + x + '/' + y; let t = tiles.get(k);
   if (t) { tiles.delete(k); tiles.set(k, t); return t; }
   if (tiles.size > 700) { const first = tiles.keys().next().value; tiles.delete(first); }
-  const img = new Image(); t = { img, ok: false, err: false };
+  const img = new Image(); img.crossOrigin = 'anonymous';   // senza, la tela risulta "sporca" e non si può salvare
+  t = { img, ok: false, err: false };
   img.onload = () => { t.ok = true; tileDirty(); };
   img.onerror = () => {
     t.err = true;
@@ -805,8 +876,8 @@ function tileRect(x, y, n) {
   const X0 = Math.floor(toX(x / n)), X1 = Math.floor(toX((x + 1) / n)), Y0 = Math.floor(toY(y / n)), Y1 = Math.floor(toY((y + 1) / n));
   return [X0, Y0, Math.max(1, X1 - X0), Math.max(1, Y1 - Y0)];
 }
-function eachTile(vb, tzMin, tzMax, fn) {
-  let tz = clamp(Math.round(S.z + .2), tzMin, tzMax), n, x0, x1, y0, y1;
+function eachTile(vb, tzMin, tzMax, fn, extra = 0) {
+  let tz = clamp(Math.round(S.z + .2 + extra), tzMin, tzMax), n, x0, x1, y0, y1;
   for (;;) {               // schermi grandi: se servono troppe tessere si sale di un livello (meno tessere, piu' grandi)
     n = Math.pow(2, tz);
     x0 = Math.floor(vb[0] * n); x1 = Math.floor(vb[2] * n); y0 = Math.floor(vb[1] * n); y1 = Math.floor(vb[3] * n);
@@ -860,7 +931,9 @@ const online = () => navigator.onLine !== false;
 function drawRelief(vb, src) {
   if (!prefs.relief || prefs.relief_failed || S.z < 4.2 || !online()) return;
   const peek = (z, x, y) => { const t = tiles.get(src + '/' + z + '/' + x + '/' + y); return t && t.ok ? t.img : null; };
-  eachTile(vb, 4, 11, (tz, x, y, r) => { tile(src, tz, x, y); paintTile(peek, tz, x, y, r); });
+  // fino a 13: oltre, i dati di partenza (circa 30 m) non aggiungono dettaglio;
+  // sugli schermi densi (telefoni) un livello in piu', cosi' l'ombra non sfoca
+  eachTile(vb, 4, 13, (tz, x, y, r) => { tile(src, tz, x, y); paintTile(peek, tz, x, y, r); }, S.dpr >= 1.5 ? 1 : 0);
 }
 
 /* --- altimetria (Terrarium: quota = R*256 + G + B/256 - 32768, in metri) --- */
@@ -933,7 +1006,7 @@ function terrCanvases(t) {
 function drawTerr(vb, kind) {
   if (terrOff || !online()) return;
   const peek = (z, x, y) => { const t = terr.get(z + '/' + x + '/' + y); return t && t.ok ? terrCanvases(t)[kind] : null; };
-  eachTile(vb, 3, 11, (tz, x, y, r) => { terrTile(tz, x, y); paintTile(peek, tz, x, y, r); });
+  eachTile(vb, 3, 12, (tz, x, y, r) => { terrTile(tz, x, y); paintTile(peek, tz, x, y, r); });
 }
 
 /* =====================================================================
@@ -999,7 +1072,7 @@ function drawGround(vb, lod) {
   const shadeOn = prefs.relief && !prefs.relief_failed && S.z >= 4.2 && prefs.rint > 0 && on;
   if (!main) return paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn);
   const key = [S.u, S.v, S.z, S.W, S.H, S.dpr, gver, pal.sea, pal.sea2, pal.land, pal.coast, pal.dark ? 1 : 0, rs, seaTerr ? 1 : 0, prefs.rdepth ? 1 : 0,
-    tintOn ? prefs.rtint : 0, shadeOn ? prefs.rint : 0].join('|');
+    tintOn ? prefs.rtint : 0, shadeOn ? prefs.rint : 0, S.era].join('|');
   const real = ctx;
   if (gc.key !== key || !gc.fin) {
     const fin = sizedCanvas(gc, 'fin', cv.width, cv.height), g = fin.getContext('2d', { alpha: false });
@@ -1010,20 +1083,136 @@ function drawGround(vb, lod) {
   real.save(); real.setTransform(1, 0, 0, 1, 0, 0); real.drawImage(gc.fin, 0, 0); real.restore();
   return gc.path;
 }
+/* Le coste hanno decine di migliaia di punti: si saltano quelli fuori vista (tre punti di fila
+   dallo stesso lato esterno) e quelli a meno di mezzo pixel dal precedente. */
+function coastRing(path, a, vb) {
+  const side = i => (a[i] < vb[0] ? 1 : a[i] > vb[2] ? 2 : 0) | (a[i + 1] < vb[1] ? 4 : a[i + 1] > vb[3] ? 8 : 0);
+  let x = toX(a[0]), y = toY(a[1]), prev = side(0);
+  const pts = [x, y];
+  for (let i = 2; i < a.length; i += 2) {
+    const s = side(i);
+    if (i + 2 < a.length && (prev & s & side(i + 2))) continue;
+    const nx = toX(a[i]), ny = toY(a[i + 1]);
+    if (!s && Math.abs(nx - x) + Math.abs(ny - y) < .5) continue;
+    pts.push(nx, ny); x = nx; y = ny; prev = s;
+  }
+  const n = pts.length;
+  if (ST.curve && n >= 6 && forza() > 0) {
+    // si arrotondano solo gli angoli, entro pochi pixel: i lati lunghi (anche fuori vista) restano al loro posto
+    const R = 28, m = n / 2;
+    for (let j = 0; j < m; j++) {
+      const i = 2 * j, p = 2 * ((j + m - 1) % m), q = 2 * ((j + 1) % m);
+      const X = pts[i], Y = pts[i + 1];
+      const lp = Math.hypot(pts[p] - X, pts[p + 1] - Y) || 1, lq = Math.hypot(pts[q] - X, pts[q + 1] - Y) || 1;
+      const tp = Math.min(.5, R / lp), tq = Math.min(.5, R / lq);
+      const ax = X + (pts[p] - X) * tp, ay = Y + (pts[p + 1] - Y) * tp;
+      if (j) path.lineTo(ax, ay); else path.moveTo(ax, ay);
+      path.quadraticCurveTo(X, Y, X + (pts[q] - X) * tq, Y + (pts[q + 1] - Y) * tq);
+    }
+  } else {
+    path.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < n; i += 2) path.lineTo(pts[i], pts[i + 1]);
+  }
+  path.closePath();
+}
+/* ---- stile da vicino (regole in stile.js) ---- */
+const ST = window.STILE;
+const forza = () => { const t = clamp((S.z - ST.zoom[0]) / (ST.zoom[1] - ST.zoom[0]), 0, 1); return t * t * (3 - 2 * t); };
+const morbido = (f, q) => 1 + (q - 1) * f;       // da 1 (lontano) a q (vicino)
+function lakesPath(vb, lod) {
+  const path = new Path2D();
+  for (const r of BASE.lakes[lod]) if (inter(r.b, vb)) coastRing(path, r.p, vb);
+  return path;
+}
+function ancientPath(vb) {                        // acqua antica dell'epoca scelta: vale come acqua vera
+  const path = new Path2D();
+  for (const c of COASTS) if (c.eras.includes(S.era)) for (const r of c.w) if (inter(r.b, vb)) coastRing(path, r.p, vb);
+  return path;
+}
+let grana = null;
+function paintGrain(g, k) {                       // trama fine sulla terra, ancorata al terreno
+  if (!grana) {
+    grana = document.createElement('canvas'); grana.width = grana.height = 128;
+    const c = grana.getContext('2d'), im = c.createImageData(128, 128);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < im.data.length; i += 4) { const v = rnd() < .5 ? 0 : 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = rnd() * 26; }
+    c.putImageData(im, 0, 0);
+  }
+  const mod = x => ((x % 128) + 128) % 128, dx = mod(toX(0)), dy = mod(toY(0));
+  g.save(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = k;
+  g.translate(dx, dy); g.fillStyle = g.createPattern(grana, 'repeat'); g.fillRect(-dx, -dy, S.W, S.H); g.restore();
+}
+/* Mare, onde e sabbia nascono da una sola mappa delle distanze dalla riva (terra meno laghi e
+   acqua antica): cosi' isole, laghi e coste ricostruite si raccordano senza tagli. */
+const BORDO = 64;
+function paintShore(gc, landPath, lakes, old, k) {
+  const m = .5, w = Math.ceil((S.W + 2 * BORDO) * m), h2 = Math.ceil((S.H + 2 * BORDO) * m), N = w * h2;
+  const mk = sizedCanvas(gc, 'mask', w, h2), g = mk.getContext('2d', { willReadFrequently: true });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h2);
+  g.setTransform(m, 0, 0, m, BORDO * m, BORDO * m); g.fillStyle = '#000';
+  g.fill(landPath, 'evenodd');
+  g.globalCompositeOperation = 'destination-out'; g.fill(lakes, 'evenodd'); g.fill(old);
+  g.globalCompositeOperation = 'source-over';
+  const a = g.getImageData(0, 0, w, h2).data, terra = new Uint8Array(N);
+  for (let i = 0; i < N; i++) terra[i] = a[i * 4 + 3] > 127 ? 1 : 0;
+  // distanza (approssimata, due passate) di ogni punto dal punto piu' vicino dell'altro tipo
+  const d = new Float32Array(N).fill(1e4);
+  const passo = (i, j, c) => { const v = (terra[i] === terra[j] ? d[j] : 0) + c; if (v < d[i]) d[i] = v; };
+  for (let y = 0; y < h2; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (x) passo(i, i - 1, 1);
+    if (y) { passo(i, i - w, 1); if (x) passo(i, i - w - 1, 1.414); if (x < w - 1) passo(i, i - w + 1, 1.414); }
+  }
+  for (let y = h2 - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+    const i = y * w + x;
+    if (x < w - 1) passo(i, i + 1, 1);
+    if (y < h2 - 1) { passo(i, i + w, 1); if (x) passo(i, i + w - 1, 1.414); if (x < w - 1) passo(i, i + w + 1, 1.414); }
+  }
+  const tema = ST.temi[document.documentElement.getAttribute('data-theme')] || ST.temi[pal.dark ? 'dark' : 'light'];
+  const base = rgbHex(pal.sea), riva = rgb(mixc(base, ...tema.riva)), largo = rgb(mixc(base, ...tema.largo));
+  const onda = rgb(tema.onda), sab = rgb(tema.sabbia), M = ST.mare, R = ST.riva;
+  const im = g.createImageData(w, h2), o = im.data;
+  for (let i = 0; i < N; i++) {
+    const dist = Math.max(0, d[i] - .5) / m, j = i * 4;
+    if (terra[i]) {
+      if (dist < R.sabbia) { o[j] = sab[0]; o[j + 1] = sab[1]; o[j + 2] = sab[2]; o[j + 3] = 255 * R.forzaSabbia * (1 - dist / R.sabbia); }
+      continue;
+    }
+    const t = Math.min(1, dist / M.sfumatura), e = t * (2 - t);
+    let f = 0;
+    for (const [at, forzaOnda] of M.onde) { const q = 1 - Math.abs(dist - at) / M.spessoreOnda; if (q > 0) f = Math.max(f, q * forzaOnda); }
+    for (let c = 0; c < 3; c++) { const v = riva[c] + (largo[c] - riva[c]) * e; o[j + c] = v + (onda[c] - v) * f; }
+    o[j + 3] = 255;
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(im, 0, 0);
+  ctx.save(); ctx.globalAlpha = k; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(mk, -BORDO, -BORDO, w / m, h2 / m); ctx.restore();
+  // schiuma e linea di riva (vettoriali, quindi nitide), tolte dove l'acqua antica copre la terra di oggi
+  const ln = sizedCanvas(gc, 'ln', ctx.canvas.width, ctx.canvas.height), l = ln.getContext('2d');
+  l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, ln.width, ln.height);
+  l.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); l.lineJoin = 'round'; l.lineCap = 'round';
+  for (const [col, lw] of [[alpha(tema.schiuma, R.forzaSchiuma), R.schiuma], [tema.linea, R.linea]]) {
+    l.strokeStyle = col; l.lineWidth = lw; l.stroke(landPath); l.stroke(lakes);
+  }
+  l.globalCompositeOperation = 'destination-out'; l.fill(old);
+  l.globalCompositeOperation = 'source-over'; l.save(); l.clip(landPath, 'evenodd');      // riva antica dove oggi c'e' terra
+  for (const [col, lw] of [[alpha(tema.schiuma, R.forzaSchiuma), R.schiuma], [tema.linea, R.linea]]) { l.strokeStyle = col; l.lineWidth = lw; l.stroke(old); }
+  l.restore();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.drawImage(ln, 0, 0); ctx.restore();
+}
+
 function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
-  const W = S.W, H = S.H;
+  const W = S.W, H = S.H, k = forza();
   const landPath = new Path2D();
   for (const r of BASE.land[lod]) {
     if (!inter(r.b, vb)) continue;
-    const a = r.p; landPath.moveTo(toX(a[0]), toY(a[1]));
-    for (let i = 2; i < a.length; i += 2) landPath.lineTo(toX(a[i]), toY(a[i + 1]));
-    landPath.closePath();
+    coastRing(landPath, r.p, vb);
   }
   ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, W, H);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
   // profondita' del mare (la terra, disegnata dopo, copre le tessere che finiscono sotto di lei)
-  if (seaTerr) {
+  if (seaTerr && k < 1) {
     const q = Math.min(S.dpr, 1);
     if (q < S.dpr) {    // le tessere di quota sono gia' a bassa risoluzione: si compongono a risoluzione CSS e si ingrandiscono una volta sola
       const dst = ctx, lo = sizedCanvas(gc, 'ls', Math.round(S.W * q), Math.round(S.H * q)), g = lo.getContext('2d');
@@ -1032,14 +1221,14 @@ function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
       finally { ctx = dst; }
       dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.drawImage(lo, 0, 0, dst.canvas.width, dst.canvas.height); dst.restore();
     } else drawTerr(vb, 'sea');
-  } else if (prefs.rdepth) {
+  } else if (!seaTerr && prefs.rdepth && k < 1) {
     // senza rete: piattaforma costiera simulata con aloni sfumati
     ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .3 : .28); ctx.lineWidth = 30; ctx.stroke(landPath);
     ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .4 : .38); ctx.lineWidth = 20; ctx.stroke(landPath);
   }
   // alone costiero
-  ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .55 : .5); ctx.lineWidth = 14; ctx.stroke(landPath);
-  ctx.strokeStyle = alpha(pal.sea2, pal.dark ? .7 : .6); ctx.lineWidth = 7; ctx.stroke(landPath);
+  ctx.strokeStyle = alpha(pal.sea2, (pal.dark ? .55 : .5) * (1 - k)); ctx.lineWidth = 14; ctx.stroke(landPath);
+  ctx.strokeStyle = alpha(pal.sea2, (pal.dark ? .7 : .6) * (1 - k)); ctx.lineWidth = 7; ctx.stroke(landPath);
   if (!tintOn && !shadeOn) {
     ctx.fillStyle = pal.land; ctx.fill(landPath, 'evenodd');
   } else {
@@ -1051,11 +1240,11 @@ function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
     try {
       g.setTransform(low ? q : S.dpr, 0, 0, low ? q : S.dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       g.fillStyle = pal.land; g.fillRect(0, 0, W, H);
-      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium';
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
       const tint = () => {
         // chiaro: moltiplica sotto l'ombreggiatura; scuro: sopra, con fusione "color" (tinta/saturazione dei colori, luminosita' del rilievo)
         g.globalCompositeOperation = pal.dark ? 'color' : 'multiply';
-        g.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .85 : .9);
+        g.globalAlpha = clamp(prefs.rtint, 0, 1) * (pal.dark ? .85 : .9) * morbido(k, ST.terra.coloriVicino);
         drawTerr(vb, 'land');
       };
       const shade = () => {
@@ -1064,6 +1253,7 @@ function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
         g.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
         g.globalAlpha = rs === 'atlas' ? clamp(pal.dark ? .1 + prefs.rint * .3 : .3 + prefs.rint * .8, 0, .95)
           : clamp((pal.dark ? clamp(.17 + (S.z - 5) * .04, .17, .34) : clamp(.34 + (S.z - 5) * .07, .34, .68)) * rI, 0, .95);
+        g.globalAlpha *= morbido(k, ST.terra.rilievoVicino);
         drawRelief(vb, rs);
       };
       if (pal.dark) { if (shadeOn) shade(); if (tintOn) tint(); } else { if (tintOn) tint(); if (shadeOn) shade(); }
@@ -1079,7 +1269,9 @@ function paintGround(gc, vb, lod, rs, seaTerr, tintOn, shadeOn) {
     } finally { ctx = dst; }
     dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.drawImage(ll, 0, 0); dst.restore();
   }
-  ctx.strokeStyle = alpha(pal.coast, .95); ctx.lineWidth = .9; ctx.stroke(landPath);
+  if (k > 0 && ST.terra.grana > 0) { ctx.save(); ctx.clip(landPath, 'evenodd'); paintGrain(ctx, k * ST.terra.grana); ctx.restore(); }
+  if (k < 1) { ctx.strokeStyle = alpha(pal.coast, .95 * (1 - k)); ctx.lineWidth = .9; ctx.stroke(landPath); }
+  if (k > 0) paintShore(gc, landPath, lakesPath(vb, lod), ancientPath(vb), k);
   return landPath;
 }
 
@@ -1096,15 +1288,12 @@ function draw(offscreen) {
   lastLand = landPath; drawTerritories(landPath, vb);
 
   // ---- laghi e fiumi
-  const lakePath = new Path2D();
-  for (const r of BASE.lakes[lod]) {
-    if (!inter(r.b, vb)) continue;
-    const a = r.p; lakePath.moveTo(toX(a[0]), toY(a[1]));
-    for (let i = 2; i < a.length; i += 2) lakePath.lineTo(toX(a[i]), toY(a[i + 1]));
-    lakePath.closePath();
+  const k = forza();
+  if (k < 1) {          // da vicino i laghi li disegna gia' paintShore
+    const lakePath = lakesPath(vb, lod);
+    ctx.globalAlpha = 1 - k; ctx.fillStyle = pal.lake; ctx.fill(lakePath, 'evenodd');
+    ctx.strokeStyle = alpha(pal.coast, .8); ctx.lineWidth = .8; ctx.stroke(lakePath); ctx.globalAlpha = 1;
   }
-  ctx.fillStyle = pal.lake; ctx.fill(lakePath, 'evenodd');
-  ctx.strokeStyle = alpha(pal.coast, .8); ctx.lineWidth = .8; ctx.stroke(lakePath);
 
   const zf = clamp(.7 + (S.z - 5) * .2, .7, 2.2);
   const bibRivers = riverNames;
@@ -1136,24 +1325,27 @@ function draw(offscreen) {
 
   // ---- regioni (aree) e fiumi biblici
   drawGeometries(vb);
+  drawAncientCoasts(vb);
 
   // ---- etichette: mari, stati, regioni
   const grid = new Grid();
   drawSeaLabels(grid);
   if (prefs.borders) drawCountryLabels(grid);
-  drawTerrLabels(grid, 'big');
+  if (!filtering() || showReg) drawTerrLabels(grid, 'big');
 
   // ---- itinerario sotto ai simboli
   if (S.journey) drawJourneyLines();
 
   // ---- luoghi, poi i nomi delle regioni negli spazi liberi
   drawPlaces(vb, grid);
-  drawRegionLabels(vb, grid);
-  drawTerrLabels(grid, 'small');
+  if (!filtering() || showReg) drawRegionLabels(vb, grid);
+  if (!filtering() || showReg) drawTerrLabels(grid, 'small');
 
   // ---- selezione
   if (S.sel) drawSelection();
   if (S.journey) drawJourneyStops(grid);
+  drawMarks();
+  drawRoute();
 
   if (!offscreen) { drawVignette(); updateScale(); }
 }
@@ -1198,6 +1390,25 @@ function drawGrid(vb) {
   ctx.restore();
 }
 
+/* Coste antiche (data/coasts.json): golfi oggi interrati, Tiro isola, lago di Hula. Si disegnano sopra
+   la cartografia di oggi solo per le epoche a cui valgono; la riva tratteggiata dice che e' ricostruita. */
+function drawAncientCoasts(vb) {
+  const line = a => { ctx.moveTo(toX(a[0]), toY(a[1])); for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1])); };
+  for (const c of COASTS) {
+    if (!c.eras.includes(S.era)) continue;
+    const fill = new Path2D();
+    let seen = false;
+    for (const r of c.w) { if (!inter(r.b, vb)) continue; seen = true; coastRing(fill, r.p, vb); }
+    if (!seen) continue;
+    const k = forza();
+    if (k < 1) { ctx.globalAlpha = 1 - k; ctx.fillStyle = c.lake ? pal.lake : pal.sea; ctx.fill(fill); ctx.globalAlpha = 1; }
+    ctx.strokeStyle = alpha(pal.coast, .95); ctx.lineWidth = .9; ctx.setLineDash([4, 3]);
+    if (c.lake) ctx.stroke(fill);
+    else { ctx.beginPath(); for (const r of c.l) line(r.p); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+}
+
 function drawGeometries(vb) {
   const z = S.z, zf = clamp(.8 + (z - 5) * .22, .8, 2.6);
   // aree
@@ -1232,14 +1443,17 @@ function drawGeometries(vb) {
     const g = GEO[id]; if (g.t !== 'L') continue;
     const p = byId.get(id); if (!p || !placeVisible(p) || !inter(g.b, vb)) continue;
     const imp = p.tier, sel = S.sel === p;
-    ctx.strokeStyle = sel ? pal.accent : alpha(pal.river, .95);
-    ctx.lineWidth = (sel ? 3.2 : imp === 3 ? 2.2 : 1.5) * zf * (sel ? .9 : .85);
+    const road = p.t === 'road';     // strade antiche: tratteggiate, per non scambiarle per fiumi
+    ctx.strokeStyle = sel ? pal.accent : road ? alpha(pal.ink2, .5) : alpha(pal.river, .95);
+    ctx.lineWidth = (sel ? 3.2 : road ? 1.2 : imp === 3 ? 2.2 : 1.5) * zf * (sel ? .9 : .85);
+    ctx.setLineDash(road ? [6, 5] : []);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const part of g.parts) {
       const a = part.p; ctx.beginPath(); ctx.moveTo(toX(a[0]), toY(a[1]));
       for (let i = 2; i < a.length; i += 2) ctx.lineTo(toX(a[i]), toY(a[i + 1]));
       ctx.stroke();
     }
+    ctx.setLineDash([]);
   }
 }
 // nomi dei fiumi biblici (per non duplicare quelli di Natural Earth)
@@ -1318,10 +1532,11 @@ function drawPlaces(vb, grid) {
   const chap = S.chapter, jr = S.journey;
   for (const p of P) {
     if (!p.ll || p.c === 'r' && p.id in GEO) continue;
-    if (!placeVisible(p)) continue;
+    if (filtering() && !chosen.has(p.id)) continue;
+    if (!chosen.has(p.id) && !placeVisible(p)) continue;
     if (jr && jr.set.has(p.id)) continue;       // le tappe hanno simbolo e nome propri
     const f = forced(p);
-    if (!f) {
+    if (!f && !chosen.has(p.id)) {
       if (chap) continue;
       if (jr && z < p.z0 + 1.2) continue;
       if (z < p.z0) continue;
@@ -1600,6 +1815,7 @@ function journeyStep(now) {
    ===================================================================== */
 const ptrs = new Map(); let drag = null, pinch0 = null, moved = false;
 cv.addEventListener('pointerdown', e => {
+  if (e.button === 2) return;   // tasto destro: copia l'immagine, non trascina
   cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   cancelAnim(); S.inertia = null; S.jplay && false;
   if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0, sx: e.clientX, sy: e.clientY }; moved = false; cv.classList.add('drag'); }
@@ -1637,7 +1853,7 @@ const endPtr = e => {
   if (ptrs.size === 1) { const [p] = [...ptrs.values()]; drag = { x: p.x, y: p.y, t: performance.now(), vx: 0, vy: 0, sx: p.x, sy: p.y }; }
 };
 cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
-cv.addEventListener('dblclick', e => { const r = cv.getBoundingClientRect(); zoomAnimated(S.z + 1, e.clientX - r.left, e.clientY - r.top); });
+cv.addEventListener('dblclick', e => { if (routeOn || pickOn || penOn) return; const r = cv.getBoundingClientRect(); zoomAnimated(S.z + 1, e.clientX - r.left, e.clientY - r.top); });
 cv.addEventListener('wheel', e => {
   e.preventDefault(); S.inertia = null;
   const r = cv.getBoundingClientRect();
@@ -1699,7 +1915,148 @@ function hitAt(x, y) {
   }
   return best;
 }
+/* percorso disegnato a mano: i punti sono in coordinate di mappa, quindi seguono zoom e spostamenti */
+const route = []; let routeOn = false;
+function routeKm() {
+  const ll = ([u, v]) => [u * 2 * Math.PI - Math.PI, Math.atan(Math.sinh(Math.PI * (1 - 2 * v)))];
+  let km = 0;
+  for (let i = 1; i < route.length; i++) {
+    const [o1, a1] = ll(route[i - 1]), [o2, a2] = ll(route[i]);
+    const q = Math.sin((a2 - a1) / 2) ** 2 + Math.cos(a1) * Math.cos(a2) * Math.sin((o2 - o1) / 2) ** 2;
+    km += 12742 * Math.asin(Math.sqrt(q));
+  }
+  return km;
+}
+function syncRoute() {
+  const n = route.length, km = routeKm();
+  $('#rbar').hidden = !routeOn; $('#route').setAttribute('aria-pressed', routeOn);
+  $('#rinfo').textContent = n < 2 ? (n ? 'Segna il punto successivo' : 'Clicca sulla mappa') : `${n} punti, circa ${km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)} km`;
+  $('#rundo').disabled = $('#rclear').disabled = !n;
+  dirty();
+}
+function drawRoute() {
+  if (!route.length) return;
+  const pts = route.map(([u, v]) => [toX(u), toY(v)]);
+  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; ctx.setLineDash([]);
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#c2362b'; ctx.stroke();
+  ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 2; ctx.strokeStyle = '#fff';
+  pts.forEach(([x, y], i) => {
+    ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fillStyle = '#c2362b'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillText(i + 1, x, y + .5);
+  });
+  ctx.restore();
+}
+$('#route').onclick = () => tool(routeOn ? '' : 'route');
+$('#rend').onclick = () => { routeOn = false; syncRoute(); };
+$('#rundo').onclick = () => { route.pop(); syncRoute(); };
+$('#rclear').onclick = () => { route.length = 0; syncRoute(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && routeOn) { routeOn = false; syncRoute(); } });
+/* solo i miei luoghi ed evidenziatore */
+const chosen = new Set(); let marks = [], past = [], future = [];
+let pickOn = false, showReg = false, penOn = false, penTool = 'hl', penCol = '#188038', penSize = 3, stroke = null, erasing = null;
+let filterOn = false;   // acceso: sulla mappa restano solo i luoghi scelti
+const filtering = () => filterOn && !pickOn && chosen.size > 0;
+function syncPick() {
+  $('#obar').hidden = !pickOn; $('#only').setAttribute('aria-pressed', pickOn || filterOn);
+  $('#oinfo').textContent = chosen.size ? `${chosen.size} ${chosen.size === 1 ? 'luogo scelto' : 'luoghi scelti'}` : 'Clicca i luoghi da tenere';
+  $('#oreg').textContent = showReg ? 'Nascondi regioni' : 'Mostra regioni';
+  dirty();
+}
+function togglePick(p) { chosen.has(p.id) ? chosen.delete(p.id) : chosen.add(p.id); syncPick(); }
+/* le barre occupano la parte di mappa non coperta dal pannello e dai pulsanti */
+function placeBars() {
+  const r = $('#panel').getBoundingClientRect();
+  const left = wide() && !document.body.classList.contains('phidden') && r.width ? r.right + 12 : 12, right = 12;
+  $$('.mbar').forEach(b => { b.style.setProperty('--bl', left + 'px'); b.style.setProperty('--br', right + 'px'); });
+  $('#pbar').classList.toggle('stretta', innerWidth - left - right < 600);
+}
+const phoneMq = matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)');
+phoneMq.addEventListener('change', e => { if (e.matches) tool(''); });
+addEventListener('resize', placeBars);
+new MutationObserver(() => setTimeout(placeBars, 380)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+function syncPen() {
+  $('#pbar').hidden = !penOn; $('#pen').setAttribute('aria-pressed', penOn); cv.style.cursor = penOn ? 'crosshair' : '';
+  [['#mpen', 'pen'], ['#mhl', 'hl'], ['#mer', 'er']].forEach(([i, t]) => $(i).setAttribute('aria-pressed', penTool === t));
+  $$('#pbar .sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === penCol));
+  $('#msize').value = penSize;
+  $('#mundo').disabled = !past.length; $('#mredo').disabled = !future.length; $('#mclear').disabled = !marks.length;
+  dirty();
+}
+const remember = before => { past.push(before); if (past.length > 60) past.shift(); future = []; };
+function erase(e) {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  marks = marks.filter(m => !m.pts.some(([u, v], i) => {
+    const [a, b] = m.pts[i + 1] || [u, v], x1 = toX(u), y1 = toY(v), dx = toX(a) - x1, dy = toY(b) - y1;
+    const t = clamp(((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) < 8 + m.w / 2;
+  }));
+  dirty();
+}
+/* un solo strumento attivo alla volta */
+function tool(t) {
+  if (pickOn && t !== 'only' && S.sel && !chosen.has(S.sel.id)) S.sel = null;
+  if (pickOn && t !== 'only') filterOn = chosen.size > 0;   // uscendo dalla scelta (Fine o altro strumento) si applica
+  pickOn = t === 'only'; penOn = t === 'pen'; routeOn = t === 'route'; stroke = null;
+  if (pickOn && !chosen.size) route.forEach(([u, v]) => { const q = hitAt(toX(u), toY(v)); if (q) chosen.add(q.p.id); });   // parte dalle tappe del percorso
+  syncPick(); syncPen(); syncRoute(); placeBars();
+}
+/* il pulsante acceso spegne tutto: mappa completa, niente cerchi. La scelta torna alla riaccensione. */
+$('#only').onclick = () => {
+  if (!pickOn && !filterOn) return tool('only');
+  if (S.sel) S.sel = null;
+  if (pickOn) tool('');
+  filterOn = false; syncPick();
+};
+$('#pen').onclick = () => tool(penOn ? '' : 'pen');
+$('#oend').onclick = () => { if (S.sel && !chosen.has(S.sel.id)) S.sel = null; tool(''); };
+$('#mend').onclick = () => tool('');
+$('#oall').onclick = () => { chosen.clear(); syncPick(); };
+$('#oreg').onclick = () => { showReg = !showReg; syncPick(); };
+$('#mundo').onclick = () => { if (past.length) { future.push(marks); marks = past.pop(); syncPen(); } };
+$('#mredo').onclick = () => { if (future.length) { past.push(marks); marks = future.pop(); syncPen(); } };
+$('#mclear').onclick = () => { if (marks.length) { remember(marks); marks = []; syncPen(); } };
+$('#mpen').onclick = () => { penTool = 'pen'; syncPen(); };
+$('#mhl').onclick = () => { penTool = 'hl'; syncPen(); };
+$('#mer').onclick = () => { penTool = 'er'; syncPen(); };
+$('#msize').oninput = e => { penSize = +e.target.value; };
+$$('#pbar .sw').forEach(b => b.onclick = () => { penCol = b.dataset.c; if (penTool === 'er') penTool = 'pen'; syncPen(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (pickOn || penOn)) tool(''); });
+const penPt = e => { const r = cv.getBoundingClientRect(); return [S.u + (e.clientX - r.left - S.W / 2) / sz(), S.v + (e.clientY - r.top - S.H / 2) / sz()]; };
+/* in cattura: con il pennarello attivo la mappa non deve trascinarsi */
+cv.addEventListener('pointerdown', e => {
+  if (!penOn || e.button !== 0) return;
+  e.stopImmediatePropagation(); if (stroke || erasing) return;
+  cv.setPointerCapture(e.pointerId); cancelAnim(); S.inertia = null;
+  if (penTool === 'er') { erasing = { id: e.pointerId, before: marks }; erase(e); return; }
+  stroke = { id: e.pointerId, c: penCol, hl: penTool === 'hl', w: penTool === 'hl' ? penSize * 5 : penSize, pts: [penPt(e)] };
+  remember(marks); marks = [...marks, stroke]; syncPen();
+}, true);
+cv.addEventListener('pointermove', e => {
+  if (stroke && e.pointerId === stroke.id) { e.stopImmediatePropagation(); stroke.pts.push(penPt(e)); dirty(); }
+  else if (erasing && e.pointerId === erasing.id) { e.stopImmediatePropagation(); erase(e); }
+}, true);
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, e => {
+  if (stroke && e.pointerId === stroke.id) stroke = null;
+  if (erasing && e.pointerId === erasing.id) { if (marks.length !== erasing.before.length) remember(erasing.before); erasing = null; syncPen(); }
+}, true));
+function drawMarks() {
+  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; ctx.setLineDash([]);
+  const ink = getComputedStyle(document.body).color;
+  marks.forEach(m => {
+    ctx.strokeStyle = m.c === 'ink' ? ink : m.c; ctx.globalAlpha = m.hl ? .32 : 1; ctx.lineWidth = m.w; ctx.beginPath(); m.pts.forEach(([u, v], i) => i ? ctx.lineTo(toX(u), toY(v)) : ctx.moveTo(toX(u), toY(v)));
+    if (m.pts.length === 1) ctx.lineTo(toX(m.pts[0][0]) + .1, toY(m.pts[0][1]));
+    ctx.stroke();
+  });
+  ctx.restore();
+  if (!pickOn) return;
+  ctx.save(); ctx.lineWidth = 3; ctx.strokeStyle = '#c2362b'; ctx.setLineDash([]);
+  for (const p of P) if (p.ll && chosen.has(p.id)) { ctx.beginPath(); ctx.arc(toX(p.x), toY(p.y), 11, 0, 7); ctx.stroke(); }
+  ctx.restore();
+}
 function clickAt(x, y) {
+  if (pickOn) { const q = hitAt(x, y); if (q) togglePick(q.p); return; }
+  if (routeOn) { route.push([S.u + (x - S.W / 2) / sz(), S.v + (y - S.H / 2) / sz()]); syncRoute(); return; }
   const h2 = hitAt(x, y);
   if (h2) {
     if (h2.alt) { flyTo(mu(h2.alt.ll[0]), mv(h2.alt.ll[1]), Math.max(S.z, 9)); return; }
@@ -1790,6 +2147,9 @@ function eraCard() {
 function drawTerritories(landPath, vb) {
   const f = curFrame(); if (!f) return;
   ctx.save(); ctx.clip(landPath, 'evenodd'); ctx.lineJoin = 'round';
+  if (forza() > 0) for (const water of [lakesPath(vb, S.z < 5.6 ? 0 : S.z < 7.8 ? 1 : 2), ancientPath(vb)]) {   // niente colori dei regni sull'acqua
+    const hole = new Path2D(); hole.rect(0, 0, S.W, S.H); hole.addPath(water); ctx.clip(hole, 'evenodd');
+  }
   for (const t of f.z) {
     if (!inter(t.b, vb)) continue;
     const col = REGION_HUES[t.h % REGION_HUES.length];
@@ -1972,6 +2332,7 @@ function setChapter(ch, fit) {
 
 /* scheda di un luogo */
 function selectPlace(p, o = {}) {
+  if (pickOn) togglePick(p);
   if (panelOff()) setPanel(false);          // la scheda del luogo sta nel pannello: lo riapro
   S.sel = p; S.detail = p; S.bloom = 1;
   if (!wide()) setSheet('mid');
@@ -2365,6 +2726,49 @@ function homeView() {
 }
 $('#zin').onclick = () => zoomAnimated(S.z + 1); $('#zout').onclick = () => zoomAnimated(S.z - 1);
 $('#home').onclick = () => { homeView(); };
+/* immagine della mappa così com'è ora, grande quanto la finestra: la tela non contiene pulsanti né pannello */
+$('#shot').onclick = async () => {
+  if (!BASE) return;
+  const d = new Date(), n = x => String(x).padStart(2, '0');
+  const nome = `mappa-${d.getFullYear()}-${n(d.getMonth() + 1)}-${n(d.getDate())}-${n(d.getHours())}${n(d.getMinutes())}${n(d.getSeconds())}.png`;
+  // la finestra "Salva con nome" va aperta subito, finché vale il clic
+  let file = null;
+  if (window.showSaveFilePicker) {
+    try { file = await showSaveFilePicker({ suggestedName: nome, types: [{ description: 'Immagine PNG', accept: { 'image/png': ['.png'] } }] }); }
+    catch (e) { if (e.name === 'AbortError') return; }   // annullato; per altri errori si usa il download
+  }
+  try {
+    S.dirty = false; draw();   // disegno completo e nitido, anche se la mappa si stava muovendo
+    const b = await new Promise((ok, no) => cv.toBlob(x => x ? ok(x) : no(new Error('immagine vuota')), 'image/png'));
+    if (file) {
+      const w = await file.createWritable(); await w.write(b); await w.close();
+      toast('Immagine salvata');
+    } else if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [new File([b], nome, { type: 'image/png' })] })) {
+      try { await navigator.share({ files: [new File([b], nome, { type: 'image/png' })] }); }
+      catch (e) { if (e.name !== 'AbortError') throw e; }
+    } else {
+      const a = h('a', { href: URL.createObjectURL(b), download: nome });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      toast('Immagine salvata nei download');
+    }
+  } catch (e) { console.error(e); toast('Non riesco a salvare l’immagine'); }
+};
+/* tasto destro (due dita sul Mac), sulla mappa o sul pulsante: copia l'immagine negli appunti */
+function copiaMappa(e) {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;   // al tocco non si copia
+  e.preventDefault();
+  if (!BASE) return;
+  if (!navigator.clipboard?.write || !window.ClipboardItem) { toast('Questo browser non permette di copiare l’immagine'); return; }
+  S.dirty = false; draw();
+  // la promessa va passata subito a ClipboardItem: Safari accetta la copia solo durante il clic
+  const png = new Promise((ok, no) => cv.toBlob(x => x ? ok(x) : no(new Error('immagine vuota')), 'image/png'));
+  navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+    .then(() => toast('Immagine copiata negli appunti'))
+    .catch(err => { console.error(err); toast('Non riesco a copiare l’immagine'); });
+}
+cv.addEventListener('contextmenu', copiaMappa);
+$('#shot').addEventListener('contextmenu', copiaMappa);
 /* aperta da un'altra pagina dell'app: la freccia torna li', com'era (Home, lettura o Storia) */
 const daApp = () => { try { return history.length > 1 && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.startsWith(new URL('../', location.href).pathname); } catch (e) { return false; } };
 if (daApp()) document.getElementById('pbacklbl').textContent = 'Indietro';
@@ -2384,6 +2788,7 @@ addEventListener('resize', () => {
   if (wide()) { sheetEl.style.transform = ''; $$('.pbody').forEach(p => { p.style.paddingBottom = ''; }); delete document.body.dataset.sheet; }
   else setSheet(sheetState);
   resize();
+  dirty();   // il ridimensionamento svuota la tela: va ridisegnata subito
 });
 addEventListener('storage', e => { if (e.key === LS) { applyTheme(); dirty(); } });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); dirty(); });
@@ -2429,8 +2834,9 @@ async function boot() {
   /* all'apertura si va subito sul punto richiesto: niente volo, e un solo disegno */
   S.avvio = true; applyHash(); S.avvio = false;
   S.dirty = false; draw(); kick();
+  viste = window.creaViste({ S, byId, selectPlace, pad, flyTo, tool, setPanel, setSheet, placeVisible, forced, scelto: p => !filtering() || chosen.has(p.id), draw: () => { S.dirty = true; kick(); } });
   setTimeout(() => $('#boot').classList.add('off'), 60);
-  window.__map = { S, P, JR, byId, selectPlace, openJourney, flyTo, setChapter, setEra, setPanel, curFrame, draw: () => { S.dirty = true; draw(); }, setSheet, hits: () => hits, prefs };
+  window.__map = { viste, S, P, JR, byId, selectPlace, openJourney, flyTo, setChapter, setEra, setPanel, curFrame, draw: () => { S.dirty = true; draw(); }, setSheet, hits: () => hits, prefs };
 }
 boot();
 })();

@@ -7,25 +7,41 @@
 
 'use strict';
 
-const CACHE_NAME = 'bibbia-shell-v231';
+const CACHE_NAME = 'bibbia-shell-v280';
 const RUNTIME_CACHE = 'bibbia-runtime-v1';
 
 const FILES_TO_CACHE = [
   './',
   './index.html',
-  './padri.js?v=228',
-  './xref.js?v=230',
+  './padri.js?v=233',
+  './xref.js?v=234',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
   './mappa/index.html',
+  './mappa/stile.js?v=5',
+  './mappa/3d.html',
+  './mappa/360.html',
+  './mappa/vita.js?v=8',
+  './mappa/vita/corteccia.jpg',
+  './mappa/vita/modelli.json',
+  './mappa/vita/modelli.bin',
+  './mappa/vita/f0.png',
+  './mappa/vita/f1.png',
+  './mappa/vita/f2.png',
+  './mappa/vita/f3.png',
+  './mappa/mat/m0.jpg',
+  './mappa/mat/m1.jpg',
+  './mappa/mat/m2.jpg',
+  './mappa/mat/m3.jpg',
+  './mappa/tre-lavoro.js?v=8',
   './segpill.js?v=187',
   './tabbar.js?v=203',
   './scorri.js?v=193',
-  './barre.js?v=163',
+  './barre.js?v=164',
   './sfuma.js?v=203',
-  './home-g.js?v=187',
+  './home-g.js?v=188',
   './data/meta.json',
   './fonts/inter-latin-wght-normal.woff2',
   './fonts/inter-latin-wght-italic.woff2',
@@ -43,6 +59,7 @@ const FILES_TO_CACHE = [
   './mappa/data/geo.json',
   './mappa/data/journeys.json',
   './mappa/data/base.json',
+  './mappa/data/coasts.json',
   './mappa/data/periods.json',
   './mappa/data/territories.json'
 ];
@@ -107,10 +124,10 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     // La mappa e' una pagina a se': ha una voce di cache propria,
     // altrimenti sostituirebbe la pagina principale.
-    const key = url.pathname.includes('/mappa/') ? './mappa/index.html' : url.pathname.includes('/storia/') ? './storia/index.html' : './index.html';
+    const key = url.pathname.endsWith('/mappa/360.html') ? './mappa/360.html' : url.pathname.endsWith('/mappa/3d.html') ? './mappa/3d.html' : url.pathname.endsWith('/mappa/3d-materiali.html') ? './mappa/3d-materiali.html' : url.pathname.includes('/mappa/') ? './mappa/index.html' : url.pathname.includes('/storia/') ? './storia/index.html' : './index.html';
     // Passaggi interni (verso Storia e Mappa, e ritorno): si mostra subito la copia
     // salvata e la si aggiorna in secondo piano. L'avvio dell'app resta "prima la rete".
-    if (key !== './index.html' || /\/(storia|mappa)\//.test(request.referrer)) {
+    if (!key.includes('/3d') && (key !== './index.html' || /\/(storia|mappa)\//.test(request.referrer))) {
       event.respondWith(cachedFirst(event, key, request.url));
       return;
     }

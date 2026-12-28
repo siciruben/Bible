@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cammina nel paesaggio</title>
+<style>
+html,body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0;height:100%;overflow:hidden;background:#141a22;color:#fff;font:14px system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+p{position:fixed;left:12px;right:12px;text-align:center;text-shadow:0 1px 3px #000;margin:0}
+#msg{top:48%}
+.dentro #note{left:var(--sx,12px);bottom:calc(var(--giu,0px) + 6px)}
+#note{bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:11px}
+</style></head><body>
+<canvas id="c"></canvas>
+<p id="msg">Carico il terreno…</p>
+<p id="passo" hidden style="top:calc(72px + env(safe-area-inset-top,0px));font-weight:600;pointer-events:none">▲ Cammini</p>
+<p id="note">W A S D per camminare (Maiusc: corri), frecce o trascinamento per guardare. Scena illustrativa sul rilievo di oggi; muretti a secco e sentiero sono una ricostruzione. Quote: Terrain Tiles.</p>
+<script src="flora.js?v=2"></script>
+<script src="fauna.js?v=1"></script>
+<script src="sentiero.js?v=1"></script>
+<script src="vita.js?v=12"></script>
+<script src="post.js?v=2"></script>
+<script src="muretti.js?v=2"></script>
+<script>
+'use strict';
+if (new URLSearchParams(location.search).has('dentro')) document.documentElement.classList.add('dentro');
+(async () => {
+const $ = id => document.getElementById(id), msg = $('msg'), cv = $('c');
+const [lon = 35.59, lat = 32.83, dist = 45] = location.hash.slice(1).split('_').filter(Boolean).map(Number);
+const mu = lo => (lo + 180) / 360, mv = la => { const s = Math.sin(la * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+const latDi = v => Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180 / Math.PI;
+const u0 = mu(lon), v0 = mv(lat), M = 40075016 * Math.cos(lat * Math.PI / 180);
+
+if (matchMedia('(pointer: coarse)').matches)
+  $('note').textContent = 'Tieni premuto per camminare e muovi il dito per guardare. Trascina subito per guardare e basta. Scena illustrativa sul rilievo di oggi; muretti a secco e sentiero sono una ricostruzione. Quote: Terrain Tiles.';
+
+
+const gl = cv.getContext('webgl2', { antialias: false });
+if (!gl) { msg.textContent = 'Questo dispositivo non riesce a mostrare la vista.'; return; }
+
+/* ---- quote: riquadri preparati da tre-lavoro.js, uniti in due mosaici 4x4 ---- */
+const az = 262 * Math.PI / 180, SOLE = [Math.sin(az) * .99, .14, -Math.cos(az) * .99];
+const lavoro = new Worker('tre-lavoro.js?v=10'), attese = new Map(), pronti = new Map();
+lavoro.onmessage = e => { const a = attese.get(e.data.k); attese.delete(e.data.k); if (e.data.o) a[0](e.data.o); else a[1](Error(e.data.errore)); };
+function riquadro(z, x, y) {
+  const k = `${z}/${x}/${y}`;
+  if (!pronti.has(k)) pronti.set(k, new Promise((ok, no) => { attese.set(k, [ok, no]); lavoro.postMessage({ k, t: { z, x, y }, sole: { direzione: 262, altezza: 8 } }); })
+    .then(o => ({ h: o.h, mask: o.mask })).catch(e => { pronti.delete(k); throw e; }));
+  if (pronti.size > 60) pronti.delete(pronti.keys().next().value);
+  return pronti.get(k);
+}
+const W = 1024;
+const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST); return t; };
+const T = [tex(0), tex(1)], mosaici = [null, null];
+async function mosaico(i, z, px, pz) {
+  const n = 2 ** z, x0 = Math.floor((u0 + px / M) * n - 1.5), y0 = Math.floor((v0 + pz / M) * n - 1.5), k = x0 + '_' + y0;
+  if (mosaici[i]?.k === k) return;
+  const d = new Float32Array(W * W * 4);
+  await Promise.all(Array.from({ length: 16 }, async (_, j) => {
+    const a = j % 4, b = j >> 2, o = await riquadro(z, x0 + a, y0 + b);
+    for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const s = y * 256 + x, q = ((b * 256 + y) * W + a * 256 + x) * 4;
+      d[q] = o.h[s]; d[q + 1] = 1 - o.mask[4 * s] / 255; d[q + 2] = o.mask[4 * s + 1] / 255; }
+  }));
+  const box = [(x0 / n - u0) * M, (y0 / n - v0) * M, 4 / n * M], cella = box[2] / W;
+  // ombre delle montagne, una volta sola
+  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; let ombra = 0;
+    for (let p = 2; p < 120; p *= 1.45) { const a = Math.round(x + SOLE[0] * p), b = Math.round(y + SOLE[2] * p); if (a < 0 || b < 0 || a >= W || b >= W) break;
+      ombra = Math.max(ombra, (d[(b * W + a) * 4] - d[q]) * 1.35 - p * cella * .141); }
+    d[q + 3] = Math.min(1, ombra / 25); }
+  gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T[i]);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, W, W, 0, gl.RGBA, gl.FLOAT, d);
+  mosaici[i] = { k, d, box };
+}
+
+/* rumore identico qui e nella scheda grafica, cosi' si cammina esattamente sul suolo disegnato */
+const R = new Uint8Array(65536); for (let i = 0, s = 7; i < 65536; i++) { s = (s * 1664525 + 1013904223) >>> 0; R[i] = s >>> 24; }
+tex(2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, R);
+for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR);
+const nz = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, r = (p, q) => R[(q & 255) * 256 + (p & 255)] / 255;
+  return (r(i, j) * (1 - a) + r(i + 1, j) * a) * (1 - b) + (r(i, j + 1) * (1 - a) + r(i + 1, j + 1) * a) * b; };
+const fb = (x, y) => .65 * nz(x, y) + .35 * nz(x * 2.03 + 17, y * 2.03 + 17);
+function suolo(px, pz) {
+  const m = mosaici[0], x = (px - m.box[0]) / m.box[2] * W - .5, y = (pz - m.box[1]) / m.box[2] * W - .5, i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+  const g = c => { const at = (p, q) => m.d[(q * W + p) * 4 + c]; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; };
+  const acqua = g(1), det = (fb(px / 17, pz / 17) - .5) * 3 + (fb(px / 3.1, pz / 3.1) - .5) * .5 + (fb(px / 190, pz / 190) - .5) * 14;
+  return g(0) * 1.35 + (acqua > .5 ? 0 : det * (1 - 2 * acqua));
+}
+
+const TESTA = `#version 300 es
+precision highp float; precision highp sampler2D;
+uniform sampler2D V, L, N; uniform vec3 bv, bl, eye, F, Rg, Up, sole; uniform vec2 f; uniform float arido, ora, folto, uliv;
+precision highp sampler2DShadow; uniform sampler2DShadow Om; uniform vec3 oc;
+vec3 lx(){ return normalize(cross(vec3(0.,1.,0.),sole)); }
+vec4 luceP(vec3 w){ vec3 q=w-oc; return vec4(dot(q,lx())/110., dot(q,cross(sole,lx()))/110., -dot(q,sole)/250., 1.); }
+float visibile(vec3 w){
+  vec3 s=luceP(w).xyz*.5+.5;
+  if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.;
+  float v=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) v+=texture(Om,vec3(s.xy+vec2(i,j)*1.4/2048.,s.z-.0006));
+  return mix(v/9.,1.,smoothstep(85.,108.,length(w.xz-eye.xz)));
+}
+float nz(vec2 p){ return textureLod(N,(p+.5)/256.,0.).r; }
+float fb(vec2 p){ return .65*nz(p)+.35*nz(p*2.03+17.); }
+vec4 leggi(sampler2D s, vec2 a){ vec2 x=a*1024.-.5, k=fract(x); ivec2 i=clamp(ivec2(floor(x)),ivec2(0),ivec2(1022));
+  return mix(mix(texelFetch(s,i,0),texelFetch(s,i+ivec2(1,0),0),k.x), mix(texelFetch(s,i+ivec2(0,1),0),texelFetch(s,i+ivec2(1),0),k.x), k.y); }
+vec4 dati(vec2 p){ vec2 a=(p-bv.xy)/bv.z; return all(greaterThan(a,vec2(0.)))&&all(lessThan(a,vec2(1.))) ? leggi(V,a) : leggi(L,clamp((p-bl.xy)/bl.z,0.,1.)); }
+float alto(vec2 p, vec4 d){
+  float r=length(p-eye.xz);
+  float det=(fb(p/17.)-.5)*3.*(1.-smoothstep(150.,500.,r))+(fb(p/3.1)-.5)*.5*(1.-smoothstep(30.,90.,r))+(fb(p/190.)-.5)*14.;
+  return d.x*1.35+(d.y>.5?0.:det*(1.-2.*d.y));
+}
+vec4 proietta(vec3 w){ vec3 q=w-eye; q.y-=dot(q.xz,q.xz)/12742000.;
+  float z=dot(q,F), n=.4, fa=90000.; return vec4(dot(q,Rg)*f.x, dot(q,Up)*f.y, z*(fa+n)/(fa-n)-2.*fa*n/(fa-n), z); }
+/* sentiero (ricostruzione): distanza con segno dalla mezzeria; 1e3 dove non c'e'. senti.xy = punto fisso, senti.zw = direzione */
+uniform vec4 senti;
+float sentiero(vec2 p){
+  vec2 q=p-senti.xy; float s=dot(q,senti.zw), l=dot(q,vec2(-senti.w,senti.z));
+  if(s<-150.||s>190.) return 1e3;
+  return l-2.6*sin(s/13.)-1.1*sin(s/5.3+1.7);
+}
+/* calcare: grana, vene, fori, croste di licheni, muschio sulle facce a nord. Restituisce il colore e piega la normale. */
+vec3 pietra(vec3 w, inout vec3 n, float tono, float px, float muschio){
+  vec2 a=w.xz+w.y*vec2(.83,-.61);
+  float k=1.-smoothstep(.004,.04,px), g=fb(a*6.), f=mix(.5,fb(a*29.),k), fo=mix(0.,smoothstep(.66,.8,nz(a*47.)),k);
+  vec3 c=mix(vec3(.24,.19,.13),vec3(.56,.47,.32),tono)*(.55+g*.5+f*.45);
+  c=mix(c,vec3(.36,.22,.12),smoothstep(.55,.8,fb(a*2.3+7.))*.45);                 // ossidi di ferro
+  c*=1.-.45*fo;
+  c*=1.-.35*(1.-smoothstep(.0,.05,abs(fb(a*3.1+tono*13.)-.5)))*k;                 // fessure
+  c=mix(c,vec3(.62,.63,.55),smoothstep(.60,.66,fb(a*8.5+19.)+(f-.5)*.3)*.45);     // licheni chiari
+  c=mix(c,vec3(.55,.33,.05),smoothstep(.70,.74,fb(a*13.+41.)+(f-.5)*.2)*.45);     // licheni arancio
+  float mu=smoothstep(.62,.78,fb(a*3.6+3.)+(n.y-.6)*.2-n.z*.12);
+  c=mix(c,mix(vec3(.09,.085,.025),vec3(.20,.18,.05),f),mu*.55*step(.1,n.y)*(1.-arido*.6)*muschio);
+  vec3 b=vec3(fb(a*14.+5.)-fb(a*14.-5.), fb(a*11.+31.)-fb(a*11.-31.), fb(a*17.+61.)-fb(a*17.-61.));
+  n=normalize(n+b*.9*k+b.zxy*.25);
+  return c;
+}
+uniform float hdr, fondo;
+vec3 grado(vec3 c){
+  if(hdr>.5) return c;
+  c*=1.05; c=clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.);
+  return c;
+}
+float nubi(vec2 q){ float t=0., a=.5; for(int i=0;i<5;i++){ t+=a*nz(q); q=mat2(1.62,1.18,-1.18,1.62)*q+13.7; a*=.52; } return t; }
+vec3 cielo(vec3 d){
+  float y=max(d.y,0.), s=max(dot(d,sole),0.);
+  float verso=pow(max(dot(normalize(d.xz+1e-5),normalize(sole.xz)),0.),3.);
+  vec3 oriz=mix(vec3(.50,.40,.40),vec3(1.05,.52,.17),verso);
+  vec3 c=mix(oriz,vec3(.50,.42,.38),smoothstep(.0,.17,y)); c=mix(c,vec3(.10,.16,.30),smoothstep(.10,.65,y));
+  c+=vec3(1.,.50,.12)*(pow(s,9.)*.3+pow(s,120.)*.55)+vec3(1.,.82,.45)*(pow(s,1800.)*3.+smoothstep(.99976,.99988,s)*9.);
+  vec2 q=d.xz/(y+.10)*1.35+vec2(ora*.003,4.);
+  float n=nubi(q*vec2(1.,1.7))+(nubi(q*4.7)-.5)*.22, luce=nubi(q*vec2(1.,1.7)+normalize(sole.xz)*.16)+(nubi(q*4.7+normalize(sole.xz)*.3)-.5)*.22;
+  float nube=smoothstep(.50,.66,n)*smoothstep(.025,.11,d.y)*(1.-.5*smoothstep(.4,.8,d.y));
+  float orlo=clamp(.45+(n-luce)*4.5,0.,1.);                       // il bordo rivolto al sole si accende
+  vec3 scura=mix(vec3(.17,.14,.19),vec3(.33,.18,.13),verso);
+  vec3 accesa=mix(vec3(.85,.55,.42),vec3(1.7,.82,.26),verso);
+  return mix(c,mix(scura,accesa,orlo),nube*.95);
+}
+vec3 aria(vec3 c, vec3 w){ vec3 q=w-eye; float t=length(q), s=max(dot(q/t,sole),0.);
+  float a=1.-exp(-max(t-120.,0.)/5200.);
+  vec3 tinta=mix(vec3(.24,.24,.31),vec3(.95,.52,.20),pow(s,3.));
+  c=mix(c,tinta,a*.9);
+  float basso=exp(-max(w.y-fondo,0.)/22.);                        // nebbia che ristagna nelle valli
+  float banco=smoothstep(.34,.72,fb(w.xz/260.+vec2(ora*.01,0.))+(fb(w.xz/71.)-.5)*.3);
+  float m=basso*banco*smoothstep(220.,900.,t)*.8;
+  return mix(c,mix(vec3(.52,.45,.47),vec3(1.25,.80,.42),pow(s,2.)),m);
+}
+`;
+const prog = (vs, fs) => { const p = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, TESTA + vs], [gl.FRAGMENT_SHADER, TESTA + fs]]) { const s = gl.createShader(t); gl.shaderSource(s, t === gl.FRAGMENT_SHADER ? src.replace('300 es\n', '300 es\n#define FRAG\n') : src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
+
+const sfondo = prog(`out vec2 q; void main(){ q=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.; gl_Position=vec4(q,0.,1.); }`,
+  `in vec2 q; out vec4 o; void main(){ o=vec4(grado(cielo(normalize(F+q.x/f.x*Rg+q.y/f.y*Up))),1.); }`);
+
+/* terreno: lo stesso reticolo ripetuto ad anelli, ogni anello con maglie larghe il doppio */
+const terreno = prog(`
+layout(location=0) in vec2 g; uniform float passo; uniform vec2 centro; out vec3 w; out vec3 nn; out vec4 dd;
+void main(){
+  vec2 p=centro+g*passo;
+  float m=smoothstep(.72,.94,max(abs(g.x),abs(g.y))/64.);
+  p=mix(p, floor(p/(passo*2.)+.5)*passo*2., m);
+  dd=dati(p); float h=alto(p,dd), e=max(passo,.6);
+  vec2 px=p+vec2(e,0.), pz=p+vec2(0.,e);
+  nn=normalize(vec3(h-alto(px,dati(px)), e, h-alto(pz,dati(pz))));
+  w=vec3(p.x,h,p.y); gl_Position=proietta(w);
+}`, `
+in vec3 w; in vec3 nn; uniform vec4 buco; out vec4 o;
+float px;
+precision highp sampler2DArray; uniform sampler2DArray Mt;
+float det(vec2 p, float k){ return mix(fb(p/k), .5, smoothstep(.2,.7,px/k)); }
+void main(){
+  if(max(abs(w.x-buco.x),abs(w.z-buco.y))<buco.z) discard;
+  vec3 d=normalize(w-eye), c; vec2 p=w.xz; float t=length(w-eye);
+  px=max(length(fwidth(p))*.7,.01);
+  vec4 dd=dati(p);                       // per pixel: riva morbida e rilievo nitido anche lontano
+  float e=max(35.,px*1.2);
+  float hx0=dati(p-vec2(e,0.)).x, hx1=dati(p+vec2(e,0.)).x, hz0=dati(p-vec2(0.,e)).x, hz1=dati(p+vec2(0.,e)).x;
+  vec3 lontana=normalize(vec3((hx0-hx1)*1.7, 2.*e, (hz0-hz1)*1.7));
+  vec3 n=normalize(mix(normalize(nn),lontana,smoothstep(120.,700.,t)));
+  float E=max(260.,px*3.);
+  float conca=(dati(p+vec2(E,E)).x+dati(p-vec2(E,E)).x+dati(p+vec2(E,-E)).x+dati(p+vec2(-E,E)).x)*.25-dd.x;
+  float costa=dd.y+(fb(p/11.)-.5)*.14, morto=step(w.y,-450.);
+  if(costa>.5 || dd.z>.6){
+    float calma=1.-smoothstep(.15,2.,px);
+    vec3 nw=normalize(vec3((nz(p*.7+ora*.4)-.5)*.08*calma,1.,(nz(p*.7+31.-ora*.3)-.5)*.08*calma)), r=reflect(d,nw); r.y=abs(r.y);
+    float fondo=smoothstep(.5,.92,costa);
+    vec3 basso=mix(vec3(.24,.23,.14),vec3(.34,.55,.50),morto)*(.8+.4*fb(p/2.6+nw.xz*9.));
+    vec3 corpo=mix(basso, mix(vec3(.03,.10,.12),vec3(.05,.22,.25),morto), fondo);
+    c=mix(corpo,cielo(r),(.1+.9*pow(1.-max(dot(-d,nw),0.),4.))*(.35+.65*fondo));
+    float onda=sin(costa*140.-ora*1.7+fb(p/6.)*7.);
+    float schiuma=(1.-smoothstep(.5,.6,costa))*smoothstep(.2,.9,onda*.5+fb(p*1.3+ora*.2))*(1.-step(.6,dd.z));
+    c=mix(c,vec3(.75,.74,.68),schiuma*.8);
+    c=mix(c,vec3(.82,.80,.74),morto*(1.-fondo)*smoothstep(.5,.68,fb(p/3.4)));
+  } else {
+    float macchia=det(p,45.), fine=det(p,.6), grana=det(p,.11);
+    float roc=smoothstep(.16,.38,1.-n.y+(det(p,7.)-.5)*.2);
+    c=mix(mix(vec3(.055,.085,.012),vec3(.17,.17,.03),macchia), mix(vec3(.30,.18,.07),vec3(.45,.30,.12),macchia), clamp((arido-.25)*1.3+(macchia-.5)*1.6,0.,1.));
+    c=mix(c, mix(vec3(.20,.17,.13),vec3(.40,.30,.19),arido)*(.6+fb(vec2(p.x+p.y,w.y*4.)/3.)), roc);
+    // da lontano: boschi nelle valli e a chiazze, creste chiare e rocciose
+    float verde=1.-arido*.7;
+    float boschetti=smoothstep(.5,.66,fb(p/140.)+(fb(p/31.)-.5)*.35)*(1.-arido*.85)*smoothstep(250.,750.,t)*(1.-smoothstep(3000.,6000.,t));
+    c=mix(c,vec3(.05,.085,.03),boschetti*.75);
+    float bosco=clamp(smoothstep(1.,14.,conca)*.9+smoothstep(.52,.68,det(p,310.)*.65+det(p,90.)*.35)*.8,0.,1.)*verde*(1.-roc*.6);
+    c=mix(c,vec3(.035,.075,.028),bosco*smoothstep(60.,500.,t));
+    c=mix(c,vec3(.46,.37,.25),smoothstep(2.,18.,-conca)*.65);
+    c*=.82+det(p,1100.)*.36;
+    float medio=smoothstep(150.,500.,t)*(1.-smoothstep(4000.,9000.,t));
+    float punti=smoothstep(.56,.68,det(p,9.)*.55+det(p,34.)*.45);
+    c=mix(c,vec3(.055,.08,.03),punti*medio*verde*(.7-.35*uliv));
+    float banco=smoothstep(.55,.7,det(vec2(w.y*7.,p.x*.08+p.y*.08),23.))*smoothstep(.05,.2,1.-n.y)*smoothstep(.45,.6,det(p,130.));
+    c=mix(c,vec3(.50,.43,.32),banco*medio*.8);
+    float vicino=1.-smoothstep(20.,120.,t);
+    c*=1.+vicino*((fine-.5)*.7+(grana-.5)*.5);
+    // oltre i ciuffi veri il suolo prende il colore e la trama dell'erba
+    float prato=(1.-roc)*(1.-arido*.6)*smoothstep(8.,45.,t)*(1.-smoothstep(500.,1800.,t));
+    c=mix(c,vec3(.27,.23,.07),prato*smoothstep(.42,.72,det(p,2.4)*.6+det(p,13.)*.4)*.75);
+    // uliveti: terra chiara calcarea fra l'erba secca, piena di schegge
+    float spoglio=uliv*smoothstep(.40,.66,det(p,4.3)*.65+det(p,1.1)*.35)*(1.-smoothstep(120.,420.,t));
+    c=mix(c,mix(vec3(.27,.19,.10),vec3(.44,.34,.20),det(p,.8))*(.8+.4*grana),spoglio*.85);
+    c=mix(c,vec3(.40,.34,.23),uliv*.7*smoothstep(.72,.86,det(p,.23))*(1.-smoothstep(10.,45.,t)));
+    float presso=1.-smoothstep(25.,110.,t);
+    float riva=smoothstep(.03,.3,dd.y);
+    float sasso=clamp(smoothstep(.56,.72,fb(p/5.5))+riva,0.,1.);
+    float strato=roc>.5?0.:(sasso>.5?2.:(arido>.6?1.:3.));
+    vec3 m1=texture(Mt,vec3(p/2.3,strato)).rgb, m2=texture(Mt,vec3(mat2(.8,.6,-.6,.8)*p/11.3,strato)).rgb;
+    c=mix(c,vec3(.27,.20,.11),max(riva,sasso*.45)*presso);
+    float spiaggia=smoothstep(.12,.34,costa);                 // ghiaia chiara, poi sabbia bagnata
+    c=mix(c,mix(vec3(.46,.39,.27),vec3(.62,.56,.45),morto)*(.75+.5*fine),spiaggia);
+    c*=1.-.5*smoothstep(.4,.5,costa);
+    c=mix(c,vec3(.83,.81,.75),morto*smoothstep(.08,.3,costa)*smoothstep(.45,.66,fb(p/4.5)+(grana-.5)*.3));
+    c*=1.+((m1.r-.5)*1.7+(m2.r-.5)*.8)*presso;
+    vec2 rilievo=(m1.gb*2.-1.)+(m2.gb*2.-1.)*.5;
+    n=normalize(n+vec3(rilievo.x,0.,-rilievo.y)*presso*.8);
+    // lontano: fasce dei terrazzamenti negli uliveti
+    float fascia=fract(w.y/2.6+(fb(p/37.)-.5)*.5), lont=uliv*smoothstep(55.,90.,t)*(1.-smoothstep(700.,1500.,t))*smoothstep(.02,.07,1.-n.y);
+    c*=1.+lont*(smoothstep(.0,.08,fascia)*(1.-smoothstep(.14,.24,fascia))*.55-smoothstep(.76,.86,fascia)*(1.-smoothstep(.93,1.,fascia))*.5);
+    float sd=sentiero(p)+(fb(p*1.9)-.5)*.55, orlo=1.-smoothstep(.75,1.25,abs(sd));
+    if(orlo>0. && t<320.){
+      vec3 terra=mix(vec3(.34,.24,.13),vec3(.50,.39,.23),fb(p/1.7))*(.8+.4*fb(p*9.));
+      // lastre consumate: celle irregolari con giunti di terra
+      vec2 g=p*1.75+(vec2(fb(p*1.3),fb(p*1.3+50.))-.5)*.9, ci=floor(g); float d1=9., d2=9., id=0.; vec2 v1=vec2(0.);
+      for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 cl=ci+vec2(i,j), o=cl+.12+.76*vec2(nz(cl*7.+.5),nz(cl*11.+90.5)); float dd1=length(g-o);
+        if(dd1<d1){ d2=d1; d1=dd1; id=nz(cl*5.+33.5); v1=g-o; } else if(dd1<d2) d2=dd1; }
+      float lastra=smoothstep(.04,.13,d2-d1)*step(.2,id)*(1.-smoothstep(.55,.9,abs(sd)))*(1.-smoothstep(60.,110.,t));
+      vec3 nl=normalize(n+vec3(v1.x*smoothstep(.3,.0,d2-d1)*1.2+(id-.5)*.12, 0., v1.y*smoothstep(.3,.0,d2-d1)*1.2+(fract(id*7.)-.5)*.12));
+      vec3 cl=mix(pietra(vec3(p.x,w.y,p.y),nl,.4+id*.4,px,.1),vec3(.40,.31,.18),.3);
+      terra*=1.-.45*(1.-smoothstep(.0,.16,d2-d1))*step(.2,id)*(1.-smoothstep(.55,.9,abs(sd)));
+      c=mix(c,mix(terra,cl,lastra),orlo);
+      n=normalize(mix(n,mix(n,nl,lastra),orlo));
+    }
+    float nuvola=smoothstep(.45,.68,fb(p/650.+vec2(ora*.012,0.)));
+    float luce=max((dot(n,sole)+.3)/1.3,0.)*(1.-dd.a)*(1.-.7*nuvola)*visibile(w);
+    c*=vec3(.46,.57,.86)*(.55+.45*n.y)+vec3(3.05,1.92,.88)*luce;
+  }
+  o=vec4(grado(aria(c,w)),1.);
+}`);
+const G = 128, verts = [], ind = [];
+for (let j = 0; j <= G; j++) for (let i = 0; i <= G; i++) verts.push(i - G / 2, j - G / 2);
+for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const k = j * (G + 1) + i; ind.push(k, k + G + 1, k + 1, k + 1, k + G + 1, k + G + 2); }
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ind), gl.STATIC_DRAW);
+const vuoto = gl.createVertexArray();
+
+/* erba: ciuffi fissi nel mondo, solo attorno a chi cammina, mossi dal vento */
+const erba = prog(`
+out vec3 w; out float h; out float caso; out float fiore;
+void main(){
+  float id=float(gl_InstanceID), c=floor(id/16.);
+  vec2 r=vec2(nz(vec2(mod(c,251.),floor(c/251.)+40.)), nz(vec2(floor(c/251.)+90.,mod(c,251.))));
+  float fascia=mod(c,8.), lato=fascia<4.?36.:(fascia<6.?100.:(fascia<7.?220.:460.));
+  vec2 k=vec2(mod(id,253.),floor(id/253.)), sp=vec2(nz(k),nz(k+101.));
+  vec2 p=eye.xz+mod(r*lato-eye.xz,lato)-lato*.5+(sp-.5)*.85;
+  float t=length(p-eye.xz);
+  if(F.y>-.6){ vec2 rel=p-eye.xz; float av=dot(rel,normalize(F.xz)), di=abs(dot(rel,Rg.xz));       // fuori dall'inquadratura: non si calcola
+    if(av<-3. || di*f.x>av*1.25+6.){ gl_Position=vec4(2.,2.,2.,1.); return; } }
+  vec4 d=dati(p);
+  float via=step(d.y,.47)*step(d.y,mix(.47,.04,step(alto(p,d),-450.)))*(1.-step(1.-folto*.4,nz(p/3.7+19.)*1.4-.2))*step((arido-.3)*1.1,nz(vec2(mod(c,241.),7.)));
+  int v=gl_VertexID; h=floor(float(v)/2.)/4.; caso=sp.x; fiore=0.;
+  float lung=(.11+.30*nz(p/4.)+.16*sp.y*sp.y)*via*(1.-smoothstep(lato*(.12+.2*sp.x),lato*.5,t))*(fascia>6.5?1.5:1.);
+  float a=sp.x*6.2831853, lx=float(v%2)-.5, largo=lx*.014*(1.-h*h*.92)*(1.+t*.11)*via;
+  float vento=sin(ora*1.7+p.x*.35+p.y*.27)+.5*sin(ora*3.1+p.x*1.3);
+  vec2 piega=(vec2(cos(a),sin(a))*(.25+.55*sp.y)+vec2(.16,.07)*vento)*lung*h*h;
+  float y=lung*h*(1.-.3*h*h*sp.y);
+  float canna=step(.06,d.y)*step(d.y,.47)*step(.68,nz(p/4.1+31.))*step(.45,sp.y)*step(-450.,alto(p,d));
+  if(canna>.5){ lung=(.6+1.3*nz(p/1.7+3.))*(.6+.6*sp.x)*(1.-smoothstep(lato*.35,lato*.5,t)); largo=lx*.045*(1.-h*.8)*(1.+t*.04); piega*=.35; y=lung*h; }
+  else if(mod(id,16.)<1. && nz(p/6.+43.)>.66 && arido<.75){        // anemoni e papaveri: stelo e corolla
+    fiore=1.; lung=(.2+.16*sp.y)*via*(1.-smoothstep(lato*.35,lato*.5,t)); piega*=.3;
+    float testa=h>.9?.0:(h>.7?.034:(h>.45?.026:.003));
+    largo=lx*2.*testa*via*(1.+t*.012); if(h<=.3) largo=lx*.008; y=h<.3?lung*h*2.6:lung*(.78+(h-.5)*.22);
+    fiore=step(.45,h);
+  }
+  if(fiore<.5 && canna<.5){ float nudo=uliv*smoothstep(.45,.65,fb(p/4.3)*.65+fb(p/1.1)*.35); lung*=1.-.55*nudo; largo*=1.-.6*nudo; y*=1.-.55*nudo; }
+  float fuori=smoothstep(.7,1.5,abs(sentiero(p)+(sp.x-.5)*.5));
+  float chiazza=.45+1.15*smoothstep(.3,.75,fb(p/2.9+71.));
+  y*=fuori*chiazza; largo*=step(.02,fuori); piega*=fuori*chiazza;
+  w=vec3(p.x+piega.x-sin(a)*largo, alto(p,d)-.02+y, p.y+piega.y+cos(a)*largo);
+  gl_Position=proietta(w);
+}`, `
+in vec3 w; in float h; in float caso; in float fiore; out vec4 o;
+void main(){
+  vec3 c=mix(mix(vec3(.050,.095,.008),vec3(.20,.22,.025),caso), vec3(.46,.31,.09), clamp((arido-.4)*1.2+(caso-.75)*.8+uliv*(.25+(caso-.5)*.9),0.,1.));
+  float contro=pow(max(dot(normalize(w-eye),sole),0.),3.);
+  if(fiore>.5){ float k=nz(w.xz/29.+5.); c=k<.55?vec3(.65,.025,.01):(k<.62?vec3(.75,.50,.02):vec3(.62,.022,.01)); }
+  float vis=visibile(w+vec3(0.,.06,0.));
+  c*=(.16+h*h*1.15+fiore*.4)*(vec3(.72,.74,.88)+vec3(2.3,1.5,.6)*(.34+contro*.5)*vis);
+  c+=vec3(1.,.62,.13)*h*h*h*vis*(.07+contro*.5)*(1.-fiore*.6);          // punte accese in controluce
+  o=vec4(grado(aria(c,w)),1.);
+}`);
+/* vegetazione lontana: macchia (90-1300 m) e gruppi di alberi (800-3300 m), calcolati dalla scheda grafica */
+const selva = prog(`
+uniform vec4 zz[16]; out vec3 w; out vec2 uv; out float caso; out float ombraN; out float inizio;
+void main(){
+  int i=gl_InstanceID; bool lontano=i>=57600; int k=i%57600; inizio=lontano?780.:450.;
+  float S=lontano?28.:11.;
+  vec2 cella=floor(eye.xz/S)+vec2(k%240,k/240)-120.;
+  vec2 r=vec2(nz(cella+vec2(3.,71.)), nz(cella.yx+vec2(131.,17.)));
+  vec2 p=(cella+r)*S; float t=length(p-eye.xz);
+  gl_Position=vec4(2.,2.,2.,1.);
+  if(t<(lontano?780.:450.) || t>(lontano?3300.:1300.) || (dot(p-eye.xz,F.xz)<0. && F.y>-.6)) return;
+  vec4 d=dati(p); if(d.y>.06) return;
+  float z=0.; for(int j=0;j<16;j++) z=max(z, zz[j].w*clamp((1.3-length(p-zz[j].xy)/max(zz[j].z,1.))/.6,0.,1.));
+  float conca=(dati(p+vec2(220.)).x+dati(p-vec2(220.)).x+dati(p+vec2(220.,-220.)).x+dati(p+vec2(-220.,220.)).x)*.25-d.x;
+  float chiazza=smoothstep(.47,.66,fb(p/170.)+(fb(p/43.)-.5)*.3);
+  float dens=(z*(.45+chiazza*.6)+chiazza*.55+smoothstep(1.,12.,conca)*.55)*(1.-arido*.85)+(lontano?.01:.07)*(1.-arido*.7);
+  caso=nz(cella*3.+9.); if(caso>dens) return;
+  caso=nz(cella*7.+1.);
+  float alt=lontano?5.+6.*r.y:.8+2.2*r.y*r.y+z*1.5, largo=alt*(lontano?1.25:.8);
+  int v=gl_VertexID; uv=vec2(v==1||v==4||v==5?1.:-1., v==2||v==3||v==5?1.:0.);
+  vec2 lato=normalize(vec2(-(p.y-eye.z), p.x-eye.x));
+  w=vec3(p.x+lato.x*uv.x*largo, alto(p,d)-.3+uv.y*alt, p.y+lato.y*uv.x*largo);
+  ombraN=smoothstep(.45,.68,fb(p/650.+vec2(ora*.012,0.)));
+  gl_Position=proietta(w);
+}`, `in vec3 w; in vec2 uv; in float caso; in float ombraN; in float inizio; out vec4 o;
+void main(){
+  float t=length(w.xz-eye.xz);
+  if(nz(gl_FragCoord.xy*.73) >= smoothstep(inizio,inizio+170.,t)) discard;
+  float n=fb(uv*vec2(5.,4.)+caso*90.);
+  if(length(vec2(uv.x,(uv.y-.55)*2.))+(n-.5)*1.3>.9) discard;
+  vec3 c=mix(vec3(.045,.085,.025), caso>.75?vec3(.20,.24,.15):vec3(.11,.16,.04), caso)*(.6+n*.8);
+  vec2 s=normalize(vec2(-F.z,F.x));
+  float luce=clamp(uv.y*.8+uv.x*dot(s,sole.xz)*.35,0.,1.)*(1.-.7*ombraN);
+  c*=vec3(.42,.48,.66)*(.5+uv.y*.5)+vec3(3.2,1.9,.7)*luce;
+  o=vec4(grado(aria(c,w)),1.);
+}`);
+/* massi: pochi, a gruppi, soprattutto sui pendii; mezzi interrati e del colore del suolo */
+const massi = prog(`
+out vec3 w; out vec3 liscia; out float svanisci; out vec2 disco; out float tono;
+uniform float ombrando;
+void main(){
+  disco=vec2(0.); tono=nz(vec2(float(gl_InstanceID%251),77.));
+  float id=float(gl_InstanceID);
+  vec2 r=vec2(nz(vec2(mod(id,241.),floor(id/241.)+130.)), nz(vec2(floor(id/241.)+170.,mod(id,241.))));
+  float lato=260.;
+  vec2 p=eye.xz+mod(r*lato-eye.xz,lato)-lato*.5;
+  float t=length(p-eye.xz), gruppo=fb(p/38.);
+  gl_Position=vec4(2.,2.,2.,1.);
+  if(abs(sentiero(p))<.9) return;
+  if(t<1.2 || (dot(p-eye.xz,F.xz)<-4.-t*.3 && F.y>-.6) || (gruppo<.6 && id<2500.)) return;
+  vec4 d=dati(p); if(d.y>.1) return;
+  float base=alto(p,d), pendio=abs(alto(p+vec2(4.,0.),d)-base)+abs(alto(p+vec2(0.,4.),d)-base);
+  float caso=nz(vec2(mod(id,233.),9.));
+  float sassolino=step(2500.,id);                       // oltre ai massi, pietre piccole sparse
+  if(sassolino<.5 && caso > (gruppo-.6)*4.+pendio*.35) return;
+  if(sassolino>.5 && (t>45. || caso>.5+uliv*.4)) return;
+  float grande=mix(.12+pow(nz(vec2(mod(id,229.),31.)),3.)*1.1, (.04+.11*nz(vec2(mod(id,227.),57.)))*(1.-smoothstep(28.,45.,t)), sassolino);
+  svanisci=smoothstep(90.,128.,t);
+  int v=gl_VertexID, q=v/6, k=v%6;
+  vec2 g=vec2(q%12,q/12)+vec2(k==1||k==4||k==5?1.:0., k==2||k==3||k==5?1.:0.);
+  float a=g.x*.5235988, b=(g.y/7.-.5)*3.14159265;
+  vec3 n=vec3(cos(a)*cos(b),sin(b),sin(a)*cos(b));
+  float gobba=.6+.55*nz(n.xz*2.3+n.y*1.7+id*7.31)+.25*nz(n.zy*5.+id*3.1);
+  liscia=n;
+  vec3 m=n*gobba;
+  for(int j=0;j<5;j++){ vec3 nt=normalize(vec3(nz(vec2(id,float(j)*3.))-.5, nz(vec2(float(j)*5.,id))-.4, nz(vec2(id+float(j),91.))-.5));
+    float fuoripiano=dot(m,nt)-(.45+.3*nz(vec2(id*3.,float(j)))); if(fuoripiano>0.) m-=nt*fuoripiano; }
+  w=vec3(p.x,base-grande*.22,p.y)+m*grande*vec3(1.35,.85,1.1);
+  if(ombrando>.5){                                   // disco scuro sul suolo, stessa posizione del masso
+    if(v>=36){ gl_Position=vec4(2.,2.,2.,1.); return; }
+    float a0=float(v/3)*.5235988, a1=a0+.5235988; int kk=v%3;
+    disco=kk==0?vec2(0.):(kk==1?vec2(cos(a0),sin(a0)):vec2(cos(a1),sin(a1)));
+    vec2 sh=p+disco*grande*2.1-normalize(sole.xz)*grande*.6;
+    w=vec3(sh.x,alto(sh,d)+.025,sh.y); }
+  gl_Position=proietta(w);
+}`, `
+in vec3 w; in vec3 liscia; in float svanisci; in vec2 disco; in float tono; uniform float ombrando; out vec4 o;
+void main(){
+  if(ombrando>.5){ o=vec4(.025,.022,.018,.7*(1.-smoothstep(.25,1.,length(disco)))*(1.-svanisci)); return; }
+  if(nz(gl_FragCoord.xy*.73)<svanisci) discard;
+  vec3 cr=cross(dFdx(w),dFdy(w)); vec3 f0=dot(cr,cr)>1e-14?normalize(cr):normalize(eye-w); if(dot(f0,eye-w)<0.) f0=-f0;
+  vec3 n=normalize(f0*1.7+liscia*.5+vec3(0.,1e-3,0.));
+  vec3 c=pietra(w,n,tono*.6+arido*.4,length(fwidth(w))*.7,1.);
+  c*=vec3(.40,.50,.76)*(.6+.4*n.y)+vec3(2.9,1.85,.9)*max((dot(n,sole)+.2)/1.2,0.)*visibile(w);
+  o=vec4(grado(aria(c,w)),1.);
+}`);
+const acqua = (x, z) => { const m = mosaici[0], i = Math.floor((x - m.box[0]) / m.box[2] * W), j = Math.floor((z - m.box[1]) / m.box[2] * W); return i >= 0 && j >= 0 && i < W && j < W ? m.d[(j * W + i) * 4 + 1] : 0; };
+const SENTIERO = creaSentiero(mu(35.24350), mv(31.77798), u0, v0, M);
+const vita = await creaVita({ gl, prog, suolo, acqua, fb, geo: (x, z) => [latDi(v0 + z / M), (u0 + x / M) * 360 - 180] });
+const foto = await Promise.all([0, 1, 2, 3].map(i => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = `mat/m${i}.jpg`; })));
+gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture());
+gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 10, gl.RGBA8, 512, 512, 4);
+foto.forEach((im, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, 512, 512, 1, gl.RGBA, gl.UNSIGNED_BYTE, im));
+gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+gl.useProgram(terreno); gl.uniform1i(gl.getUniformLocation(terreno, 'Mt'), 4);
+const muretti = creaMuretti({ gl, prog, suolo, acqua, zona, geo: (x, z) => [latDi(v0 + z / M), (u0 + x / M) * 360 - 180], telefono: matchMedia('(pointer: coarse)').matches });
+const cespi = creaCespi(gl, prog);
+const programmi = [sfondo, terreno, erba, massi, selva, cespi.programma, muretti.programma, ...vita.programmi], nomi = ['V', 'L', 'N', 'bv', 'bl', 'eye', 'F', 'Rg', 'Up', 'sole', 'f', 'arido', 'ora', 'passo', 'centro', 'buco', 'Om', 'oc', 'folto', 'hdr', 'fondo', 'uliv', 'senti'];
+const U = programmi.map(p => Object.fromEntries(nomi.map(n => [n, gl.getUniformLocation(p, n)])));
+
+/* ---- cammino ---- */
+let post = null; try { post = creaPost(gl); } catch (e) { console.warn(e); }
+const folla = matchMedia('(pointer: coarse)').matches ? 190000 : 440000;      // meno fili d'erba sui telefoni
+let fondo = null, fondoDi = null;
+const pos = [0, 0], tasti = new Set(); let yaw = az + .62, pitch = -.06, carico = false, prima = 0, dito = null, riprova = 0;
+async function aggiorna() {
+  if (carico || performance.now() < riprova) return; carico = true;
+  try { await Promise.all([mosaico(0, 12, ...pos), mosaico(1, 9, ...pos)]); if (mosaici[0]) msg.textContent = ''; }
+  catch (e) { riprova = performance.now() + 4000; msg.textContent = 'Non riesco a scaricare il terreno qui.'; }
+  carico = false;
+}
+/* W A S D cammina, le frecce girano lo sguardo, Maiusc corre. Si usa la posizione del tasto, non la lettera. */
+const COMANDI = /^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/;
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return tasti.clear();      // le scorciatoie non fanno camminare
+  if (!COMANDI.test(e.code)) return;
+  e.preventDefault(); tasti.add(e.code);
+});
+addEventListener('keyup', e => tasti.delete(e.code)); addEventListener('blur', () => tasti.clear());
+/* la camera insegue i comandi: parte e si ferma con dolcezza, a qualunque numero di fotogrammi */
+const vel = { av: 0, de: 0, gira: 0, alza: 0 };
+let mira = yaw, miraAlto = pitch, quota = null, camminava = false;
+const insegui = (a, b, dt, tau) => a + (b - a) * (1 - Math.exp(-dt / tau));
+const limite = x => Math.max(-1.3, Math.min(1.3, x));
+/* Mouse: trascinando si guarda. Dito: se resta appoggiato quasi fermo un attimo si cammina in avanti, e muovendolo intanto si gira
+   lo sguardo; se scorre subito, si guarda e basta. Col dito non si corre e non si va indietro.
+   Il dito si legge con gli eventi touch e se ne blocca il comportamento del telefono (lente, selezione, menu della pressione lunga),
+   che altrimenti puo' interrompere il tocco proprio mentre si tiene premuto. */
+const ATTESA = 250, TREMITO = 18;      // millisecondi per «tenere premuto» e pixel di tolleranza del polpastrello
+let premuto = false, attesa = 0, inizio = null;
+const segno = $('passo');
+const cammino = v => { premuto = v; segno.hidden = !v; };
+const lascia = () => { clearTimeout(attesa); dito = null; cammino(false); };
+const giraCon = p => { const k = 1.15 / cv.clientHeight; mira -= (p.clientX - dito.clientX) * k; miraAlto = limite(miraAlto + (p.clientY - dito.clientY) * k); };
+const tocco = (e, t) => ({ id: t.identifier, clientX: t.clientX, clientY: t.clientY, t: e.timeStamp });
+cv.addEventListener('touchstart', e => {
+  e.preventDefault();
+  if (dito && [...e.touches].some(t => t.identifier === dito.id)) return;      // un secondo dito non cambia niente
+  lascia(); dito = inizio = tocco(e, e.changedTouches[0]);
+  attesa = setTimeout(() => cammino(true), ATTESA);
+}, { passive: false });
+cv.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = dito && [...e.changedTouches].find(t => t.identifier === dito.id); if (!t) return;
+  // conta l'ora del tocco, non quella in cui arriva: con il telefono in affanno il timer puo' scattare prima del movimento
+  if (e.timeStamp - inizio.t < ATTESA && Math.hypot(t.clientX - inizio.clientX, t.clientY - inizio.clientY) > TREMITO) { clearTimeout(attesa); cammino(false); }
+  giraCon(t); dito = tocco(e, t);
+}, { passive: false });
+for (const tipo of ['touchend', 'touchcancel']) cv.addEventListener(tipo, e => { if (dito && [...e.changedTouches].some(t => t.identifier === dito.id)) lascia(); });
+cv.onpointerdown = e => { if (e.pointerType === 'touch' || e.button > 0) return; try { cv.setPointerCapture(e.pointerId); } catch {} dito = e; };
+cv.onpointermove = e => { if (e.pointerType === 'touch' || !dito || e.pointerId !== dito.pointerId) return; giraCon(e); dito = e; };
+cv.onpointerup = cv.onpointercancel = e => { if (e.pointerType !== 'touch') lascia(); };
+cv.oncontextmenu = e => e.preventDefault();
+addEventListener('blur', lascia); document.addEventListener('visibilitychange', () => { if (document.hidden) lascia(); });
+let salvato = 0;
+/* per la bussola di index.html: direzione dello sguardo (0 = nord, in senso orario) e giro verso nord per la via piu' breve */
+window.__piedi = { rotta: () => yaw, nord: () => { mira = yaw - Math.atan2(Math.sin(yaw), Math.cos(yaw)); } };
+function giro(t) {
+  requestAnimationFrame(giro);
+  const vero = Math.min(.25, (t - prima) / 1000 || 0), dt = Math.min(.05, vero); prima = t;
+  aggiorna();
+  if (!mosaici[0] || !mosaici[1]) return;
+  const tasto = k => tasti.has(k) ? 1 : 0, corre = tasti.has('ShiftLeft') || tasti.has('ShiftRight');
+  let av = premuto ? 1 : tasto('KeyW') - tasto('KeyS'), de = tasto('KeyD') - tasto('KeyA');
+  const n = Math.hypot(av, de) || 1, v = 6 * (corre && !premuto ? 8 : 1);      // in diagonale non si va piu' veloci
+  vel.av = insegui(vel.av, av / n * v, dt, av ? .22 : .16);
+  vel.de = insegui(vel.de, de / n * v, dt, de ? .22 : .16);
+  vel.gira = insegui(vel.gira, (tasto('ArrowRight') - tasto('ArrowLeft')) * 1.7, dt, .12);
+  vel.alza = insegui(vel.alza, (tasto('ArrowUp') - tasto('ArrowDown')) * 1.1, dt, .12);
+  mira += vel.gira * dt; miraAlto = limite(miraAlto + vel.alza * dt);
+  yaw = insegui(yaw, mira, dt, .06); pitch = insegui(pitch, miraAlto, dt, .06);
+  pos[0] += (Math.sin(yaw) * vel.av + Math.cos(yaw) * vel.de) * vero; pos[1] += (-Math.cos(yaw) * vel.av + Math.sin(yaw) * vel.de) * vero;
+  const cammina = Math.hypot(vel.av, vel.de) > .15;
+  if ((cammina && t - salvato > 500) || (camminava && !cammina)) { salvato = t;
+    const qui = `${((u0 + pos[0] / M) * 360 - 180).toFixed(5)}_${latDi(v0 + pos[1] / M).toFixed(5)}_${dist}`;
+    history.replaceState(null, '', '#' + qui); }
+  camminava = cammina;
+  vita.urta(pos);
+  const r = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const terra = suolo(...pos) + 1.8;
+  quota = quota === null || Math.abs(terra - quota) > 25 ? terra : insegui(quota, terra, dt, .09);      // niente scossoni sui sassi e sui dislivelli
+  const eye = [pos[0], Math.max(quota, terra - .6), pos[1]], cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const fy = 1.55, fx = fy * h / w, qlat = latDi(v0 + pos[1] / M), qlon = (u0 + pos[0] / M) * 360 - 180;
+  const arido = Math.min(.92, Math.max(.12, (32.9 - qlat) / 2.2 + (qlon > 35.4 && qlat < 32.5 ? .2 : 0)));
+  const ll = Math.hypot(SOLE[2], SOLE[0]), Lx = [SOLE[2] / ll, 0, -SOLE[0] / ll];
+  const Ly = [SOLE[1] * Lx[2], SOLE[2] * Lx[0] - SOLE[0] * Lx[2], -SOLE[1] * Lx[0]];
+  const scatto = a => { const d = eye[0] * a[0] + eye[1] * a[1] + eye[2] * a[2], t = 220 / 2048; return Math.round(d / t) * t - d; };
+  const sx = scatto(Lx), sy2 = scatto(Ly), oc = eye.map((x, k) => x + Lx[k] * sx + Ly[k] * sy2);
+  programmi.forEach((p, i) => { const q = U[i]; gl.useProgram(p);
+    gl.uniform1i(q.V, 0); gl.uniform1i(q.L, 1); gl.uniform1i(q.N, 2); gl.uniform3fv(q.bv, mosaici[0].box); gl.uniform3fv(q.bl, mosaici[1].box);
+    gl.uniform3fv(q.eye, eye); gl.uniform3f(q.F, sy * cp, sp, -cy * cp); gl.uniform3f(q.Rg, cy, 0, sy); gl.uniform3f(q.Up, -sy * sp, cp, cy * sp);
+    gl.uniform3fv(q.sole, SOLE); gl.uniform2f(q.f, fx, fy); gl.uniform1f(q.arido, arido); gl.uniform1f(q.ora, t / 1000 % 1000); gl.uniform1i(q.Om, 5); gl.uniform3fv(q.oc, oc); gl.uniform1f(q.folto, zona(qlat, qlon).q); gl.uniform1f(q.uliv, zona(qlat, qlon).o); gl.uniform4fv(q.senti, SENTIERO); });
+  if (fondoDi !== mosaici[0].k) { fondoDi = mosaici[0].k; const q = [];      // quota dei fondovalle attorno
+    for (let a = -1600; a <= 1600; a += 160) for (let b = -1600; b <= 1600; b += 160) q.push(suolo(pos[0] + a, pos[1] + b));
+    fondo = q.sort((a, b) => a - b)[Math.floor(q.length * .12)]; }
+  programmi.forEach((p, i) => { gl.useProgram(p); gl.uniform1f(U[i].hdr, post ? 1 : 0); gl.uniform1f(U[i].fondo, fondo); });
+  vita.ombra(pos, arido, mosaici[0].k);
+  if (post) post.inizia(w, h);
+  gl.viewport(0, 0, w, h);
+  gl.disable(gl.DEPTH_TEST); gl.useProgram(sfondo); gl.bindVertexArray(vuoto); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(terreno); gl.bindVertexArray(vao);
+  let dentro = [0, 0, -1];
+  for (let l = 0; l < 12; l++) {
+    const passo = .5 * 2 ** l, c = pos.map(x => Math.round(x / (passo * 2)) * passo * 2);
+    gl.uniform1f(U[1].passo, passo); gl.uniform2fv(U[1].centro, c); gl.uniform4f(U[1].buco, ...dentro, 0);
+    gl.drawElements(gl.TRIANGLES, ind.length, gl.UNSIGNED_SHORT, 0);
+    dentro = [...c, passo * G / 2 - passo * .5];
+  }
+  gl.useProgram(erba); gl.bindVertexArray(vuoto); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 10, folla);
+  gl.useProgram(massi); const om = gl.getUniformLocation(massi, 'ombrando');
+  gl.uniform1f(om, 1); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, 9000);
+  gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(om, 0); gl.drawArraysInstanced(gl.TRIANGLES, 0, 504, 9000);
+  cespi.disegna(matchMedia('(pointer: coarse)').matches);
+  muretti.disegna(pos);
+  gl.useProgram(selva);
+  const zz = new Float32Array(64);       // zone di bosco reali, in metri rispetto al punto di partenza
+  ZONE.filter(z => z[4] === 'q').slice(0, 16).forEach(([a, o, r, d], i) => zz.set([(mu(o) - u0) * M, (mv(a) - v0) * M, r * 1000, d], i * 4));
+  gl.uniform4fv(gl.getUniformLocation(selva, 'zz'), zz);
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 115200);
+  vita.disegna(pos, arido, mosaici[0].k, vuoto);
+  if (post) {
+    const F = [sy * cp, sp, -cy * cp], prod = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], z = prod(SOLE, F);
+    const S = z > .05 ? [.5 + .5 * prod(SOLE, [cy, 0, sy]) * fx / z, .5 + .5 * prod(SOLE, [-sy * sp, cp, cy * sp]) * fy / z] : [-9, -9];
+    post.finisci(S, Math.max(0, Math.min(1, (z - .3) * 2)), t / 1000 % 1000);
+  }
+}
+requestAnimationFrame(giro);
+})().catch(e => { console.error(e); document.getElementById('msg').textContent = 'La vista non è partita: ' + String(e.message || e).slice(0, 200); });
+</script></body></html>
